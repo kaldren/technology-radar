@@ -1,0 +1,2535 @@
+{
+ "edition": {
+  "id": "2026-11",
+  "volume": 35,
+  "name": "November 2026",
+  "pdf": "https://www.thoughtworks.com/content/dam/thoughtworks/documents/radar/2026/11/tr_technology_radar_vol_35_en.pdf",
+  "headline": "Agents are now normal. The hard part is everything around them.",
+  "summary": "This edition moves past coding agents themselves to what surrounds them: the harness, the choice of model, how many agents a team can really supervise, and the infrastructure that pays for it all.",
+  "keyTopics": [
+   {
+    "title": "The harness is a product now",
+    "text": "Skills, context, guardrails and feedback need owners, tests and pruning.",
+    "blips": [
+     "enterprise-harness",
+     "agent-plugin-marketplace",
+     "feedback-flywheel",
+     "self-improving-harness",
+     "harness-quality-evaluation",
+     "agent-instruction-bloat"
+    ]
+   },
+   {
+    "title": "Pick the model for the job",
+    "text": "Open-weight, small and local models are real options. One frontier model for everything is a warning.",
+    "blips": [
+     "open-weight-models",
+     "small-language-models",
+     "local-coding-models",
+     "blanket-frontier-model-usage",
+     "decision-models",
+     "glm"
+    ]
+   },
+   {
+    "title": "Review is the new bottleneck",
+    "text": "More agents means more changes. Match review depth to risk.",
+    "blips": [
+     "risk-tiered-human-oversight",
+     "human-in-the-loop-theater",
+     "unattended-overnight-agentic-builds",
+     "path-to-production-mapping",
+     "mutation-testing"
+    ]
+   },
+   {
+    "title": "Agents widen the attack surface",
+    "text": "Sandbox them, model the threats and look for unsafe data paths.",
+    "blips": [
+     "agent-sandboxing",
+     "threat-modeling",
+     "toxic-flow-analysis-for-ai",
+     "stateful-guardrails",
+     "mitre-atlas"
+    ]
+   },
+   {
+    "title": "Kubernetes becomes the AI platform",
+    "text": "Serving, routing and GPU sharing are settling into a common stack.",
+    "blips": [
+     "kserve",
+     "kaito",
+     "llm-d",
+     "agentgateway",
+     "vcluster"
+    ]
+   }
+  ],
+  "startHere": [
+   {
+    "blip": "agent-sandboxing",
+    "why": "The baseline for any agent you design"
+   },
+   {
+    "blip": "progressive-context-disclosure",
+    "why": "The idea behind most good agent context"
+   },
+   {
+    "blip": "risk-tiered-human-oversight",
+    "why": "A review model you can apply this week"
+   },
+   {
+    "blip": "managed-agents-runtime",
+    "why": "The build-or-buy question for agents"
+   },
+   {
+    "blip": "litellm",
+    "why": "Why you want a gateway in front of models"
+   },
+   {
+    "blip": "microsoft-copilot-retrieval-api",
+    "why": "RAG on Microsoft 365 without a pipeline"
+   },
+   {
+    "blip": "kaito",
+    "why": "Self-hosted models, starting on AKS"
+   },
+   {
+    "blip": "temporal",
+    "why": "Reliable long-running workflows"
+   }
+  ]
+ },
+ "themes": [
+  {
+   "id": "harness-engineering-at-scale",
+   "title": "Harness engineering at scale",
+   "page": 8,
+   "text": "The setup around an agent (its context, memory, feedback and guardrails) is becoming a discipline of its own. It needs owners and upkeep, and companies are starting to share it across teams through plugins and marketplaces.",
+   "blips": [
+    "agent-plugins",
+    "agent-plugin-marketplace",
+    "agent-package-manager",
+    "harness-quality-evaluation",
+    "self-improving-harness",
+    "feedback-flywheel",
+    "enterprise-harness"
+   ]
+  },
+  {
+   "id": "beyond-frontier-models",
+   "title": "Beyond frontier models",
+   "page": 8,
+   "text": "The biggest proprietary model is no longer the automatic choice. Open-weight, small, local and decision models now cover many tasks, often with lower cost and more control over your data. Choosing and routing models is now an engineering job.",
+   "blips": [
+    "open-weight-models",
+    "glm",
+    "local-coding-models",
+    "foundation-models-for-structured-data",
+    "decision-models",
+    "blanket-frontier-model-usage"
+   ]
+  },
+  {
+   "id": "putting-more-agents-to-work",
+   "title": "Putting more agents to work",
+   "page": 9,
+   "text": "Developers now run several agents at once, or leave one working overnight. New tools help manage the sessions, but human attention and review are the limit. Check that review and delivery can cope before you add more.",
+   "blips": [
+    "unattended-overnight-agentic-builds",
+    "herdr",
+    "omnigent",
+    "subagents-for-better-context-management",
+    "agentsview",
+    "hunk",
+    "human-in-the-loop-theater",
+    "path-to-production-mapping",
+    "entire-cli"
+   ]
+  },
+  {
+   "id": "constructing-the-ai-factory",
+   "title": "Constructing the AI factory",
+   "page": 10,
+   "text": "The cost of AI depends more and more on infrastructure: serving, routing, storage and networking. Kubernetes is becoming the common base, with models and GPUs managed like any other programmable resource.",
+   "blips": [
+    "kserve",
+    "kaito",
+    "llm-d",
+    "litellm",
+    "vast-datastore",
+    "netris"
+   ]
+  }
+ ],
+ "blips": [
+  {
+   "number": 1,
+   "name": "Agent sandboxing",
+   "quadrant": "techniques",
+   "ring": "adopt",
+   "page": 15,
+   "id": "agent-sandboxing",
+   "status": "new",
+   "mentions": [
+    "threat-modeling"
+   ],
+   "topics": [
+    "agentic-ai",
+    "security",
+    "ai-architecture"
+   ],
+   "gist": "Run every agent, not just coding agents, in an isolated environment with only the access it needs.",
+   "takeaway": "Make a sandbox the default for any agent that can act, and size it by risk.",
+   "azure": {
+    "note": "Azure Container Apps dynamic sessions give each agent an isolated, prewarmed sandbox for running code.",
+    "url": "https://learn.microsoft.com/azure/container-apps/sessions",
+    "title": "Dynamic sessions in Azure Container Apps"
+   },
+   "providers": []
+  },
+  {
+   "number": 2,
+   "name": "Mutation testing",
+   "quadrant": "techniques",
+   "ring": "adopt",
+   "page": 15,
+   "id": "mutation-testing",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [],
+   "topics": [
+    "engineering-practice"
+   ],
+   "gist": "Plant small bugs in your code and see whether the tests notice. It exposes tests that pass without checking anything.",
+   "takeaway": "Use it on critical packages where AI writes both the code and the tests.",
+   "providers": []
+  },
+  {
+   "number": 3,
+   "name": "Path-to-production mapping",
+   "quadrant": "techniques",
+   "ring": "adopt",
+   "page": 15,
+   "id": "path-to-production-mapping",
+   "status": "unchanged",
+   "mentions": [],
+   "topics": [
+    "engineering-practice",
+    "software-architecture"
+   ],
+   "gist": "Map every step from a developer's laptop to production to find where work waits.",
+   "takeaway": "Do this before scaling coding agents: faster coding only moves the queue downstream.",
+   "providers": []
+  },
+  {
+   "number": 4,
+   "name": "Post-quantum cryptography",
+   "quadrant": "techniques",
+   "ring": "adopt",
+   "page": 15,
+   "id": "post-quantum-cryptography",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "security",
+    "cloud-platform"
+   ],
+   "gist": "Encryption that holds up against future quantum computers. Data stolen today could be decrypted later.",
+   "takeaway": "Require it for new systems and list where your key exchange happens today.",
+   "azure": {
+    "note": "Start with TLS: Microsoft's guidance covers TLS 1.3 with hybrid post-quantum key exchange, including the larger handshakes to plan for.",
+    "url": "https://learn.microsoft.com/security/saf/foundations/tls-1-3",
+    "title": "TLS 1.3 with hybrid post-quantum key exchange"
+   },
+   "providers": []
+  },
+  {
+   "number": 5,
+   "name": "Progressive context disclosure",
+   "quadrant": "techniques",
+   "ring": "adopt",
+   "page": 16,
+   "id": "progressive-context-disclosure",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [],
+   "topics": [
+    "ai-architecture",
+    "agentic-ai"
+   ],
+   "gist": "Give the model a small starting context and let it load more when it needs it.",
+   "takeaway": "Design context as layers: always present, on demand and never.",
+   "azure": {
+    "note": "Foundry IQ applies the same idea to enterprise data: agents pull from a knowledge base when they need it instead of carrying everything in the prompt.",
+    "url": "https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq",
+    "title": "What is Foundry IQ?"
+   },
+   "providers": []
+  },
+  {
+   "number": 6,
+   "name": "Threat modeling",
+   "quadrant": "techniques",
+   "ring": "adopt",
+   "page": 16,
+   "id": "threat-modeling",
+   "status": "unchanged",
+   "mentions": [
+    "mitre-atlas",
+    "toxic-flow-analysis-for-ai"
+   ],
+   "topics": [
+    "security",
+    "ai-architecture",
+    "software-architecture"
+   ],
+   "gist": "A regular, human-led session that asks what could go wrong, now including prompt injection and autonomous actions.",
+   "takeaway": "End each session with a decision on where unpredictable model behavior is acceptable.",
+   "azure": {
+    "note": "Microsoft publishes its own threat-modeling guidance for AI systems, which pairs well with MITRE ATLAS.",
+    "url": "https://learn.microsoft.com/security/zero-trust/sfi/threat-modeling-ai",
+    "title": "Complete AI threat modeling"
+   },
+   "providers": []
+  },
+  {
+   "number": 7,
+   "name": "Agent plugin marketplace",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 16,
+   "id": "agent-plugin-marketplace",
+   "status": "new",
+   "mentions": [
+    "agent-plugins",
+    "agent-package-manager",
+    "enterprise-harness"
+   ],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "A shared catalog where teams publish and install skills, MCP servers and instructions for coding agents.",
+   "takeaway": "Start with a documented Git repository. You don't need a product for this.",
+   "providers": []
+  },
+  {
+   "number": 8,
+   "name": "Agent-maintained knowledge bases",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 17,
+   "id": "agent-maintained-knowledge-bases",
+   "status": "new",
+   "mentions": [
+    "openwiki",
+    "ai-driven-documentation-sprawl"
+   ],
+   "topics": [
+    "agentic-ai",
+    "data",
+    "engineering-practice"
+   ],
+   "gist": "An agent keeps the team's linked notes current, using raw sources it can read but never change.",
+   "takeaway": "Agree who checks accuracy, or it turns into documentation sprawl.",
+   "providers": []
+  },
+  {
+   "number": 9,
+   "name": "Anchoring coding agents to a reference application",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 17,
+   "id": "anchoring-coding-agents-to-a-reference-application",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [
+    "openwiki",
+    "agent-maintained-knowledge-bases"
+   ],
+   "topics": [
+    "engineering-practice",
+    "software-architecture"
+   ],
+   "gist": "Agents look up current platform rules at run time instead of copying them from templates that go stale.",
+   "takeaway": "Keep templates lean and put changing standards in one place agents can query.",
+   "providers": []
+  },
+  {
+   "number": 10,
+   "name": "Coding harness for general-purpose agents",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 17,
+   "id": "coding-harness-for-general-purpose-agents",
+   "status": "new",
+   "mentions": [
+    "opencode"
+   ],
+   "topics": [
+    "agentic-ai",
+    "ai-architecture"
+   ],
+   "gist": "Build non-coding agents on the runtime of a mature coding agent instead of writing the agent loop yourself.",
+   "takeaway": "You trade control for a tested runtime. Review its built-in prompts and watch token cost.",
+   "providers": []
+  },
+  {
+   "number": 11,
+   "name": "Feedback flywheel",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 18,
+   "id": "feedback-flywheel",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [
+    "agent-suggestion-box",
+    "agent-instruction-bloat",
+    "context-profiling",
+    "self-improving-harness"
+   ],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "After each session, ask what should change in the shared agent setup, so one person's lesson reaches everyone.",
+   "takeaway": "Remove rules as well as adding them.",
+   "providers": []
+  },
+  {
+   "number": 12,
+   "name": "Graph-grounded codebase reasoning",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 18,
+   "id": "graph-grounded-codebase-reasoning",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "agentic-ai",
+    "ai-architecture",
+    "engineering-practice"
+   ],
+   "gist": "Turn a codebase into a graph so an agent fetches only the related parts.",
+   "takeaway": "Test it against plain search first. Research shows graphs can sometimes do worse.",
+   "providers": []
+  },
+  {
+   "number": 13,
+   "name": "Grilling",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 18,
+   "id": "grilling",
+   "status": "new",
+   "mentions": [
+    "mattpocock-skills"
+   ],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "The agent interviews you about your plan before it starts, which brings hidden assumptions to the surface.",
+   "takeaway": "A cheap habit to try today. Record the answers as decision records.",
+   "providers": []
+  },
+  {
+   "number": 14,
+   "name": "Interactive visual plans with agents",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 19,
+   "id": "interactive-visual-plans-with-agents",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "Plans as small interactive pages with diagrams and wireframes, reviewed before any code is written.",
+   "takeaway": "Keep each plan small so it doesn't become big upfront design.",
+   "providers": []
+  },
+  {
+   "number": 15,
+   "name": "Managed agents runtime",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 19,
+   "id": "managed-agents-runtime",
+   "status": "new",
+   "mentions": [
+    "openai-codex",
+    "claude-managed-agents",
+    "agent-sandboxing"
+   ],
+   "topics": [
+    "agentic-ai",
+    "ai-architecture",
+    "cloud-platform"
+   ],
+   "gist": "A platform that runs agents for you: sandbox, triggers, credentials, state and monitoring.",
+   "takeaway": "Treat it as production infrastructure, whether you buy it or host it.",
+   "azure": {
+    "note": "Foundry Agent Service hosted agents are the closest match: you bring a containerized agent and the platform runs, scales and secures it.",
+    "url": "https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents",
+    "title": "What are hosted agents?"
+   },
+   "providers": []
+  },
+  {
+   "number": 16,
+   "name": "Open-weight models",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 19,
+   "id": "open-weight-models",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "ai-models",
+    "ai-architecture"
+   ],
+   "gist": "Models with public weights are now good enough for serious production work, not only for saving money.",
+   "takeaway": "Put at least one open-weight model in every model evaluation.",
+   "azure": {
+    "note": "The Foundry model catalog includes open-weight families, so you can try them without running GPUs yourself.",
+    "url": "https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview",
+    "title": "Microsoft Foundry Models overview"
+   },
+   "providers": []
+  },
+  {
+   "number": 17,
+   "name": "Risk-tiered human oversight",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 20,
+   "id": "risk-tiered-human-oversight",
+   "status": "new",
+   "mentions": [
+    "human-in-the-loop-theater"
+   ],
+   "topics": [
+    "engineering-practice",
+    "agentic-ai",
+    "security"
+   ],
+   "gist": "Match the depth of review to how much damage a change could do.",
+   "takeaway": "Define risk zones in the codebase, then let low-risk changes merge automatically.",
+   "providers": []
+  },
+  {
+   "number": 18,
+   "name": "Self-improving harness",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 20,
+   "id": "self-improving-harness",
+   "status": "new",
+   "mentions": [
+    "feedback-flywheel",
+    "deepseek-harness-dsh"
+   ],
+   "topics": [
+    "agentic-ai",
+    "ai-architecture"
+   ],
+   "gist": "Agents study their own traces and scores, then improve the prompts, tools and code around the model.",
+   "takeaway": "Keep experiments bounded: humans set the goals and regression tests guard the result.",
+   "providers": []
+  },
+  {
+   "number": 19,
+   "name": "Small language models",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 20,
+   "id": "small-language-models",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [
+    "apple-core-ai"
+   ],
+   "topics": [
+    "ai-models",
+    "ai-architecture"
+   ],
+   "gist": "Compact models that handle narrow, frequent tasks faster and more cheaply than large ones.",
+   "takeaway": "Use them for classification, extraction and routing. Keep large models for multi-step reasoning.",
+   "azure": {
+    "note": "Foundry Local runs small models inside your own app, on the user's device and offline.",
+    "url": "https://learn.microsoft.com/azure/foundry-local/what-is-foundry-local",
+    "title": "What is Foundry Local?"
+   },
+   "providers": []
+  },
+  {
+   "number": 20,
+   "name": "Stateful guardrails",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 21,
+   "id": "stateful-guardrails",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "security",
+    "ai-architecture",
+    "agentic-ai"
+   ],
+   "gist": "Safety checks that look at the whole conversation, because bad intent can build up one harmless message at a time.",
+   "takeaway": "Add this to multi-turn assistants, and tune the limits so real users aren't locked out.",
+   "azure": {
+    "note": "Foundry guardrails and Prompt Shields cover the per-message checks. Tracking a whole conversation, with strikes and bans, is still likely to be your own code.",
+    "url": "https://learn.microsoft.com/azure/foundry/guardrails/guardrails-overview",
+    "title": "Guardrails and controls in Microsoft Foundry"
+   },
+   "providers": []
+  },
+  {
+   "number": 21,
+   "name": "Subagents for better context management",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 21,
+   "id": "subagents-for-better-context-management",
+   "status": "new",
+   "mentions": [
+    "blanket-frontier-model-usage",
+    "context-profiling"
+   ],
+   "topics": [
+    "agentic-ai",
+    "ai-architecture"
+   ],
+   "gist": "Hand exploration to a helper agent and get back a short summary, keeping the main agent's context clean.",
+   "takeaway": "Two to four at once is a sensible limit. Measure whether context really shrinks.",
+   "providers": []
+  },
+  {
+   "number": 22,
+   "name": "Toxic flow analysis for AI",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 21,
+   "id": "toxic-flow-analysis-for-ai",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [
+    "threat-modeling"
+   ],
+   "topics": [
+    "security",
+    "agentic-ai",
+    "ai-architecture"
+   ],
+   "gist": "Look for agents that combine private data, untrusted content and a way to send data out.",
+   "takeaway": "If an agent has all three, remove one before it ships.",
+   "azure": {
+    "note": "Give each agent its own identity in Microsoft Entra Agent ID, so you can limit which private data it can reach and cut one leg of the trifecta.",
+    "url": "https://learn.microsoft.com/entra/agent-id/what-is-microsoft-entra-agent-id",
+    "title": "What is Microsoft Entra Agent ID?"
+   },
+   "providers": []
+  },
+  {
+   "number": 23,
+   "name": "Unattended overnight agentic builds",
+   "quadrant": "techniques",
+   "ring": "trial",
+   "page": 22,
+   "id": "unattended-overnight-agentic-builds",
+   "status": "new",
+   "mentions": [
+    "harness-quality-evaluation",
+    "managed-agents-runtime",
+    "agent-pipeline-responsibility"
+   ],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "Give an agent a feature-sized task in the evening and review the result in the morning.",
+   "takeaway": "Treat it as a readiness test: you need sandboxes, clear specs and automatic checks first.",
+   "providers": []
+  },
+  {
+   "number": 24,
+   "name": "Agent pipeline responsibility",
+   "quadrant": "techniques",
+   "ring": "assess",
+   "page": 22,
+   "id": "agent-pipeline-responsibility",
+   "status": "new",
+   "mentions": [
+    "meat-proxy",
+    "risk-tiered-human-oversight",
+    "path-to-production-mapping"
+   ],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "Coding agents share responsibility for keeping the build green, so they must be able to see it.",
+   "takeaway": "Give agents pipeline status and logs, and enforce the rules with gates.",
+   "providers": []
+  },
+  {
+   "number": 25,
+   "name": "Agent suggestion box",
+   "quadrant": "techniques",
+   "ring": "assess",
+   "page": 22,
+   "id": "agent-suggestion-box",
+   "status": "new",
+   "mentions": [
+    "self-improving-harness"
+   ],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "A place where a running agent reports broken tools or missing dependencies instead of quietly working around them.",
+   "takeaway": "Try a channel or issue label. Expect some of the reports to be wrong.",
+   "providers": []
+  },
+  {
+   "number": 26,
+   "name": "Context profiling",
+   "quadrant": "techniques",
+   "ring": "assess",
+   "page": 23,
+   "id": "context-profiling",
+   "status": "new",
+   "mentions": [
+    "blanket-frontier-model-usage",
+    "entire-cli",
+    "agentsview",
+    "naive-context-compression"
+   ],
+   "topics": [
+    "ai-architecture",
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "Measure where your tokens go before trying to reduce them.",
+   "takeaway": "Simple fixes such as clearing sessions and tuning the cache often save the most.",
+   "providers": []
+  },
+  {
+   "number": 27,
+   "name": "Enterprise harness",
+   "quadrant": "techniques",
+   "ring": "assess",
+   "page": 23,
+   "id": "enterprise-harness",
+   "status": "new",
+   "mentions": [
+    "opencode",
+    "agent-plugin-marketplace"
+   ],
+   "topics": [
+    "agentic-ai",
+    "ai-architecture",
+    "engineering-practice"
+   ],
+   "gist": "The shared layer of skills, connectors, standards and policies that every team's coding agents use.",
+   "takeaway": "Keep it thin and federated. Collect what works instead of designing it all centrally.",
+   "providers": []
+  },
+  {
+   "number": 28,
+   "name": "Foundation models for structured data",
+   "quadrant": "techniques",
+   "ring": "assess",
+   "page": 23,
+   "id": "foundation-models-for-structured-data",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "ai-models",
+    "data"
+   ],
+   "gist": "Pretrained models for tables and transactions, so you can predict without building features by hand each time.",
+   "takeaway": "Compare one with your current gradient-boosted model on a real dataset.",
+   "azure": {
+    "note": "Azure Databricks has a worked tutorial for TabFM, one of the models this blip names.",
+    "url": "https://learn.microsoft.com/azure/databricks/machine-learning/ai-runtime/examples/tutorials/sgc-tabfm",
+    "title": "TabFM tutorial on Azure Databricks"
+   },
+   "providers": []
+  },
+  {
+   "number": 29,
+   "name": "Harness quality evaluation",
+   "quadrant": "techniques",
+   "ring": "assess",
+   "page": 24,
+   "id": "harness-quality-evaluation",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "Test the setup around your agents, because guardrails only help if they work.",
+   "takeaway": "Run these evaluations nightly or in CI, as you would for any other code.",
+   "azure": {
+    "note": "Foundry's agent evaluators do a similar job for the agents you ship. Some of them are still in preview.",
+    "url": "https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
+    "title": "Agent evaluators"
+   },
+   "providers": []
+  },
+  {
+   "number": 30,
+   "name": "Local coding models",
+   "quadrant": "techniques",
+   "ring": "assess",
+   "page": 24,
+   "id": "local-coding-models",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [
+    "open-weight-models",
+    "blanket-frontier-model-usage"
+   ],
+   "topics": [
+    "ai-models",
+    "engineering-practice"
+   ],
+   "gist": "Models that run on a developer's machine are now useful for indexing, log summaries and first-pass reviews.",
+   "takeaway": "Send routine, private or offline work to them and keep frontier models for hard tasks.",
+   "azure": {
+    "note": "Foundry Local is Microsoft's own route to running models on a developer machine.",
+    "url": "https://learn.microsoft.com/azure/foundry-local/what-is-foundry-local",
+    "title": "What is Foundry Local?"
+   },
+   "providers": []
+  },
+  {
+   "number": 31,
+   "name": "MITRE ATLAS",
+   "quadrant": "techniques",
+   "ring": "assess",
+   "page": 24,
+   "id": "mitre-atlas",
+   "status": "unchanged",
+   "mentions": [
+    "threat-modeling"
+   ],
+   "topics": [
+    "security",
+    "ai-architecture"
+   ],
+   "gist": "A public catalog of real attack methods against AI systems. It complements MITRE ATT&CK.",
+   "takeaway": "Use it as the shared vocabulary in your threat-modeling sessions.",
+   "providers": []
+  },
+  {
+   "number": 32,
+   "name": "Production-aware coding agents",
+   "quadrant": "techniques",
+   "ring": "assess",
+   "page": 24,
+   "id": "production-aware-coding-agents",
+   "status": "new",
+   "mentions": [
+    "agent-pipeline-responsibility"
+   ],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice",
+    "cloud-platform"
+   ],
+   "gist": "Let coding agents see logs, metrics and traces so they can plan and check changes against reality.",
+   "takeaway": "Start with read-only access to observability data.",
+   "azure": {
+    "note": "The Azure MCP Server lets a coding agent work with your Azure resources. It is a preview, so start with read-only access.",
+    "url": "https://learn.microsoft.com/azure/developer/azure-mcp-server/",
+    "title": "What is the Azure MCP Server?"
+   },
+   "providers": []
+  },
+  {
+   "number": 33,
+   "name": "Programmatic tool calling",
+   "quadrant": "techniques",
+   "ring": "assess",
+   "page": 25,
+   "id": "programmatic-tool-calling",
+   "status": "new",
+   "mentions": [
+    "deepseek-harness-dsh"
+   ],
+   "topics": [
+    "agentic-ai",
+    "ai-architecture"
+   ],
+   "gist": "The model writes a small program that calls many tools at once instead of one call at a time.",
+   "takeaway": "Good for tool-heavy agents, but each operation still needs its own authorization.",
+   "providers": []
+  },
+  {
+   "number": 34,
+   "name": "Semantic review of AI-edited prose",
+   "quadrant": "techniques",
+   "ring": "assess",
+   "page": 25,
+   "id": "semantic-review-of-ai-edited-prose",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "engineering-practice",
+    "agentic-ai"
+   ],
+   "gist": "Use a model to point out changes in meaning when an agent rewrites a spec or plan.",
+   "takeaway": "Useful for decision records and specs, where a text diff hides what really changed.",
+   "providers": []
+  },
+  {
+   "number": 35,
+   "name": "Tests as data over tests as code",
+   "quadrant": "techniques",
+   "ring": "assess",
+   "page": 25,
+   "id": "tests-as-data-over-tests-as-code",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "engineering-practice"
+   ],
+   "gist": "Write tests as structured data that one harness runs, so there is less generated test code to review.",
+   "takeaway": "Strong for modernization: run the same cases against the old and new systems.",
+   "providers": []
+  },
+  {
+   "number": 36,
+   "name": "Agent instruction bloat",
+   "quadrant": "techniques",
+   "ring": "caution",
+   "page": 26,
+   "id": "agent-instruction-bloat",
+   "status": "unchanged",
+   "mentions": [
+    "agent-skill-cognitive-surrender",
+    "harness-quality-evaluation",
+    "progressive-context-disclosure"
+   ],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "Agent instruction files grow until they are long, stale and contradictory.",
+   "takeaway": "Turn rules into automated checks, and prune the rest with each new model.",
+   "providers": []
+  },
+  {
+   "number": 37,
+   "name": "Agent skill cognitive surrender",
+   "quadrant": "techniques",
+   "ring": "caution",
+   "page": 26,
+   "id": "agent-skill-cognitive-surrender",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "agentic-ai",
+    "security",
+    "engineering-practice"
+   ],
+   "gist": "Adopting big skill libraries or agent frameworks without understanding what they do.",
+   "takeaway": "Review a skill like a dependency: read it, then keep only what fits.",
+   "providers": []
+  },
+  {
+   "number": 38,
+   "name": "AI-accelerated shadow IT",
+   "quadrant": "techniques",
+   "ring": "caution",
+   "page": 26,
+   "id": "ai-accelerated-shadow-it",
+   "status": "unchanged",
+   "mentions": [
+    "openai-codex",
+    "enterprise-harness"
+   ],
+   "topics": [
+    "security",
+    "engineering-practice"
+   ],
+   "gist": "People outside IT now build real software with AI, often without security, tests or support.",
+   "takeaway": "Offer a safe place to build and a route to support. Banning it won't work.",
+   "providers": []
+  },
+  {
+   "number": 39,
+   "name": "AI-driven documentation sprawl",
+   "quadrant": "techniques",
+   "ring": "caution",
+   "page": 26,
+   "id": "ai-driven-documentation-sprawl",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "engineering-practice"
+   ],
+   "gist": "AI produces so many polished documents that nobody maintains them, and agents then read the outdated ones.",
+   "takeaway": "Treat Markdown like code: give it owners and delete what is obsolete.",
+   "providers": []
+  },
+  {
+   "number": 40,
+   "name": "Blanket frontier model usage",
+   "quadrant": "techniques",
+   "ring": "caution",
+   "page": 27,
+   "id": "blanket-frontier-model-usage",
+   "status": "new",
+   "mentions": [
+    "open-weight-models",
+    "subagents-for-better-context-management",
+    "context-profiling"
+   ],
+   "topics": [
+    "ai-models",
+    "ai-architecture"
+   ],
+   "gist": "Using the most capable model for everything, whatever the cost or need.",
+   "takeaway": "Route by task and measure, since a stronger model sometimes uses fewer tokens.",
+   "azure": {
+    "note": "Model router in Foundry picks a model for each request based on how demanding the prompt is.",
+    "url": "https://learn.microsoft.com/azure/foundry/openai/concepts/model-router",
+    "title": "What is model router?"
+   },
+   "providers": []
+  },
+  {
+   "number": 41,
+   "name": "Coding throughput as a measure of productivity",
+   "quadrant": "techniques",
+   "ring": "caution",
+   "page": 27,
+   "id": "coding-throughput-as-a-measure-of-productivity",
+   "status": "unchanged",
+   "mentions": [],
+   "topics": [
+    "engineering-practice"
+   ],
+   "gist": "Counting lines, tokens or the share of AI code says little about real productivity.",
+   "takeaway": "Measure DORA metrics and business outcomes instead.",
+   "providers": []
+  },
+  {
+   "number": 42,
+   "name": "Human-in-the-loop theater",
+   "quadrant": "techniques",
+   "ring": "caution",
+   "page": 27,
+   "id": "human-in-the-loop-theater",
+   "status": "new",
+   "mentions": [
+    "risk-tiered-human-oversight",
+    "mutation-testing",
+    "tla",
+    "quint",
+    "semantic-review-of-ai-edited-prose"
+   ],
+   "topics": [
+    "engineering-practice",
+    "security",
+    "agentic-ai"
+   ],
+   "gist": "A person clicks approve on things they can't really judge, so nobody owns the decision.",
+   "takeaway": "Save human review for what people can assess, and automate checks for the rest.",
+   "providers": []
+  },
+  {
+   "number": 43,
+   "name": "Meat proxy",
+   "quadrant": "techniques",
+   "ring": "caution",
+   "page": 28,
+   "id": "meat-proxy",
+   "status": "new",
+   "mentions": [
+    "human-in-the-loop-theater"
+   ],
+   "topics": [
+    "engineering-practice"
+   ],
+   "gist": "Someone passes on AI output they haven't read, leaving the checking to you.",
+   "takeaway": "Make a simple team rule: if you send it, you have checked it.",
+   "providers": []
+  },
+  {
+   "number": 44,
+   "name": "Naive context compression",
+   "quadrant": "techniques",
+   "ring": "caution",
+   "page": 28,
+   "id": "naive-context-compression",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "ai-architecture",
+    "ai-models"
+   ],
+   "gist": "Tools that shrink prompts can break caching and drop important details, so the bill may go up.",
+   "takeaway": "Measure total cost and accuracy first. Trim history only at task boundaries.",
+   "providers": []
+  },
+  {
+   "number": 45,
+   "name": "Stacked pull requests",
+   "quadrant": "techniques",
+   "ring": "caution",
+   "page": 28,
+   "id": "stacked-pull-requests",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "engineering-practice"
+   ],
+   "gist": "Chains of dependent pull requests often hide work that was never split up properly.",
+   "takeaway": "Slice work into independent pieces before reaching for stacking tools.",
+   "providers": []
+  },
+  {
+   "number": 46,
+   "name": "VictoriaMetrics",
+   "quadrant": "platforms",
+   "ring": "adopt",
+   "page": 30,
+   "id": "victoriametrics",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [],
+   "topics": [
+    "cloud-platform"
+   ],
+   "gist": "A fast open-source database for metrics that copes with volumes where Prometheus struggles.",
+   "takeaway": "Consider it when retention, cardinality or cost becomes a problem in self-managed monitoring.",
+   "azure": {
+    "note": "The managed alternative is Azure Monitor managed service for Prometheus. Compare cost and cardinality limits before running your own.",
+    "url": "https://learn.microsoft.com/azure/azure-monitor/metrics/prometheus-metrics-overview",
+    "title": "Azure Monitor and Prometheus"
+   },
+   "providers": []
+  },
+  {
+   "number": 47,
+   "name": "Kafka share groups",
+   "quadrant": "platforms",
+   "ring": "trial",
+   "page": 30,
+   "id": "kafka-share-groups",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "software-architecture",
+    "cloud-platform"
+   ],
+   "gist": "Kafka can now act like a queue: any free consumer can take the next record.",
+   "takeaway": "It may remove a separate queue, if you can live without ordering and handle duplicates.",
+   "azure": {
+    "note": "Event Hubs speaks the Kafka protocol, and Service Bus is Azure's queue. Check whether share groups are supported before assuming you can drop the queue.",
+    "url": "https://learn.microsoft.com/azure/event-hubs/azure-event-hubs-apache-kafka-overview",
+    "title": "Azure Event Hubs for Apache Kafka"
+   },
+   "providers": []
+  },
+  {
+   "number": 48,
+   "name": "KServe",
+   "quadrant": "platforms",
+   "ring": "trial",
+   "page": 30,
+   "id": "kserve",
+   "status": "new",
+   "mentions": [
+    "llm-d"
+   ],
+   "topics": [
+    "ai-models",
+    "cloud-platform",
+    "ai-architecture"
+   ],
+   "gist": "Runs and manages model serving on Kubernetes, whichever inference engine you use.",
+   "takeaway": "A strong base for an in-house inference platform. The LLM-specific part is newer.",
+   "azure": {
+    "note": "On AKS, the AI toolchain operator add-on (KAITO) is the built-in option. KServe is the fuller choice when you run a fleet of models.",
+    "url": "https://learn.microsoft.com/azure/aks/ai-toolchain-operator",
+    "title": "AI toolchain operator add-on for AKS"
+   },
+   "providers": []
+  },
+  {
+   "number": 49,
+   "name": "LibreChat",
+   "quadrant": "platforms",
+   "ring": "trial",
+   "page": 31,
+   "id": "librechat",
+   "status": "new",
+   "mentions": [
+    "ai-accelerated-shadow-it"
+   ],
+   "topics": [
+    "ai-architecture",
+    "agentic-ai"
+   ],
+   "gist": "A self-hosted chat app where staff can use many models and build agents on approved tools.",
+   "takeaway": "A practical, governed answer to shadow AI.",
+   "providers": []
+  },
+  {
+   "number": 50,
+   "name": "LiteLLM",
+   "quadrant": "platforms",
+   "ring": "trial",
+   "page": 31,
+   "id": "litellm",
+   "status": "unchanged",
+   "mentions": [
+    "agentgateway"
+   ],
+   "topics": [
+    "ai-architecture",
+    "security"
+   ],
+   "gist": "One gateway in front of more than 100 model providers, with routing, budgets and guardrails.",
+   "takeaway": "Useful, but patch quickly: more than 25 CVEs were reported this year.",
+   "azure": {
+    "note": "Azure API Management can act as the AI gateway for models, MCP tools and agents, with no proxy for you to patch.",
+    "url": "https://learn.microsoft.com/azure/api-management/genai-gateway-capabilities",
+    "title": "AI gateway in Azure API Management"
+   },
+   "providers": []
+  },
+  {
+   "number": 51,
+   "name": "Microsoft Copilot Retrieval API",
+   "quadrant": "platforms",
+   "ring": "trial",
+   "page": 31,
+   "id": "microsoft-copilot-retrieval-api",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "ai-architecture",
+    "data",
+    "security"
+   ],
+   "gist": "Retrieval over SharePoint, OneDrive and connector content that respects each user's permissions.",
+   "takeaway": "If the knowledge already lives in Microsoft 365, try this before building your own RAG pipeline.",
+   "azure": {
+    "note": "This one is Microsoft's own. It grounds agents in SharePoint, OneDrive and connector content while respecting each user's permissions.",
+    "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/overview",
+    "title": "Microsoft 365 Copilot Retrieval API"
+   },
+   "providers": []
+  },
+  {
+   "number": 52,
+   "name": "Restate",
+   "quadrant": "platforms",
+   "ring": "trial",
+   "page": 32,
+   "id": "restate",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [
+    "temporal"
+   ],
+   "topics": [
+    "software-architecture"
+   ],
+   "gist": "Records every step a service takes, so it resumes where it stopped after a failure.",
+   "takeaway": "Good for long processes with human waits and retries. Check the server license.",
+   "azure": {
+    "note": "Durable Functions with the managed Durable Task Scheduler solves the same problem natively.",
+    "url": "https://learn.microsoft.com/azure/durable-task/durable-functions/durable-functions-overview",
+    "title": "Durable Functions overview"
+   },
+   "providers": []
+  },
+  {
+   "number": 53,
+   "name": "Talos Linux",
+   "quadrant": "platforms",
+   "ring": "trial",
+   "page": 32,
+   "id": "talos-linux",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "cloud-platform",
+    "security"
+   ],
+   "gist": "A stripped-down, unchangeable Linux made only for running Kubernetes.",
+   "takeaway": "Relevant if you run your own nodes. Skip it if your cluster is managed.",
+   "azure": {
+    "note": "Azure Container Linux for AKS is the similar idea: an immutable node image derived from Flatcar.",
+    "url": "https://learn.microsoft.com/azure/aks/azure-container-linux-overview",
+    "title": "Azure Container Linux for AKS"
+   },
+   "providers": [
+    "aws"
+   ]
+  },
+  {
+   "number": 54,
+   "name": "Temporal",
+   "quadrant": "platforms",
+   "ring": "trial",
+   "page": 32,
+   "id": "temporal",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [],
+   "topics": [
+    "software-architecture",
+    "cloud-platform"
+   ],
+   "gist": "Keeps long-running business processes going through failures, with retries, state and human checkpoints.",
+   "takeaway": "A good fit for provisioning and control planes where state must survive restarts.",
+   "azure": {
+    "note": "Compare it with Durable Functions and the Durable Task Scheduler before adding another platform to run.",
+    "url": "https://learn.microsoft.com/azure/durable-task/scheduler/durable-task-scheduler",
+    "title": "Durable Task Scheduler"
+   },
+   "providers": []
+  },
+  {
+   "number": 55,
+   "name": "vCluster",
+   "quadrant": "platforms",
+   "ring": "trial",
+   "page": 32,
+   "id": "vcluster",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "cloud-platform"
+   ],
+   "gist": "Gives each tenant its own virtual Kubernetes cluster inside a shared one.",
+   "takeaway": "A middle ground when namespaces are too weak and separate clusters too costly.",
+   "azure": {
+    "note": "Read the AKS isolation guidance first. Namespaces are the simple option, separate clusters the strong one, and vCluster sits between them.",
+    "url": "https://learn.microsoft.com/azure/aks/operator-best-practices-cluster-isolation",
+    "title": "Cluster isolation in AKS"
+   },
+   "providers": []
+  },
+  {
+   "number": 56,
+   "name": "VictoriaLogs",
+   "quadrant": "platforms",
+   "ring": "trial",
+   "page": 33,
+   "id": "victorialogs",
+   "status": "new",
+   "mentions": [
+    "victoriametrics"
+   ],
+   "topics": [
+    "cloud-platform"
+   ],
+   "gist": "Log storage that is lighter to run than Elasticsearch and needs less label planning than Loki.",
+   "takeaway": "Worth a trial for high-volume Kubernetes logs you manage yourself.",
+   "azure": {
+    "note": "In Azure Monitor Logs, the Basic and Auxiliary table plans are the managed way to make verbose logs cheaper.",
+    "url": "https://learn.microsoft.com/azure/azure-monitor/logs/data-platform-logs",
+    "title": "Azure Monitor Logs overview"
+   },
+   "providers": []
+  },
+  {
+   "number": 57,
+   "name": "Agent Client Protocol (ACP)",
+   "quadrant": "platforms",
+   "ring": "assess",
+   "page": 33,
+   "id": "agent-client-protocol-acp",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "A common protocol between editors and coding agents, like the Language Server Protocol for languages.",
+   "takeaway": "It keeps the agent replaceable. MCP connects agents to tools, and ACP connects clients to agents.",
+   "providers": []
+  },
+  {
+   "number": 58,
+   "name": "Agent Plugins",
+   "quadrant": "platforms",
+   "ring": "assess",
+   "page": 34,
+   "id": "agent-plugins",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "An open format for packaging agent skills and MCP servers so they work across vendors.",
+   "takeaway": "Package your internal skills this way to avoid lock-in.",
+   "providers": [
+    "aws"
+   ]
+  },
+  {
+   "number": 59,
+   "name": "agentgateway",
+   "quadrant": "platforms",
+   "ring": "assess",
+   "page": 34,
+   "id": "agentgateway",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "ai-architecture",
+    "cloud-platform",
+    "security"
+   ],
+   "gist": "One gateway for model, MCP and agent-to-agent traffic, with strong Kubernetes support.",
+   "takeaway": "Most valuable when you host models yourself and want cache-aware routing.",
+   "azure": {
+    "note": "Azure API Management covers much of this as a managed service. agentgateway is more interesting when you host models yourself on AKS.",
+    "url": "https://learn.microsoft.com/azure/api-management/genai-gateway-capabilities",
+    "title": "AI gateway in Azure API Management"
+   },
+   "providers": []
+  },
+  {
+   "number": 60,
+   "name": "AWS DevOps Agent",
+   "quadrant": "platforms",
+   "ring": "assess",
+   "page": 34,
+   "id": "aws-devops-agent",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "cloud-platform",
+    "agentic-ai"
+   ],
+   "gist": "A managed AWS agent that investigates incidents and suggests likely causes and fixes.",
+   "takeaway": "Limit what triggers it and track spend, because it bills per second of work.",
+   "azure": {
+    "note": "Azure SRE Agent is the direct counterpart: it investigates incidents across your Azure resources, telemetry and code.",
+    "url": "https://learn.microsoft.com/azure/sre-agent/overview",
+    "title": "Azure SRE Agent overview"
+   },
+   "providers": [
+    "aws"
+   ]
+  },
+  {
+   "number": 61,
+   "name": "Claude Managed Agents",
+   "quadrant": "platforms",
+   "ring": "assess",
+   "page": 34,
+   "id": "claude-managed-agents",
+   "status": "new",
+   "mentions": [
+    "managed-agents-runtime"
+   ],
+   "topics": [
+    "agentic-ai",
+    "ai-architecture"
+   ],
+   "gist": "Anthropic's hosted service for running agents, including sandbox, schedule and monitoring.",
+   "takeaway": "Quick to start. Weigh the beta status, Claude-only models and stored sessions.",
+   "azure": {
+    "note": "Foundry Agent Service is the Azure-hosted alternative, and it is not tied to one model provider.",
+    "url": "https://learn.microsoft.com/azure/foundry/agents/overview",
+    "title": "Agents in Microsoft Foundry"
+   },
+   "providers": [
+    "aws",
+    "gcp"
+   ]
+  },
+  {
+   "number": 62,
+   "name": "Decision models",
+   "quadrant": "platforms",
+   "ring": "assess",
+   "page": 35,
+   "id": "decision-models",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "ai-models",
+    "ai-architecture"
+   ],
+   "gist": "Small models that return a calibrated choice, score or yes/no probability instead of text.",
+   "takeaway": "Consider one wherever you use an LLM only to classify or route.",
+   "providers": []
+  },
+  {
+   "number": 63,
+   "name": "KAITO",
+   "quadrant": "platforms",
+   "ring": "assess",
+   "page": 35,
+   "id": "kaito",
+   "status": "new",
+   "mentions": [
+    "small-language-models",
+    "kserve",
+    "open-weight-models"
+   ],
+   "topics": [
+    "ai-models",
+    "cloud-platform"
+   ],
+   "gist": "Describe the model you want on Kubernetes, and it sets up the GPU nodes and serves it.",
+   "takeaway": "A simple way to self-host a model. Choose KServe for a broader inference stack.",
+   "azure": {
+    "note": "KAITO is available as a managed AKS add-on, and AKS is where its GPU provisioning is most mature.",
+    "url": "https://learn.microsoft.com/azure/aks/ai-toolchain-operator",
+    "title": "AI toolchain operator add-on for AKS"
+   },
+   "providers": []
+  },
+  {
+   "number": 64,
+   "name": "llm-d",
+   "quadrant": "platforms",
+   "ring": "assess",
+   "page": 36,
+   "id": "llm-d",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "ai-models",
+    "cloud-platform",
+    "ai-architecture"
+   ],
+   "gist": "Spreads LLM serving over many machines and sends requests to where the cache is already warm.",
+   "takeaway": "Relevant at large scale, when latency targets and GPU cost both matter.",
+   "providers": []
+  },
+  {
+   "number": 65,
+   "name": "Netris",
+   "quadrant": "platforms",
+   "ring": "assess",
+   "page": 36,
+   "id": "netris",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "cloud-platform"
+   ],
+   "gist": "Automates data-center networks for GPU clusters, making switches feel like cloud networking.",
+   "takeaway": "Only relevant if you build private clouds or AI data centers.",
+   "providers": []
+  },
+  {
+   "number": 66,
+   "name": "Omnigent",
+   "quadrant": "platforms",
+   "ring": "assess",
+   "page": 37,
+   "id": "omnigent",
+   "status": "new",
+   "mentions": [
+    "openai-codex",
+    "pi",
+    "agent-client-protocol-acp",
+    "herdr"
+   ],
+   "topics": [
+    "agentic-ai",
+    "security",
+    "engineering-practice"
+   ],
+   "gist": "A layer above several coding agents that adds shared policies, spending caps and sandboxing.",
+   "takeaway": "Interesting for mixed-agent organizations, but it is still alpha.",
+   "providers": []
+  },
+  {
+   "number": 67,
+   "name": "VAST DataStore",
+   "quadrant": "platforms",
+   "ring": "assess",
+   "page": 37,
+   "id": "vast-datastore",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "cloud-platform",
+    "data"
+   ],
+   "gist": "Very fast shared storage that keeps expensive GPUs from waiting on data.",
+   "takeaway": "Consider it for large training clusters. It is costly and ties you to one vendor.",
+   "azure": {
+    "note": "Azure Managed Lustre is the native high-throughput option for training data and checkpoints.",
+    "url": "https://learn.microsoft.com/azure/azure-managed-lustre/tiered-checkpoints",
+    "title": "Tiered checkpoints with Azure Managed Lustre"
+   },
+   "providers": []
+  },
+  {
+   "number": 68,
+   "name": "mise",
+   "quadrant": "tools",
+   "ring": "adopt",
+   "page": 39,
+   "id": "mise",
+   "status": "unchanged",
+   "mentions": [],
+   "topics": [
+    "engineering-practice"
+   ],
+   "gist": "One tool for language versions, environment variables and project tasks.",
+   "takeaway": "A good default for giving every repository the same setup.",
+   "providers": []
+  },
+  {
+   "number": 69,
+   "name": "OpenAI Codex",
+   "quadrant": "tools",
+   "ring": "adopt",
+   "page": 39,
+   "id": "openai-codex",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [
+    "opencode",
+    "coding-harness-for-general-purpose-agents",
+    "open-weight-models"
+   ],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "OpenAI's coding agent, now recommended for daily use, with sandboxing and central controls.",
+   "takeaway": "Its open-source loop also works as a base for other agents and models.",
+   "providers": []
+  },
+  {
+   "number": 70,
+   "name": "OpenCode",
+   "quadrant": "tools",
+   "ring": "adopt",
+   "page": 39,
+   "id": "opencode",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [
+    "open-weight-models",
+    "enterprise-harness",
+    "local-coding-models"
+   ],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "A popular open-source coding agent that works with many models and can run without a screen.",
+   "takeaway": "A solid base for a custom enterprise setup with self-hosted models.",
+   "providers": []
+  },
+  {
+   "number": 71,
+   "name": "Act",
+   "quadrant": "tools",
+   "ring": "trial",
+   "page": 39,
+   "id": "act",
+   "status": "new",
+   "mentions": [
+    "agent-pipeline-responsibility",
+    "zizmor"
+   ],
+   "topics": [
+    "engineering-practice"
+   ],
+   "gist": "Runs GitHub Actions on your own machine for quick feedback.",
+   "takeaway": "Let agents check workflows locally before they push. It isn't an exact copy of GitHub.",
+   "providers": []
+  },
+  {
+   "number": 72,
+   "name": "Agent Package Manager",
+   "quadrant": "tools",
+   "ring": "trial",
+   "page": 40,
+   "id": "agent-package-manager",
+   "status": "new",
+   "mentions": [
+    "agent-plugins",
+    "agent-plugin-marketplace",
+    "enterprise-harness"
+   ],
+   "topics": [
+    "agentic-ai",
+    "security",
+    "engineering-practice"
+   ],
+   "gist": "A package manager for agent skills, instructions and MCP servers, with lock files and scanning.",
+   "takeaway": "Treat agent context as a supply chain: version it, pin it and audit it.",
+   "providers": []
+  },
+  {
+   "number": 73,
+   "name": "ast-grep",
+   "quadrant": "tools",
+   "ring": "trial",
+   "page": 40,
+   "id": "ast-grep",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "engineering-practice"
+   ],
+   "gist": "Search and rewrite code by its structure instead of by text.",
+   "takeaway": "Turn your team's conventions into rules that agents get feedback from.",
+   "providers": []
+  },
+  {
+   "number": 74,
+   "name": "Beads",
+   "quadrant": "tools",
+   "ring": "trial",
+   "page": 40,
+   "id": "beads",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [
+    "linear"
+   ],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "A task tracker stored with the code, so agents remember plans and don't collide.",
+   "takeaway": "Pin one version for each shared store, and check what it writes into your agent files.",
+   "providers": []
+  },
+  {
+   "number": 75,
+   "name": "Chaos Mesh",
+   "quadrant": "tools",
+   "ring": "trial",
+   "page": 41,
+   "id": "chaos-mesh",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "cloud-platform",
+    "engineering-practice"
+   ],
+   "gist": "Causes controlled failures in Kubernetes so you can see how systems cope.",
+   "takeaway": "Keep experiments in Git and limit the blast radius.",
+   "azure": {
+    "note": "Azure Chaos Studio can run Chaos Mesh faults against AKS. The tutorials are now labelled classic, so check the current path.",
+    "url": "https://learn.microsoft.com/azure/chaos-studio/chaos-studio-tutorial-aks-portal",
+    "title": "Chaos Mesh faults on AKS"
+   },
+   "providers": []
+  },
+  {
+   "number": 76,
+   "name": "Cube Core",
+   "quadrant": "tools",
+   "ring": "trial",
+   "page": 41,
+   "id": "cube-core",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "data",
+    "software-architecture"
+   ],
+   "gist": "Define business metrics once in code, then use them in dashboards, apps and AI agents.",
+   "takeaway": "Worth it when teams report different numbers for the same metric.",
+   "azure": {
+    "note": "In a Microsoft data estate, Fabric and Power BI semantic models already play this role.",
+    "url": "https://learn.microsoft.com/fabric/fundamentals/store-data",
+    "title": "Store data in Microsoft Fabric"
+   },
+   "providers": []
+  },
+  {
+   "number": 77,
+   "name": "Figma Code Connect",
+   "quadrant": "tools",
+   "ring": "trial",
+   "page": 41,
+   "id": "figma-code-connect",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "engineering-practice"
+   ],
+   "gist": "Links Figma components to your real UI code so generated screens use your design system.",
+   "takeaway": "Only as good as the design system behind it. Keep lint and snapshot checks.",
+   "providers": []
+  },
+  {
+   "number": 78,
+   "name": "FluxMarkdown",
+   "quadrant": "tools",
+   "ring": "trial",
+   "page": 42,
+   "id": "fluxmarkdown",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "engineering-practice"
+   ],
+   "gist": "Preview Markdown, diagrams and formulas straight from the macOS Finder.",
+   "takeaway": "A small convenience for anyone who reads agent-written docs all day.",
+   "providers": []
+  },
+  {
+   "number": 79,
+   "name": "Git AI",
+   "quadrant": "tools",
+   "ring": "trial",
+   "page": 42,
+   "id": "git-ai",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [],
+   "topics": [
+    "engineering-practice",
+    "agentic-ai"
+   ],
+   "gist": "Records which lines AI wrote, and with which agent, model and prompt.",
+   "takeaway": "Useful where you need accountability or an audit trail for generated code.",
+   "providers": []
+  },
+  {
+   "number": 80,
+   "name": "Linear",
+   "quadrant": "tools",
+   "ring": "trial",
+   "page": 42,
+   "id": "linear",
+   "status": "new",
+   "mentions": [
+    "openai-codex",
+    "beads"
+   ],
+   "topics": [
+    "engineering-practice",
+    "agentic-ai"
+   ],
+   "gist": "An issue tracker where coding agents can be assigned work like team members.",
+   "takeaway": "Consider it if you want agents to pick up tasks directly from the backlog.",
+   "providers": []
+  },
+  {
+   "number": 81,
+   "name": "mattpocock/skills",
+   "quadrant": "tools",
+   "ring": "trial",
+   "page": 43,
+   "id": "mattpocock-skills",
+   "status": "new",
+   "mentions": [
+    "grilling",
+    "agent-skill-cognitive-surrender"
+   ],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "Small, adaptable skills that bring sound engineering habits to coding agents.",
+   "takeaway": "Read them and take the few that fit, rather than installing the whole set.",
+   "providers": []
+  },
+  {
+   "number": 82,
+   "name": "OpenSpec",
+   "quadrant": "tools",
+   "ring": "trial",
+   "page": 43,
+   "id": "openspec",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [
+    "ai-driven-documentation-sprawl"
+   ],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "Lightweight spec-first development that also suits existing codebases.",
+   "takeaway": "Changes are recorded against one living spec, but someone still has to maintain it.",
+   "providers": []
+  },
+  {
+   "number": 83,
+   "name": "OpenWiki",
+   "quadrant": "tools",
+   "ring": "trial",
+   "page": 43,
+   "id": "openwiki",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice",
+    "data"
+   ],
+   "gist": "Writes and refreshes a wiki for your codebase that both people and agents can use.",
+   "takeaway": "Tie updates to source changes, and check the accuracy regularly.",
+   "providers": []
+  },
+  {
+   "number": 84,
+   "name": "Pi",
+   "quadrant": "tools",
+   "ring": "trial",
+   "page": 43,
+   "id": "pi",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [
+    "opencode"
+   ],
+   "topics": [
+    "agentic-ai",
+    "ai-architecture"
+   ],
+   "gist": "A minimal agent toolkit that you extend yourself, now used inside many other tools.",
+   "takeaway": "Good for embedding. For a ready-made enterprise coding agent, choose OpenCode.",
+   "providers": []
+  },
+  {
+   "number": 85,
+   "name": "Sourcebot",
+   "quadrant": "tools",
+   "ring": "trial",
+   "page": 44,
+   "id": "sourcebot",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "engineering-practice",
+    "agentic-ai"
+   ],
+   "gist": "Self-hosted search over thousands of repositories, for people and for agents through MCP.",
+   "takeaway": "Helpful for big refactors that cross repositories.",
+   "providers": []
+  },
+  {
+   "number": 86,
+   "name": "Timefold Solver",
+   "quadrant": "tools",
+   "ring": "trial",
+   "page": 44,
+   "id": "timefold-solver",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "software-architecture",
+    "data"
+   ],
+   "gist": "Solves scheduling and routing problems from rules you define, with no training data.",
+   "takeaway": "Remember it when a problem is really optimization and not a job for an LLM.",
+   "providers": []
+  },
+  {
+   "number": 87,
+   "name": "AgentsView",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 44,
+   "id": "agentsview",
+   "status": "new",
+   "mentions": [
+    "context-profiling",
+    "openai-codex",
+    "opencode",
+    "pi"
+   ],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "Browse your past coding-agent sessions to see cost, cache use and habits.",
+   "takeaway": "It is local-first, so it is easy to try without sharing sessions.",
+   "providers": []
+  },
+  {
+   "number": 88,
+   "name": "Apple container",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 44,
+   "id": "apple-container",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "engineering-practice",
+    "cloud-platform"
+   ],
+   "gist": "Runs Linux containers on a Mac, each in its own small virtual machine.",
+   "takeaway": "A possible Docker Desktop alternative for local work on Apple silicon.",
+   "providers": []
+  },
+  {
+   "number": 89,
+   "name": "Deepsec",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 45,
+   "id": "deepsec",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "security",
+    "agentic-ai"
+   ],
+   "gist": "Scans code for vulnerabilities by finding risky files first, then sending AI reviewers to them.",
+   "takeaway": "The mix of fixed rules and focused agents is a good pattern to copy.",
+   "providers": []
+  },
+  {
+   "number": 90,
+   "name": "DeepSeek Harness (DSH)",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 45,
+   "id": "deepseek-harness-dsh",
+   "status": "new",
+   "mentions": [
+    "enterprise-harness"
+   ],
+   "topics": [
+    "agentic-ai",
+    "ai-architecture"
+   ],
+   "gist": "DeepSeek's open agent runtime, where every part is a replaceable plugin.",
+   "takeaway": "Look at its append-only session log, which lets you replay what an agent did.",
+   "providers": []
+  },
+  {
+   "number": 91,
+   "name": "Entire CLI",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 45,
+   "id": "entire-cli",
+   "status": "unchanged",
+   "mentions": [
+    "openai-codex",
+    "opencode",
+    "pi",
+    "agentsview"
+   ],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "Saves coding-agent sessions next to the commits they produced, for the whole team to see.",
+   "takeaway": "Needs a team with high trust. Ask people before you turn it on.",
+   "providers": []
+  },
+  {
+   "number": 92,
+   "name": "FreeToken",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 46,
+   "id": "freetoken",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "ai-models"
+   ],
+   "gist": "Runs very large open models on ordinary hardware by moving parts in and out of the GPU.",
+   "takeaway": "Worth watching if you want bigger local models without buying new GPUs.",
+   "providers": []
+  },
+  {
+   "number": 93,
+   "name": "GLM",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 46,
+   "id": "glm",
+   "status": "new",
+   "mentions": [
+    "open-weight-models"
+   ],
+   "topics": [
+    "ai-models"
+   ],
+   "gist": "A family of open-weight models that competes with the best proprietary ones at coding.",
+   "takeaway": "Set the reasoning effort for each task, because it can overthink simple ones.",
+   "providers": []
+  },
+  {
+   "number": 94,
+   "name": "Habit Hooks",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 46,
+   "id": "habit-hooks",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "Turns bare linter errors into advice that helps an agent fix the real design problem.",
+   "takeaway": "A clear example of feedback that agents can learn from in the loop.",
+   "providers": []
+  },
+  {
+   "number": 95,
+   "name": "Herdr",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 46,
+   "id": "herdr",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice"
+   ],
+   "gist": "A terminal workspace that shows which of your coding agents are working, blocked or done.",
+   "takeaway": "Try it if you already run several sessions in tmux.",
+   "providers": []
+  },
+  {
+   "number": 96,
+   "name": "Hunk",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 47,
+   "id": "hunk",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "engineering-practice",
+    "agentic-ai"
+   ],
+   "gist": "A terminal diff viewer where the agent can explain its changes beside the code.",
+   "takeaway": "See whether the notes speed up review or just add reading.",
+   "providers": []
+  },
+  {
+   "number": 97,
+   "name": "nono.sh",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 47,
+   "id": "nono-sh",
+   "status": "new",
+   "mentions": [
+    "openai-codex"
+   ],
+   "topics": [
+    "security",
+    "agentic-ai"
+   ],
+   "gist": "A light sandbox for agents that uses the operating system's own protections.",
+   "takeaway": "An easy first step if containers feel too heavy for developers.",
+   "providers": []
+  },
+  {
+   "number": 98,
+   "name": "OpenResearch CLI (orx)",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 47,
+   "id": "openresearch-cli-orx",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "agentic-ai",
+    "ai-models"
+   ],
+   "gist": "Turns coding agents into researchers that run repeatable experiments in parallel.",
+   "takeaway": "Useful for checking whether a paper's results hold in your own context.",
+   "providers": []
+  },
+  {
+   "number": 99,
+   "name": "Safe Chain",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 48,
+   "id": "safe-chain",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "security",
+    "engineering-practice"
+   ],
+   "gist": "Blocks known-malicious and brand-new npm and Python packages before they install.",
+   "takeaway": "Set a minimum release age in your package manager first, then see what this adds.",
+   "providers": []
+  },
+  {
+   "number": 100,
+   "name": "Swamp",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 48,
+   "id": "swamp",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "agentic-ai",
+    "engineering-practice",
+    "cloud-platform"
+   ],
+   "gist": "Agents write reusable, versioned automation instead of doing each operation by hand.",
+   "takeaway": "Try it on low-risk internal work first, and check the license.",
+   "providers": []
+  },
+  {
+   "number": 101,
+   "name": "Vale",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 48,
+   "id": "vale",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "engineering-practice"
+   ],
+   "gist": "Checks writing against style rules, the way a linter checks code.",
+   "takeaway": "Add it to CI for docs. It catches style problems, not wrong facts.",
+   "providers": []
+  },
+  {
+   "number": 102,
+   "name": "Varlock",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 49,
+   "id": "varlock",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "security",
+    "engineering-practice"
+   ],
+   "gist": "Describes settings in a schema and supplies secrets at run time, so agents never see them.",
+   "takeaway": "A good replacement for .env files wherever agents work.",
+   "azure": {
+    "note": "Varlock can read from Azure Key Vault, so secrets stay there and out of the agent's context.",
+    "url": "https://learn.microsoft.com/azure/developer/github/github-actions-key-vault",
+    "title": "Key Vault in GitHub Actions"
+   },
+   "providers": [
+    "aws"
+   ]
+  },
+  {
+   "number": 103,
+   "name": "zizmor",
+   "quadrant": "tools",
+   "ring": "assess",
+   "page": 49,
+   "id": "zizmor",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "security",
+    "engineering-practice"
+   ],
+   "gist": "Finds security mistakes in GitHub Actions workflows.",
+   "takeaway": "Add it as a pre-commit hook. It is free and gives the same answer every time.",
+   "azure": {
+    "note": "If your workflows deploy to Azure, also use a managed identity or OpenID Connect so there are no stored cloud secrets to steal.",
+    "url": "https://learn.microsoft.com/azure/developer/github/connect-from-azure-identity",
+    "title": "Azure Login with a managed identity"
+   },
+   "providers": []
+  },
+  {
+   "number": 104,
+   "name": "Open Data Contract Standard (ODCS)",
+   "quadrant": "languages-and-frameworks",
+   "ring": "adopt",
+   "page": 51,
+   "id": "open-data-contract-standard-odcs",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "data",
+    "software-architecture"
+   ],
+   "gist": "A standard YAML format for what a data product promises: schema, quality and service levels.",
+   "takeaway": "Use it as the default when teams publish data for others.",
+   "azure": {
+    "note": "Microsoft Purview handles data products and quality rules. ODCS can be the portable contract you keep in Git beside it.",
+    "url": "https://learn.microsoft.com/purview/data-governance-get-started",
+    "title": "Microsoft Purview data governance"
+   },
+   "providers": []
+  },
+  {
+   "number": 105,
+   "name": "BoTorch",
+   "quadrant": "languages-and-frameworks",
+   "ring": "trial",
+   "page": 51,
+   "id": "botorch",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "data",
+    "ai-models"
+   ],
+   "gist": "Finds good settings or recipes with few experiments, using Bayesian optimization.",
+   "takeaway": "Fits R&D problems where every test is slow or expensive.",
+   "providers": []
+  },
+  {
+   "number": 106,
+   "name": "Deep Agents",
+   "quadrant": "languages-and-frameworks",
+   "ring": "trial",
+   "page": 51,
+   "id": "deep-agents",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "agentic-ai",
+    "ai-architecture"
+   ],
+   "gist": "LangChain's ready-made structure for long-running agents, with planning, subagents and memory.",
+   "takeaway": "Use it for the hard step inside a larger LangGraph workflow.",
+   "providers": []
+  },
+  {
+   "number": 107,
+   "name": "Kagent",
+   "quadrant": "languages-and-frameworks",
+   "ring": "trial",
+   "page": 51,
+   "id": "kagent",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [],
+   "topics": [
+    "agentic-ai",
+    "cloud-platform",
+    "ai-architecture"
+   ],
+   "gist": "Defines AI agents as Kubernetes resources, so you deploy them like everything else.",
+   "takeaway": "A natural fit for teams already strong in Kubernetes and GitOps.",
+   "azure": {
+    "note": "Kagent should fit teams already on AKS. If you would rather not run the platform, compare it with Foundry hosted agents.",
+    "url": "https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents",
+    "title": "What are hosted agents?"
+   },
+   "providers": []
+  },
+  {
+   "number": 108,
+   "name": "OpenFGA",
+   "quadrant": "languages-and-frameworks",
+   "ring": "trial",
+   "page": 52,
+   "id": "openfga",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "software-architecture",
+    "security"
+   ],
+   "gist": "Answers \"can this user access this item?\" from relationships, in the style of Google Zanzibar.",
+   "takeaway": "Consider it when roles alone can't express your permissions.",
+   "azure": {
+    "note": "Entra ID and Azure ABAC protect Azure resources. OpenFGA is for permissions inside your own application.",
+    "url": "https://learn.microsoft.com/azure/role-based-access-control/conditions-overview",
+    "title": "What is Azure ABAC?"
+   },
+   "providers": []
+  },
+  {
+   "number": 109,
+   "name": "Presidio",
+   "quadrant": "languages-and-frameworks",
+   "ring": "trial",
+   "page": 52,
+   "id": "presidio",
+   "status": "unchanged",
+   "mentions": [],
+   "topics": [
+    "security",
+    "data"
+   ],
+   "gist": "Finds and masks personal data in text before it goes any further.",
+   "takeaway": "Put it in front of LLM calls, but don't rely on it as the only protection.",
+   "azure": {
+    "note": "Azure Language has a managed PII detection service. Presidio is the choice when the text must stay in your own process.",
+    "url": "https://learn.microsoft.com/azure/ai-services/language-service/personally-identifiable-information/overview",
+    "title": "PII detection in Azure Language"
+   },
+   "providers": []
+  },
+  {
+   "number": 110,
+   "name": "Promptfoo",
+   "quadrant": "languages-and-frameworks",
+   "ring": "trial",
+   "page": 52,
+   "id": "promptfoo",
+   "status": "moved",
+   "moved": "in",
+   "mentions": [
+    "stateful-guardrails"
+   ],
+   "topics": [
+    "security",
+    "ai-architecture",
+    "engineering-practice"
+   ],
+   "gist": "Tests prompts and agents, and attacks them to find weaknesses.",
+   "takeaway": "Turn one-off probing into a suite that runs after every fix. Check what its hosted parts send out.",
+   "azure": {
+    "note": "Foundry has its own AI Red Teaming Agent, so you can compare results from both.",
+    "url": "https://learn.microsoft.com/azure/foundry/concepts/ai-red-teaming-agent",
+    "title": "AI Red Teaming Agent"
+   },
+   "providers": []
+  },
+  {
+   "number": 111,
+   "name": "Apple Core AI",
+   "quadrant": "languages-and-frameworks",
+   "ring": "assess",
+   "page": 53,
+   "id": "apple-core-ai",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "ai-models",
+    "ai-architecture"
+   ],
+   "gist": "Apple's new framework for running AI models on its own devices.",
+   "takeaway": "Relevant for iOS apps that need privacy or offline AI. Its evaluation tools stand out.",
+   "providers": []
+  },
+  {
+   "number": 112,
+   "name": "CALM",
+   "quadrant": "languages-and-frameworks",
+   "ring": "assess",
+   "page": 53,
+   "id": "calm",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "software-architecture"
+   ],
+   "gist": "Describes your architecture as machine-readable code that tools can check.",
+   "takeaway": "Try it on one system if your diagrams keep drifting from reality.",
+   "providers": []
+  },
+  {
+   "number": 113,
+   "name": "Hindsight",
+   "quadrant": "languages-and-frameworks",
+   "ring": "assess",
+   "page": 53,
+   "id": "hindsight",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "agentic-ai",
+    "ai-architecture"
+   ],
+   "gist": "Long-term memory for agents that merges what it learns over time.",
+   "takeaway": "Compare it with Mem0 on your own cases before paying for the extra model calls.",
+   "providers": []
+  },
+  {
+   "number": 114,
+   "name": "Quint",
+   "quadrant": "languages-and-frameworks",
+   "ring": "assess",
+   "page": 54,
+   "id": "quint",
+   "status": "new",
+   "mentions": [
+    "tla"
+   ],
+   "topics": [
+    "software-architecture",
+    "engineering-practice"
+   ],
+   "gist": "A friendlier language for formally checking designs with tricky concurrency.",
+   "takeaway": "Let an agent write the spec, then review it. It reads much like TypeScript.",
+   "providers": []
+  },
+  {
+   "number": 115,
+   "name": "SolidJS",
+   "quadrant": "languages-and-frameworks",
+   "ring": "assess",
+   "page": 54,
+   "id": "solidjs",
+   "status": "unchanged",
+   "mentions": [],
+   "topics": [
+    "engineering-practice"
+   ],
+   "gist": "A fast JavaScript UI library that now handles server data and loading states itself.",
+   "takeaway": "Worth a look for performance-heavy web apps.",
+   "providers": []
+  },
+  {
+   "number": 116,
+   "name": "spartan/ui",
+   "quadrant": "languages-and-frameworks",
+   "ring": "assess",
+   "page": 54,
+   "id": "spartan-ui",
+   "status": "new",
+   "mentions": [],
+   "topics": [
+    "engineering-practice"
+   ],
+   "gist": "Accessible Angular components whose styling lives in your own code, in the style of shadcn.",
+   "takeaway": "An option for branded Angular design systems. Expect some rough edges when upgrading.",
+   "providers": []
+  },
+  {
+   "number": 117,
+   "name": "TLA+",
+   "quadrant": "languages-and-frameworks",
+   "ring": "assess",
+   "page": 55,
+   "id": "tla",
+   "status": "unchanged",
+   "mentions": [
+    "quint",
+    "mutation-testing"
+   ],
+   "topics": [
+    "software-architecture",
+    "engineering-practice"
+   ],
+   "gist": "A formal language for finding design flaws in distributed systems. AI makes it much easier to use.",
+   "takeaway": "Consider it for the few parts where a subtle bug would be very costly.",
+   "providers": [
+    "aws"
+   ]
+  }
+ ]
+}
