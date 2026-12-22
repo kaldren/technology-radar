@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "23 6 1 * *" # 06:23 UTC on the 1st of every month
   workflow_dispatch:
+    inputs:
+      force:
+        description: Write all notes again for the current edition (uses Anthropic credit)
+        type: boolean
+        default: false
 
 concurrency: site
 
@@ -19,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv run --project pipeline --frozen python pipeline/run.py
+      - run: uv run --project pipeline --frozen python pipeline/run.py ${{ inputs.force && '--force' || '' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       # GitHub switches off schedules in public repositories after 60 days without
@@ -39,7 +44,7 @@ jobs:
 
   deploy:
     needs: update
-    if: ${{ !cancelled() && needs.update.result != 'failure' }}
+    if: ${{ !cancelled() && needs.update.result != 'failure' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

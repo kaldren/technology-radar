@@ -1,10 +1,15 @@
 """Have Claude read an extracted edition and write the learning notes.
 
 Claude only adds notes. It never touches names, rings, status or Thoughtworks'
-text, which come straight from the PDF (see extract.py). Azure links are picked
-from live Microsoft Learn search results, so a made-up URL cannot get through.
+text, which come straight from the PDF (see extract.py). Azure, AWS and Google
+Cloud links are picked from live results of each provider's own documentation
+search, so a made-up URL cannot get through.
 """
+import html
 import json
+import re
+import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from typing import Literal
@@ -33,6 +38,8 @@ class BlipNote(BaseModel):
     gist: str
     takeaway: str
     azure_search: str
+    aws_search: str
+    gcp_search: str
 
 
 class BlipNotes(BaseModel):
@@ -63,15 +70,15 @@ class EditionNote(BaseModel):
     startHere: list[StartHere]
 
 
-class AzureNote(BaseModel):
+class CloudNote(BaseModel):
     id: str
     relevant: bool
     note: str
     url: str
 
 
-class AzureNotes(BaseModel):
-    notes: list[AzureNote]
+class CloudNotes(BaseModel):
+    notes: list[CloudNote]
 
 
 def ask(client, prompt, schema):
@@ -106,7 +113,9 @@ Write one note for each of these {len(blips)} blips, using its exact id.
 - topics: one to three that fit best, most important first.
 - gist: what it is and why it matters, in one or two sentences, at most 25 words.
 - takeaway: what an architect should do or decide, at most 25 words. Respect the ring: do not recommend something in caution.
-- azure_search: a Microsoft Learn search query for the Azure or Microsoft service that natively does this job, competes with it or hosts it. Leave it empty when there is no real connection. Most blips have none.""", BlipNotes)
+- azure_search: a Microsoft Learn search query for the Azure or Microsoft service that natively does this job, competes with it or hosts it. Leave it empty when there is no real connection. Many blips have none.
+- aws_search: the same for AWS, as a search of the AWS documentation.
+- gcp_search: the same for Google Cloud, as a search of the Google Cloud documentation.""", BlipNotes)
     return {n.id: n for n in result.notes}
 
 
@@ -128,33 +137,91 @@ Summarise the {raw["edition"]["name"]} edition for the reader.
 Use only blip ids from the list.""", EditionNote)
 
 
-def learn_search(query):
-    """Search Microsoft Learn through its public docs endpoint."""
-    call = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
-            "params": {"name": "microsoft_docs_search", "arguments": {"query": query}}}
-    request = urllib.request.Request("https://learn.microsoft.com/api/mcp", json.dumps(call).encode(), {
+def call_tool(url, tool, arguments):
+    """Call one tool of a public documentation MCP server and return its text."""
+    call = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": tool, "arguments": arguments}}
+    request = urllib.request.Request(url, json.dumps(call).encode(), {
         "Content-Type": "application/json", "Accept": "application/json, text/event-stream"})
+    # Both AWS and Google limit how often you may search without a key.
+    for _ in range(12):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as r:
+                reply = r.read().decode()
+        except urllib.error.HTTPError as e:
+            if e.code != 429:
+                raise
+        else:
+            data = next((line[5:] for line in reply.splitlines() if line.startswith("data:")), reply)
+            text = json.loads(data)["result"]["content"][0]["text"]
+            if text.startswith("{"):
+                return json.loads(text)
+            if "rate limit" not in text.lower():
+                raise RuntimeError(f"{url} answered: {text[:200]}")
+        time.sleep(15)
+    raise RuntimeError(f"{url} kept refusing searches because of its rate limit")
+
+
+def search_azure(query):
+    found = call_tool("https://learn.microsoft.com/api/mcp", "microsoft_docs_search", {"query": query})
+    return [(x["contentUrl"].split("#")[0], x["title"], x["content"]) for x in found["results"]]
+
+
+def search_aws(query):
+    found = call_tool("https://knowledge-mcp.global.api.aws", "aws___search_documentation", {"search_phrase": query, "limit": 8})
+    return [(x["url"], x["title"], x["context"]) for x in found["content"]["result"]
+            if x.get("url", "").startswith(("https://docs.aws.amazon.com/", "https://aws.amazon.com/"))]
+
+
+def search_gcp(query):
+    found = call_tool("https://developerknowledge.googleapis.com/mcp", "search_documents", {"query": query})
+    # Google gives no page title, so page_title() reads it once a page is chosen.
+    return [("https://" + x["parent"].removeprefix("documents/"), "", x["content"]) for x in found["results"]]
+
+
+CLOUDS = {"azure": ("Azure", "Microsoft", search_azure),
+          "aws": ("AWS", "AWS", search_aws),
+          "gcp": ("Google Cloud", "Google", search_gcp)}
+
+
+def page_title(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(request, timeout=60) as r:
-        reply = r.read().decode()
-    data = next(line[5:] for line in reply.splitlines() if line.startswith("data:"))
-    found = {}
-    for x in json.loads(json.loads(data)["result"]["content"][0]["text"])["results"]:
-        url = x["contentUrl"].split("#")[0]
-        found.setdefault(url, {"title": x["title"], "url": url, "about": x["content"][:600]})
-    return list(found.values())[:6]
+        page = r.read().decode("utf-8", "replace")
+    title = re.search(r"<title[^>]*>(.*?)</title>", page, re.S)
+    return html.unescape(title[1]).split("|")[0].strip() if title else url
 
 
-def note_azure(client, items):
+def note_cloud(client, cloud, items):
+    name, company, _ = CLOUDS[cloud]
     blocks = "\n\n".join(
         f'<blip id="{b["id"]}" name="{b["name"]}" ring="{b["ring"]}">\n{text_of(b)}\n<search_results>\n{json.dumps(found)}\n</search_results>\n</blip>'
         for b, found in items)
     result = ask(client, f"""{blocks}
 
-For each blip, say how it relates to Azure, using only the Microsoft Learn search results given with it.
+For each blip, say how it relates to {name}, using only the {company} documentation search results given with it.
 - relevant: false when no result is a real match. Then leave note and url empty.
-- note: at most 30 words. Name the Microsoft service and when to choose it over the blip. Mention preview, classic or retirement labels.
-- url: copied exactly from that blip's search results.""", AzureNotes)
+- note: at most 30 words. Name the {company} service and when to choose it over the blip. Mention preview, classic or retirement labels.
+- url: copied exactly from that blip's search results. Prefer an overview page to a blog post or API reference.""", CloudNotes)
     return {n.id: n for n in result.notes}
+
+
+def cloud_notes(client, cloud, blips, noted):
+    """Notes for one cloud: {blip id: {note, url, title}}. Searches run one by one to respect rate limits."""
+    items = []
+    for b in blips:
+        query = getattr(noted[b["id"]], f"{cloud}_search").strip() if b["id"] in noted else ""
+        if query:
+            found = {}
+            for url, title, about in CLOUDS[cloud][2](query):
+                found.setdefault(url, {"title": title, "url": url, "about": about[:600]})
+            items.append((b, list(found.values())[:6]))
+    notes = {}
+    for part in chunks(items, CHUNK):
+        titles = {b["id"]: {r["url"]: r["title"] for r in found} for b, found in part}
+        for i, n in note_cloud(client, cloud, part).items():
+            if n.relevant and n.url in titles.get(i, {}):
+                notes[i] = {"note": n.note, "url": n.url, "title": titles[i][n.url] or page_title(n.url)}
+    return notes
 
 
 def chunks(items, size):
@@ -164,25 +231,17 @@ def chunks(items, size):
 def enrich(raw):
     client = anthropic.Anthropic()
     blips = raw["blips"]
-    by_id = {b["id"]: b for b in blips}
 
     with ThreadPoolExecutor(4) as pool:
         edition = pool.submit(note_edition, client, raw)
         noted = {}
         for part in pool.map(lambda c: note_blips(client, c), chunks(blips, CHUNK)):
             noted.update(part)
-        wanted = [by_id[i] for i, n in noted.items() if i in by_id and n.azure_search.strip()]
-        found = list(pool.map(lambda b: learn_search(noted[b["id"]].azure_search), wanted))
-        azure = {}
-        for part in pool.map(lambda c: note_azure(client, c), chunks(list(zip(wanted, found)), CHUNK)):
-            azure.update(part)
+        clouds = {c: pool.submit(cloud_notes, client, c, blips, noted) for c in CLOUDS}
+        clouds = {c: job.result() for c, job in clouds.items()}
         edition = edition.result().model_dump()
 
-    links = {b["id"]: {r["url"]: r["title"] for r in f} for b, f in zip(wanted, found)}
-    notes = {}
-    for i, n in noted.items():
-        notes[i] = {"topics": n.topics, "gist": n.gist, "takeaway": n.takeaway}
-        a = azure.get(i)
-        if a and a.relevant and a.url in links.get(i, {}):
-            notes[i]["azure"] = {"note": a.note, "url": a.url, "title": links[i][a.url]}
+    notes = {i: {"topics": n.topics, "gist": n.gist, "takeaway": n.takeaway,
+                 **{c: found[i] for c, found in clouds.items() if i in found}}
+             for i, n in noted.items()}
     return {**edition, "blips": notes}

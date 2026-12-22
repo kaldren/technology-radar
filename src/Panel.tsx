@@ -1,4 +1,4 @@
-import { QUADRANTS, RINGS, type Blip, type Edition, type Theme } from './types'
+import { CLOUDS, QUADRANTS, RINGS, type Blip, type Edition, type Theme } from './types'
 
 export const ringName = (id: string) => RINGS.find((r) => r.id === id)?.name ?? id
 export const quadrantName = (id: string) => QUADRANTS.find((q) => q.id === id)?.name ?? id
@@ -182,15 +182,18 @@ export function Detail({ data, blip, read, saved, open, hover, close, backLabel,
           <dt>For an architect</dt>
           <dd>{blip.takeaway}</dd>
         </div>
-        {blip.azure && (
-          <div className="azure">
-            <dt>On Azure</dt>
-            <dd>
-              {blip.azure.note}{' '}
-              <a href={blip.azure.url} target="_blank" rel="noreferrer">{blip.azure.title}</a>
-            </dd>
-          </div>
-        )}
+        {CLOUDS.map(({ id, name }) => {
+          const cloud = blip[id]
+          return cloud && (
+            <div key={id} className={`cloud ${id}`}>
+              <dt>{name}</dt>
+              <dd>
+                {cloud.note}{' '}
+                <a href={cloud.url} target="_blank" rel="noreferrer">{cloud.title}</a>
+              </dd>
+            </div>
+          )
+        })}
       </dl>
       <div className="actions">
         <a className="button primary" href={`https://www.thoughtworks.com/radar/${blip.quadrant}/${blip.id}`} target="_blank" rel="noreferrer">Read on thoughtworks.com</a>

@@ -25,9 +25,9 @@ export function App() {
 
   const index = useMemo(() => {
     const mini = new MiniSearch<Blip>({
-      fields: ['name', 'gist', 'takeaway', 'azure'],
+      fields: ['name', 'gist', 'takeaway', 'azure', 'aws', 'gcp'],
       extractField: (b, field) =>
-        field === 'azure' ? (b.azure?.note ?? '') : String(b[field as keyof Blip]),
+        field === 'azure' || field === 'aws' || field === 'gcp' ? (b[field]?.note ?? '') : String(b[field as keyof Blip]),
       searchOptions: { boost: { name: 6, gist: 2, azure: 1.5 }, prefix: true, fuzzy: (t) => (t.length > 4 ? 0.2 : false), combineWith: 'AND' },
     })
     mini.addAll(blips)

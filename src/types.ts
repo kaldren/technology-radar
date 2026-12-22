@@ -2,6 +2,8 @@ export type Quadrant = 'techniques' | 'platforms' | 'tools' | 'languages-and-fra
 export type Ring = 'adopt' | 'trial' | 'assess' | 'caution'
 export type Status = 'new' | 'moved' | 'unchanged'
 
+export type CloudNote = { note: string; url: string; title: string }
+
 export type Blip = {
   id: string
   number: number
@@ -12,11 +14,12 @@ export type Blip = {
   moved?: 'in' | 'out'
   page: number
   mentions: string[]
-  providers: string[]
   topics: string[]
   gist: string
   takeaway: string
-  azure?: { note: string; url: string; title: string }
+  azure?: CloudNote
+  aws?: CloudNote
+  gcp?: CloudNote
 }
 
 export type Theme = { id: string; title: string; page: number; text: string; blips: string[] }
@@ -50,9 +53,16 @@ export const QUADRANTS: { id: Quadrant; name: string; x: -1 | 1; y: -1 | 1 }[] =
   { id: 'languages-and-frameworks', name: 'Languages and frameworks', x: 1, y: 1 },
 ]
 
-/** The lenses above the radar. Azure leads, because that is the reader's main platform. */
+/** Azure leads, because that is the reader's main platform. */
+export const CLOUDS = [
+  { id: 'azure', name: 'On Azure' },
+  { id: 'aws', name: 'On AWS' },
+  { id: 'gcp', name: 'On GCP' },
+] as const
+
+/** The lenses above the radar. */
 export const LENSES: { id: string; name: string; has: (b: Blip) => boolean }[] = [
-  { id: 'azure', name: 'On Azure', has: (b) => !!b.azure },
+  ...CLOUDS.map(({ id, name }) => ({ id, name, has: (b: Blip) => !!b[id] })),
   ...[
     ['agentic-ai', 'Agentic AI'],
     ['ai-architecture', 'AI architecture'],
@@ -63,7 +73,4 @@ export const LENSES: { id: string; name: string; has: (b: Blip) => boolean }[] =
     ['data', 'Data'],
     ['engineering-practice', 'Engineering'],
   ].map(([id, name]) => ({ id, name, has: (b: Blip) => b.topics.includes(id) })),
-  // These two only mean that Thoughtworks' text names the provider.
-  { id: 'aws', name: 'AWS', has: (b) => b.providers.includes('aws') },
-  { id: 'gcp', name: 'Google Cloud', has: (b) => b.providers.includes('gcp') },
 ]

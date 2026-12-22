@@ -13,14 +13,13 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
-from extract import body_text, extract
+from extract import extract
 
 DATA = Path(__file__).resolve().parent.parent / "src" / "radar.json"
 SITE = "https://www.thoughtworks.com"
 AGENT = {"User-Agent": "Mozilla/5.0 (compatible; radar-edition-check/1.0)"}
 TOPICS = {"agentic-ai", "ai-architecture", "ai-models", "software-architecture",
           "cloud-platform", "security", "data", "engineering-practice"}
-PROVIDERS = {"aws": r"\b(AWS|Amazon|EKS)\b", "gcp": r"\b(Google Cloud|Gemini|GKE|Vertex AI)\b"}
 
 
 def fetch(url):
@@ -56,8 +55,7 @@ def merge(raw, notes, pdf_url):
                     **{k: notes[k] for k in ("headline", "summary", "keyTopics", "startHere")}},
         "themes": [{"id": t["id"], "title": t["title"], "page": t["page"], "text": about[t["id"]], "blips": t["blips"]}
                    for t in raw["themes"]],
-        "blips": [{**{k: v for k, v in b.items() if k != "body"}, **notes["blips"][b["id"]],
-                   "providers": [p for p, words in PROVIDERS.items() if re.search(words, body_text(b["body"]))]}
+        "blips": [{**{k: v for k, v in b.items() if k != "body"}, **notes["blips"][b["id"]]}
                   for b in raw["blips"]],
     }
 
