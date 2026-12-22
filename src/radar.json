@@ -4,12 +4,12 @@
   "volume": 35,
   "name": "November 2026",
   "pdf": "https://www.thoughtworks.com/content/dam/thoughtworks/documents/radar/2026/11/tr_technology_radar_vol_35_en.pdf",
-  "headline": "Agents now need well-kept harnesses, deliberate model choices and real review capacity.",
-  "summary": "This edition moves from single coding agents to the systems around them. It covers harness ownership, model choice, parallel agent sessions and AI infrastructure. For architects, the common concerns are cost, control and how much change teams can safely review.",
+  "headline": "Agents need sound harnesses, careful model choices and enough human review.",
+  "summary": "This edition moves from single coding agents to running many. It treats the setup around agents as a maintained asset. It also questions default use of frontier models and shows how infrastructure shapes AI cost.",
   "keyTopics": [
    {
-    "title": "Treat the harness as a product",
-    "text": "Shared agent setups need owners, quality checks and feedback. Plugins help distribute them, and an enterprise version may follow.",
+    "title": "Treat the agent harness as a product",
+    "text": "Shared plugins, quality checks and feedback loops help teams maintain the environment their agents depend on.",
     "blips": [
      "enterprise-harness",
      "harness-quality-evaluation",
@@ -26,78 +26,78 @@
      "open-weight-models",
      "blanket-frontier-model-usage",
      "local-coding-models",
-     "decision-models",
+     "glm",
      "foundation-models-for-structured-data",
-     "glm"
+     "decision-models"
     ]
    },
    {
-    "title": "Protect human review capacity",
-    "text": "More agents produce more changes. Find where work queues, and avoid approval steps that offer oversight in name only.",
+    "title": "Keep human review meaningful",
+    "text": "More agents produce more changes. Limit sessions to what reviewers and pipelines can handle, or oversight becomes a formality.",
     "blips": [
      "human-in-the-loop-theater",
+     "risk-tiered-human-oversight",
      "path-to-production-mapping",
      "unattended-overnight-agentic-builds",
-     "herdr",
      "hunk"
     ]
    },
    {
     "title": "Build AI platforms on Kubernetes",
-    "text": "Model serving, distributed inference, routing, storage and networking are coming together as parts of a common platform.",
+    "text": "Serving, scheduling, routing, storage and networking are increasingly managed through one platform layer, which affects what AI costs.",
     "blips": [
      "kserve",
      "kaito",
      "llm-d",
      "litellm",
-     "vast-datastore",
-     "netris"
+     "netris",
+     "vast-datastore"
     ]
    },
    {
     "title": "Put agent security in the design",
-    "text": "Sandboxing and threat modeling are both in Adopt. Guardrails, flow analysis and tiered oversight are in Trial.",
+    "text": "Sandboxing and threat modeling are both in Adopt. Guardrails and toxic flow analysis sit in Trial, with MITRE ATLAS in Assess.",
     "blips": [
      "agent-sandboxing",
      "threat-modeling",
      "stateful-guardrails",
      "toxic-flow-analysis-for-ai",
-     "risk-tiered-human-oversight"
+     "mitre-atlas"
     ]
    }
   ],
   "startHere": [
    {
-    "blip": "kaito",
-    "why": "Relevant to model serving if you run AKS."
+    "blip": "agent-sandboxing",
+    "why": "New to the Radar and already in Adopt."
    },
    {
     "blip": "microsoft-copilot-retrieval-api",
-    "why": "The listed blip closest to Microsoft 365 work."
+    "why": "A Microsoft entry, new in Trial."
    },
    {
-    "blip": "agent-sandboxing",
-    "why": "New to the radar and already in Adopt."
+    "blip": "kaito",
+    "why": "Covers model serving and accelerator-aware workloads on Kubernetes."
    },
    {
     "blip": "litellm",
-    "why": "Shows routing across models and inference providers."
+    "why": "Shows routing across several models and inference providers."
    },
    {
     "blip": "open-weight-models",
-    "why": "Offers more choice over cost, privacy and hosting."
+    "why": "Explains a growing alternative to proprietary frontier models."
    },
    {
     "blip": "enterprise-harness",
-    "why": "Addresses the challenge of scaling harnesses across organisations."
+    "why": "Looks at scaling agent harnesses across an organisation."
    },
    {
     "blip": "path-to-production-mapping",
-    "why": "Helps find delivery queues before you add agents."
+    "why": "Helps find where delivery work queues up."
    },
    {
     "blip": "human-in-the-loop-theater",
-    "why": "Warns what happens when review cannot keep up."
+    "why": "Warns about oversight when review cannot keep up."
    }
   ]
  },
@@ -106,7 +106,7 @@
    "id": "harness-engineering-at-scale",
    "title": "Harness engineering at scale",
    "page": 8,
-   "text": "A harness is everything built around an agent, including context, memory, feedback and guardrails. Plugins and package tools are making it easier to share. It needs an owner and regular upkeep. The next challenge is making it work across an enterprise.",
+   "text": "A harness is everything around an agent: context, memory, feedback and guardrails. Plugins and marketplaces are making it easier to share. It needs an owner and regular upkeep. The open problem is scaling it across an enterprise, perhaps as a product.",
    "blips": [
     "agent-plugins",
     "agent-plugin-marketplace",
@@ -121,7 +121,7 @@
    "id": "beyond-frontier-models",
    "title": "Beyond frontier models",
    "page": 8,
-   "text": "Proprietary frontier models should not be the automatic choice. Open-weight models have narrowed the gap for many tasks. They can also help with cost, privacy and vendor dependence. Teams should match models to tasks and consider routing, local models and specialised models.",
+   "text": "A proprietary frontier model should not be the automatic choice. Open-weight models have closed much of the gap for many tasks. They can also help with cost, privacy and vendor dependence. Teams should match models to tasks and consider routing.",
    "blips": [
     "open-weight-models",
     "glm",
@@ -135,7 +135,7 @@
    "id": "putting-more-agents-to-work",
    "title": "Putting more agents to work",
    "page": 9,
-   "text": "Developers are running several agent sessions at once, mostly under direct control. The radar sees this as a sensible starting point. Human attention, review and delivery pipelines then become the limits. Check that capacity before adding more sessions.",
+   "text": "Developers now run several agent sessions at once, and some leave builds running overnight. Direct control of each session is a sensible starting point. Human attention, review and delivery pipelines become the limits, so check their capacity before adding sessions.",
    "blips": [
     "unattended-overnight-agentic-builds",
     "herdr",
@@ -152,7 +152,7 @@
    "id": "constructing-the-ai-factory",
    "title": "Constructing the AI factory",
    "page": 10,
-   "text": "AI cost depends on infrastructure as well as model prices. Routing, batching, data movement and platform efficiency all matter. Kubernetes is becoming a key base for AI workloads. Models, GPUs, storage and networks are increasingly managed through one shared platform layer.",
+   "text": "AI cost depends on infrastructure as well as model prices. Routing, batching, data movement and platform efficiency all matter. Kubernetes is becoming a common base for AI platforms, with tools covering model serving, distributed inference, storage and networking.",
    "blips": [
     "kserve",
     "kaito",
@@ -179,22 +179,22 @@
     "security",
     "agentic-ai"
    ],
-   "gist": "Runs agents in isolated environments with limited privileges and external access. This limits the damage from mistakes, unexpected behaviour or attacks.",
-   "takeaway": "Make sandboxing the default for every agent, not only coding agents. Use threat modelling to decide how strict each sandbox must be.",
+   "gist": "Runs agents in isolated environments with limited privileges and system access. This limits the damage from mistakes, unexpected behaviour or attacks.",
+   "takeaway": "Make sandboxing the default for every agent, not only coding agents. Use threat modeling to decide how strict each sandbox must be.",
    "azure": {
-    "note": "Azure Container Apps dynamic sessions run LLM-generated code in isolated, prewarmed sandboxes. Choose them when you want managed isolation on Azure. You still need least privilege and threat modeling.",
+    "note": "Azure Container Apps dynamic sessions run agent code in isolated, prewarmed environments. Choose them when you want managed sandboxes on Azure instead of building your own isolation.",
     "url": "https://learn.microsoft.com/azure/container-apps/sessions",
     "title": "Dynamic sessions in Azure Container Apps"
    },
    "aws": {
-    "note": "Amazon Bedrock AgentCore Runtime gives each session its own microVM. Choose it over building your own sandbox when you host agents on AWS. You still need least privilege.",
+    "note": "Amazon Bedrock AgentCore Runtime gives each agent session its own microVM with isolated compute, memory and filesystem. Choose it when you want managed sandboxing on AWS instead of building your own.",
     "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html",
     "title": "Use isolated sessions for agents"
    },
    "gcp": {
-    "note": "Agent Sandbox on GKE isolates each agent in its own Pod. Choose it for GPUs, TPUs or full PodSpec control. Google recommends Agent Substrate on GKE for most agent workloads.",
+    "note": "Agent Sandbox on GKE isolates agents in dedicated Pods. Choose it when agents need GPUs, TPUs or a full PodSpec. Google suggests Agent Substrate on GKE for most other agent workloads.",
     "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/machine-learning/agent-sandbox",
-    "title": "About Agent Sandbox on GKE"
+    "title": "About Agent Sandbox on GKE  |  GKE AI/ML  |  Google Cloud Documentation"
    }
   },
   {
@@ -210,13 +210,8 @@
    "topics": [
     "engineering-practice"
    ],
-   "gist": "Plants small bugs in code to check that tests fail. It exposes weak tests that coverage metrics miss, including AI-generated ones.",
-   "takeaway": "Add mutation testing as a check on AI-generated tests. Limit runs to key packages or recent changes, because full runs are slow.",
-   "azure": {
-    "note": "Microsoft's .NET testing docs cover Stryker.NET, including pipeline score thresholds. Choose it for .NET code when you want a dedicated tool instead of agent-run mutations.",
-    "url": "https://learn.microsoft.com/dotnet/core/testing/mutation-testing",
-    "title": "Mutation testing"
-   }
+   "gist": "Adds small bugs to code and checks that tests fail. It exposes weak tests that coverage metrics miss, including AI-generated ones.",
+   "takeaway": "Add mutation testing as a quality check where AI writes code and tests. Limit runs to key packages or recent changes."
   },
   {
    "number": 3,
@@ -230,7 +225,7 @@
    "topics": [
     "engineering-practice"
    ],
-   "gist": "A workshop that maps every step from workstation to production, then marks pain points. Faster agentic coding can make bottlenecks elsewhere worse.",
+   "gist": "A workshop that maps every step from workstation to production and its pain points. Faster agentic coding can worsen bottlenecks elsewhere.",
    "takeaway": "Run the workshop with everyone who designs, builds, releases and operates the software. Fix the bottlenecks found before chasing more coding speed."
   },
   {
@@ -244,24 +239,24 @@
    "mentions": [],
    "topics": [
     "security",
-    "software-architecture"
+    "cloud-platform"
    ],
-   "gist": "Cryptography designed to resist future quantum computers. Data captured today could be decrypted later, so key exchange is the most urgent area.",
-   "takeaway": "Require quantum-resilient cryptography in new projects. Build a migration roadmap for legacy systems, starting with key exchange and platform upgrades.",
+   "gist": "Cryptography built to resist future quantum computers. Data captured today could be decrypted later, so key exchange is the most urgent part to migrate.",
+   "takeaway": "Require quantum-resilient cryptography in new projects. Plan legacy migration now, starting with key exchange, and check which platform versions need upgrading.",
    "azure": {
-    "note": "Microsoft guidance covers TLS 1.3 with hybrid key exchange, including ML-KEM. Start here when protecting data in transit, since key exchange is the most urgent migration.",
+    "note": "Microsoft's TLS 1.3 guide covers hybrid post-quantum key exchange, including in Windows 11. Start here if your Microsoft estate needs protection against harvested traffic. Check support per product.",
     "url": "https://learn.microsoft.com/security/saf/foundations/tls-1-3",
     "title": "Implement TLS 1.3 with hybrid post-quantum key exchange"
    },
    "aws": {
-    "note": "AWS KMS supports hybrid post-quantum TLS for data in transit. Choose it when your applications call KMS and need protection against traffic being recorded now and decrypted later.",
-    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html",
-    "title": "Using hybrid post-quantum TLS with AWS KMS"
+    "note": "AWS KMS offers post-quantum keys and hybrid post-quantum TLS. Choose it when your keys live on AWS and you want to start migration without running your own cryptography.",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html",
+    "title": "Post-quantum keys in AWS KMS"
    },
    "gcp": {
-    "note": "Cloud KMS has a PQC insights chart that inventories classical asymmetric keys. Use it to plan migration when your keys already live in Cloud KMS.",
+    "note": "Cloud KMS has a PQC insights chart that inventories classical asymmetric keys. Use it to plan migration when your keys live in Google Cloud.",
     "url": "https://docs.cloud.google.com/kms/docs/view-pqc-insights",
-    "title": "View asymmetric post-quantum cryptography (PQC) insights"
+    "title": "View asymmetric post-quantum cryptography (PQC) insights  |  Cloud Key Management Service  |  Google Cloud Documentation"
    }
   },
   {
@@ -278,22 +273,22 @@
     "ai-architecture",
     "agentic-ai"
    ],
-   "gist": "Gives a model essential context first and loads more only when needed. This can cut token costs and help counter context rot.",
-   "takeaway": "Design agents to load documents, tools and skills on demand. Keep base instructions lean and link to detail.",
+   "gist": "Gives a model essential context first and loads more only when needed. This can cut token costs and reduce context rot.",
+   "takeaway": "Design agents to start lean and fetch detail on demand. Apply this to instructions, tools, skills and business data retrieval.",
    "azure": {
-    "note": "Foundry IQ (Azure AI Search) offers agentic retrieval over knowledge bases. Choose it when agents need managed, on-demand access to business content. It does not replace lean agent instructions.",
+    "note": "Foundry IQ (Azure AI Search) offers agentic retrieval through managed knowledge bases. Choose it when agents need business content on demand and you prefer not to build retrieval yourself.",
     "url": "https://learn.microsoft.com/azure/search/agentic-retrieval-overview",
     "title": "Agentic retrieval in Foundry IQ (Azure AI Search)"
    },
    "aws": {
-    "note": "Amazon Bedrock Knowledge Bases covers the retrieval form of this technique. Choose it over custom RAG when you want managed, cited lookups. It does not cover lean AGENTS.md files.",
-    "url": "https://docs.aws.amazon.com/help-panel/bedrock/latest/console/hp-kb-overview.html",
-    "title": "Amazon Bedrock Knowledge Bases"
+    "note": "Amazon Bedrock Knowledge Bases retrieves relevant content per query, which covers the RAG form of this technique. Choose it for managed retrieval on AWS, not for trimming agent instructions or tools.",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+    "title": "Retrieving information from data sources using Amazon Bedrock Knowledge Bases"
    },
    "gcp": {
-    "note": "RAG Engine covers the retrieval form of this technique. Choose it for managed RAG on Google Cloud. Check regions first: some, including us-central1, need allowlisting.",
+    "note": "RAG Engine on Gemini Enterprise Agent Platform retrieves data on demand. Choose it for managed retrieval in business applications. Check regional limits first, as some US regions need allowlisting.",
     "url": "https://docs.cloud.google.com/gemini/platform/build/rag-engine/rag-overview",
-    "title": "RAG Engine overview"
+    "title": "RAG Engine overview  |  Gemini platform  |  Google Cloud Documentation"
    }
   },
   {
@@ -310,25 +305,19 @@
    ],
    "topics": [
     "security",
-    "ai-architecture",
-    "engineering-practice"
+    "ai-architecture"
    ],
-   "gist": "A structured exercise to find threats to a system. It matters for generative AI because scans can miss prompt injection and autonomous actions.",
-   "takeaway": "Hold regular, human-led sessions. End each with clear decisions on where nondeterministic behaviour is acceptable and where deterministic guardrails are needed.",
+   "gist": "A structured exercise to find threats to a system. Generative AI adds risks, such as prompt injection, that rule-based scans may miss.",
+   "takeaway": "Hold regular, human-led sessions. End each one by deciding where nondeterministic behaviour is acceptable and where deterministic guardrails are needed.",
    "azure": {
-    "note": "Microsoft Threat Modeling Tool gives Windows desktop users templates, STRIDE analysis and reports. Choose it for structured STRIDE sessions. Add AI-specific sources such as MITRE ATLAS for agents.",
+    "note": "Microsoft Threat Modeling Tool gives you templates, STRIDE analysis and reports on Windows desktop. Choose it for structured sessions, and add AI-specific threats such as prompt injection yourself.",
     "url": "https://learn.microsoft.com/azure/security/develop/threat-modeling-tool",
     "title": "Microsoft threat modeling tools"
    },
    "aws": {
-    "note": "This is AWS guidance, not a service. Use it alongside the blip for generative AI workloads on AWS. It starts by defining how much agency the LLM gets.",
+    "note": "AWS publishes a whitepaper guide to threat modeling generative AI applications, starting with how much agency the model gets. Use it alongside the Radar's frameworks for workloads on AWS.",
     "url": "https://docs.aws.amazon.com/whitepapers/latest/navigating-security-landscape-genai/threat-modeling-for-generative-ai-applications.html",
     "title": "Threat modeling for generative AI applications"
-   },
-   "gcp": {
-    "note": "Mandiant AI consulting runs AI threat modeling exercises and system assessments. Choose it when your team lacks the skills in-house. It supports regular team sessions rather than replacing them.",
-    "url": "https://cloud.google.com/security/solutions/mandiant-ai-consulting",
-    "title": "Mandiant AI Security Consulting Portfolio"
    }
   },
   {
@@ -348,18 +337,8 @@
     "agentic-ai",
     "engineering-practice"
    ],
-   "gist": "A shared channel for publishing agent skills, instructions, MCP servers and subagents. It replaces copying between repositories, which makes discovery and updates hard.",
-   "takeaway": "If several teams use coding agents, trial a documented Git repository as the marketplace for shared, versioned plugins.",
-   "azure": {
-    "note": "Azure API Center provides a registry and portal for finding MCP servers. Choose it when MCP servers are the main asset to share. Use a plugin marketplace for wider harness assets.",
-    "url": "https://learn.microsoft.com/azure/api-center/register-discover-mcp-server",
-    "title": "Register and discover MCP servers in your API inventory"
-   },
-   "aws": {
-    "note": "AWS Agent Registry, labelled preview in the release notes, catalogues agents, skills and MCP servers. Choose it over Git-based marketplaces when you need central governance and IAM access control.",
-    "url": "https://aws.amazon.com/bedrock/agentcore/faqs/",
-    "title": "Amazon Bedrock AgentCore FAQs"
-   }
+   "gist": "A shared channel for publishing skills, instructions, MCP servers and other agent assets. It replaces copying between repos, which makes discovery and updates hard.",
+   "takeaway": "If several teams use coding agents, trial a documented Git-based marketplace so they can publish, find and update shared assets."
   },
   {
    "number": 8,
@@ -378,8 +357,8 @@
     "data",
     "engineering-practice"
    ],
-   "gist": "Team knowledge lives in linked plain-text files that a coding agent maintains. Teams find information more connected, but content can drift from reality.",
-   "takeaway": "Trial one at team level, with Git for version control. Assign people to check accuracy before considering wider use."
+   "gist": "Teams keep shared knowledge in linked text files that a coding agent maintains. Information becomes easier to find, but content can drift from reality.",
+   "takeaway": "Trial it with one team, using Git and regular human review. Do not assume the same setup will scale to the whole organization."
   },
   {
    "number": 9,
@@ -399,8 +378,8 @@
     "agentic-ai",
     "software-architecture"
    ],
-   "gist": "Keeps scaffolding templates lean while agents fetch current platform rules at runtime. Generated code can then follow current standards as templates age.",
-   "takeaway": "Separate stable structure from changing platform rules. Trial a central, agent-readable source for conventions instead of hardcoding them in templates."
+   "gist": "Keeps scaffolding templates lean while agents look up current platform rules at runtime. This helps generated code follow standards as they change.",
+   "takeaway": "Move changing conventions out of static templates into one agent-accessible source. Trial it on a platform whose templates often go stale."
   },
   {
    "number": 10,
@@ -417,22 +396,22 @@
     "agentic-ai",
     "ai-architecture"
    ],
-   "gist": "Reuses a mature coding agent's runtime for non-coding work. You gain tested loop handling and session support, but give up some control.",
-   "takeaway": "Compare a coding harness with an agent framework for suitable workloads. Review default prompts, tools, guardrails and token costs first.",
+   "gist": "Reuses a mature coding agent's runtime for non-coding agents. Teams gain a tested agent loop but give up some control.",
+   "takeaway": "Compare a coding harness with an agent framework before building. Review default prompts, tools and guardrails, and monitor token costs.",
    "azure": {
-    "note": "Microsoft Agent Framework includes a Harness with context compaction, planning and tool approval. Choose it over a coding-agent runtime when you want to build with your own chat client.",
-    "url": "https://learn.microsoft.com/agent-framework/concepts/harness",
-    "title": "Agent Harness (programming-language-csharp)"
+    "note": "Microsoft Agent Framework is the agent-framework alternative. Choose it over a coding harness when you need more control over agents and workflows, and accept more assembly work.",
+    "url": "https://learn.microsoft.com/agent-framework/overview/",
+    "title": "Microsoft Agent Framework"
    },
    "aws": {
-    "note": "Amazon Bedrock AgentCore harness, generally available, is a managed agent loop. Choose it over a coding-agent SDK when you want AWS to run orchestration, memory and isolation.",
-    "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html",
-    "title": "AgentCore harness"
+    "note": "Strands Agents, the open-source SDK from AWS, is a competing route. Choose it over a coding harness when you want a lightweight, customizable agent loop and your own prompt and tools.",
+    "url": "https://docs.aws.amazon.com/sap/latest/general/rise-agenticai-strands-agent.html",
+    "title": "Strands Agent"
    },
    "gcp": {
-    "note": "Agent Development Kit (ADK) is Google's agent framework, so it is the alternative approach. Choose it over a coding harness when you need more control over workflows and multi-agent orchestration.",
-    "url": "https://adk.dev/get-started/about/",
-    "title": "Technical Overview - Agent Development Kit (ADK)"
+    "note": "Agent Development Kit (ADK) is Google's open-source agent framework. Choose it over a coding harness when you want more control over orchestration, such as predictable workflows or multi-agent routing.",
+    "url": "https://docs.cloud.google.com/gemini/platform/build/adk",
+    "title": "ADK  |  Gemini platform  |  Google Cloud Documentation"
    }
   },
   {
@@ -454,8 +433,8 @@
     "engineering-practice",
     "agentic-ai"
    ],
-   "gist": "A team habit of turning lessons from agent sessions into shared harness updates. It stops useful fixes staying with one developer.",
-   "takeaway": "Add a harness question to each session and retrospective. Let agents propose edits, let people decide, and remove stale rules."
+   "gist": "A team habit of turning lessons from coding-agent sessions into shared harness updates. It stops useful fixes staying with one developer.",
+   "takeaway": "Add a session-end question and a retrospective item for harness changes. Remove stale rules and noisy sensors as well as adding new ones."
   },
   {
    "number": 12,
@@ -467,12 +446,12 @@
    "status": "new",
    "mentions": [],
    "topics": [
-    "agentic-ai",
     "ai-architecture",
-    "data"
+    "agentic-ai",
+    "engineering-practice"
    ],
-   "gist": "Represents code and documentation as a graph so agents retrieve only relevant parts. It can reveal links that text search misses.",
-   "takeaway": "Trial it against simple tools such as find and grep on your own codebase. Keep it only if accuracy or efficiency improves."
+   "gist": "Represents code and documentation as a graph so agents retrieve only relevant parts. It can reveal links that text search may miss.",
+   "takeaway": "Test graph context against simple tools such as find and grep on your own codebase. Adopt it only where accuracy or efficiency improves."
   },
   {
    "number": 13,
@@ -489,8 +468,8 @@
     "engineering-practice",
     "agentic-ai"
    ],
-   "gist": "A coding agent questions you about a plan before it acts. This exposes hidden assumptions and improves your own understanding.",
-   "takeaway": "Trial a grilling step before agents implement significant changes. Record the resulting choices in decision records."
+   "gist": "A coding agent questions you about a plan before it acts. This exposes hidden assumptions and improves your own understanding of the plan.",
+   "takeaway": "Try a grilling step before agents start work with unclear intent. Record the resulting choices in decision records."
   },
   {
    "number": 14,
@@ -505,8 +484,8 @@
     "engineering-practice",
     "agentic-ai"
    ],
-   "gist": "Agents produce explorable HTML or MDX plans with diagrams, flows and wireframes. These make intent easier to check than long text plans.",
-   "takeaway": "Trial them as a human review point before complex changes. Keep plans small and iterative to avoid big upfront design."
+   "gist": "Agents produce explorable HTML or MDX plans with diagrams, flows and wireframes. These are easier to check than long text plans.",
+   "takeaway": "Use visual plans as a human review point before implementation. Keep each plan small and iterative to avoid big upfront design."
   },
   {
    "number": 15,
@@ -524,24 +503,24 @@
    "topics": [
     "agentic-ai",
     "cloud-platform",
-    "security"
+    "ai-architecture"
    ],
-   "gist": "Runs delivery agents on a platform that handles sandboxes, triggers, credentials, state and observability. It suits long-running work better than a workstation.",
-   "takeaway": "Choose hosted or self-hosted based on data residency, security and integration needs. Treat the runtime as production infrastructure.",
+   "gist": "Runs delivery agents on a platform that handles compute, credentials, state and observability. It suits long-running work away from developer workstations.",
+   "takeaway": "Choose hosted or self-hosted based on data residency, security and integration needs. Treat the runtime as production infrastructure, with sandboxing and versioned definitions.",
    "azure": {
-    "note": "Hosted agents in Foundry Agent Service run containerized agents on Microsoft-managed infrastructure. Choose them when you want custom agent code without running the platform yourself. They are generally available.",
+    "note": "Hosted agents in Foundry Agent Service run your containerised agent code on managed infrastructure. Choose them for custom agents on Azure when you don't want to operate the runtime.",
     "url": "https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents",
     "title": "What are hosted agents?"
    },
    "aws": {
-    "note": "Amazon Bedrock AgentCore Runtime is serverless hosting for agents built with any framework. Choose it over a self-hosted runtime when you want AWS to manage the infrastructure.",
+    "note": "Amazon Bedrock AgentCore Runtime is a serverless host for agents and tools, open to any framework. Choose it over self-hosting when you want AWS to run the infrastructure.",
     "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html",
     "title": "Host agent or tools with Amazon Bedrock AgentCore Runtime"
    },
    "gcp": {
-    "note": "Vertex AI Agent Builder, which includes Agent Engine, helps teams build, scale and govern production agents. Consider it for custom agents on Google Cloud. Vertex AI names are changing.",
+    "note": "Vertex AI Agent Builder, which includes Agent Engine, helps teams build, scale and govern production agents. Choose it when your agents should run on Google Cloud rather than a self-hosted platform.",
     "url": "https://docs.cloud.google.com/agent-builder",
-    "title": "Vertex AI Agent Builder documentation"
+    "title": "Vertex AI Agent Builder documentation  |  Google Cloud Documentation"
    }
   },
   {
@@ -557,22 +536,22 @@
     "ai-models",
     "cloud-platform"
    ],
-   "gist": "Models with publicly released weights now give good results on complex work. They offer lower cost, flexible deployment and stronger data sovereignty.",
-   "takeaway": "Evaluate them for a broad range of enterprise workloads, not only as a budget choice. Consider managed hosting to reduce operational effort.",
+   "gist": "Models with publicly released weights now perform well on complex reasoning and coding. They can lower cost, reduce lock-in and strengthen data sovereignty.",
+   "takeaway": "Evaluate them for a broad range of enterprise workloads. Weigh managed cloud hosting against the extra operational effort of self-hosting.",
    "azure": {
-    "note": "Microsoft Foundry Models offers DeepSeek, Meta, Mistral and other models in one catalog. Choose it over self-hosting when you want to compare and deploy models with less operational work.",
-    "url": "https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview",
-    "title": "Overview of Microsoft Foundry Models"
+    "note": "Microsoft Foundry managed compute deploys open models from the Hugging Face collection. Choose it over self-hosting when you want open models on Azure with less operational work.",
+    "url": "https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed",
+    "title": "Deploy open-source models with managed compute (ai-foundry-portal)"
    },
    "aws": {
-    "note": "Amazon Bedrock hosts open-weight models as a managed service. Choose it over self-hosting when you want no GPU operations. Feature support varies by model.",
+    "note": "Amazon Bedrock serves open-weight models as a managed service. Choose it over self-hosting when you want to avoid running GPUs. Available features vary by model.",
     "url": "https://aws.amazon.com/what-is/open-weight-model/",
     "title": "What is an Open Weight Model?"
    },
    "gcp": {
-    "note": "Model Garden deploys open models to a managed endpoint in one click. Choose it over self-hosting to cut operational work. Deploying your own custom weights is in Preview.",
+    "note": "Model Garden deploys open models to a managed endpoint with one click. Choose it over self-hosting to cut operational work. Deploying your own custom weights is in Preview.",
     "url": "https://docs.cloud.google.com/gemini/platform/models/open-models/deploy-model-garden",
-    "title": "Deploy open models from the model garden"
+    "title": "Deploy open models from the model garden  |  Gemini platform  |  Google Cloud Documentation"
    }
   },
   {
@@ -588,20 +567,11 @@
    ],
    "topics": [
     "engineering-practice",
-    "agentic-ai"
+    "agentic-ai",
+    "security"
    ],
-   "gist": "Matches review depth to the harm a change could cause. This saves human attention for risky work and avoids token approvals.",
-   "takeaway": "Define risk tiers and sensitive code zones. Auto-merge only low-risk changes, and do not rely solely on fallible LLM classification.",
-   "azure": {
-    "note": "Azure Repos branch policies can enforce minimum or required reviewers. Use them to apply review tiers in Azure DevOps. You must still define the risk levels yourself.",
-    "url": "https://learn.microsoft.com/azure/devops/repos/git/branch-policies?view=azure-devops",
-    "title": "Set and manage branch policies"
-   },
-   "aws": {
-    "note": "Partial match. AWS CodeCommit approval rule templates set approval levels by branch, not by change risk. Choose them for simple branch-based tiers in CodeCommit repositories.",
-    "url": "https://docs.aws.amazon.com/codecommit/latest/userguide/approval-rule-templates.html",
-    "title": "Working with approval rule templates"
-   }
+   "gist": "Matches review depth to the harm a change could cause. This saves scarce human attention for the changes that matter most.",
+   "takeaway": "Define risk tiers and sensitive code zones. Auto-merge only low-risk changes, and do not rely solely on LLM classification, which can be wrong."
   },
   {
    "number": 18,
@@ -619,23 +589,8 @@
     "agentic-ai",
     "ai-architecture"
    ],
-   "gist": "Agents study traces and evaluations, then improve the prompts, tools and workflows around a model. Gains still need to be validated.",
-   "takeaway": "Run bounded trials with good observability and regression tests. Let humans set goals, limit what can change and judge results.",
-   "azure": {
-    "note": "Foundry's agent optimizer produces candidates from evaluation datasets, including trace-based ones. Choose it for Foundry agents when you want to review changes before redeploying, not open-ended harness evolution.",
-    "url": "https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview",
-    "title": "What is the agent optimizer?"
-   },
-   "aws": {
-    "note": "Amazon Bedrock AgentCore optimization uses traces to suggest prompt and tool description changes, then A/B tests them. Choose it for bounded tuning, not for evolving harness code.",
-    "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization.html",
-    "title": "AgentCore optimization: Improve agent quality loop with recommendations and A/B tests"
-   },
-   "gcp": {
-    "note": "The Gemini platform prompt optimizer improves system instructions automatically. Choose it when prompts are all you need to tune, such as after a model change. It is narrower than harness evolution.",
-    "url": "https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-optimizer",
-    "title": "Optimize prompts"
-   }
+   "gist": "Agents study traces and evaluation results, then improve the prompts, tools and workflows around a model. Gains still need validation.",
+   "takeaway": "Run bounded experiments with good observability and regression tests. Keep humans in charge of objectives, modification limits and final assessment."
   },
   {
    "number": 19,
@@ -653,22 +608,22 @@
     "ai-models",
     "ai-architecture"
    ],
-   "gist": "Compact models handle narrow, frequent tasks such as extraction, summarisation and intent routing. They cost less, respond faster and can run on devices.",
-   "takeaway": "Consider a small model first for narrow tasks. Use larger ones where agents need multi-step reasoning or reliable tool calling.",
+   "gist": "Compact models handle narrow, frequent tasks with lower cost and latency than large models. Some can run directly on devices.",
+   "takeaway": "Consider them for summarization, extraction and intent routing. Keep larger models for multi-step reasoning or reliable tool calling.",
    "azure": {
-    "note": "Foundry Local on Azure Local lists Phi small models with their GPU needs. Choose it when narrow tasks must run on your own infrastructure.",
-    "url": "https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-models",
-    "title": "Generative small language models in Foundry Local"
+    "note": "Microsoft Foundry offers Phi small models, such as Phi-4-mini-instruct. Choose them for narrow, frequent tasks on Azure where a large model would cost more than the task needs.",
+    "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-from-partners",
+    "title": "Foundry Models from partners and community"
    },
    "aws": {
-    "note": "Amazon Nova Micro on Bedrock is a fast, low-cost, text-only model. Choose it for hosted summarization or classification, not on-device use. Check its end-of-life date first.",
+    "note": "Amazon Nova Micro is a fast, low-cost text-only model for summarization, translation and classification. Choose it for managed inference on AWS, not for running models on edge devices.",
     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-micro.html",
     "title": "Nova Micro"
    },
    "gcp": {
     "note": "Gemma is Google's family of lightweight open models. Choose it when you want a small model you can tune and run on your own hardware, mobile devices or hosted services.",
     "url": "https://docs.cloud.google.com/gemini/platform/models/open-models/use-gemma",
-    "title": "Use Gemma open models"
+    "title": "Use Gemma open models  |  Gemini platform  |  Google Cloud Documentation"
    }
   },
   {
@@ -684,18 +639,8 @@
     "security",
     "ai-architecture"
    ],
-   "gist": "Checks recent conversation turns, not just single messages, and tracks strikes across a session. This catches unsafe intent that builds up gradually.",
-   "takeaway": "Trial them for multi-turn production assistants alongside per-message checks. Budget for added latency and tune thresholds to avoid blocking legitimate users.",
-   "azure": {
-    "note": "Prompt Shields in Azure AI Content Safety detects user prompt and document attacks in supplied text. Choose it as a managed check, but plan session-level strike tracking separately.",
-    "url": "https://learn.microsoft.com/azure/ai-services/content-safety/concepts/jailbreak-detection",
-    "title": "Prompt Shields"
-   },
-   "aws": {
-    "note": "Partial match. The Amazon Bedrock Guardrails ApplyGuardrail API checks any text you send. Choose it for managed policy checks, but plan to build transcript and strike tracking yourself.",
-    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html",
-    "title": "Use the ApplyGuardrail API in your application"
-   }
+   "gist": "Checks recent conversation turns together and tracks strikes across a session. It can catch unsafe intent that single-message checks miss.",
+   "takeaway": "Trial them on multi-turn production assistants alongside single-turn checks. Tune thresholds to avoid locking out real users, and budget for added latency."
   },
   {
    "number": 21,
@@ -713,8 +658,8 @@
     "agentic-ai",
     "ai-architecture"
    ],
-   "gist": "Subagents do noisy work separately and return a short summary. This stops exploration and tool output from crowding the main agent's context.",
-   "takeaway": "Try two to four subagents at once. Keep closely related code tasks in one agent, and measure whether the main context really shrinks."
+   "gist": "Delegate noisy work to subagents that return short summaries. This keeps the main agent's context small, so its attention stays on the task.",
+   "takeaway": "Trial two to four subagents at a time. Keep closely related code work in one agent, and measure whether the main context really shrinks."
   },
   {
    "number": 22,
@@ -732,8 +677,8 @@
     "security",
     "agentic-ai"
    ],
-   "gist": "This technique traces unsafe data paths through agent systems. Risk peaks when agents combine private data, untrusted content and external communication.",
-   "takeaway": "Map data flows for each agent, including its skills. Look for paths that combine all three risks, and fix them before release."
+   "gist": "Traces unsafe data paths in agent systems. Risk peaks when an agent combines private data, untrusted content and external communication.",
+   "takeaway": "Map each agent's data flows alongside your threat model. Look for all three risk factors together, and include agent skills in the analysis."
   },
   {
    "number": 23,
@@ -752,12 +697,12 @@
     "agentic-ai",
     "engineering-practice"
    ],
-   "gist": "A coding agent builds a feature-sized piece of work overnight for morning review. The practice pushes teams to build strong specifications, sandboxes and feedback.",
-   "takeaway": "Trial this only with sandboxing, upfront specifications and a tested validation harness. If those are missing, make building them the first goal.",
-   "aws": {
-    "note": "Kiro handles long-running coding tasks and comes as an IDE, CLI and autonomous web agent. Choose it when you want an AWS tool for spec-driven, unattended work.",
-    "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html",
-    "title": "Machine Learning (ML) and Artificial Intelligence (AI)"
+   "gist": "A coding agent builds a feature-sized piece of work overnight and the team reviews it next morning. It demands strong foundations first.",
+   "takeaway": "Trial it only with sandboxing, upfront specifications, feedback sensors and a tested validation harness. Otherwise, treat it as a reason to build them.",
+   "azure": {
+    "note": "Azure Container Apps Sandboxes can host the isolated run, with saved state, suspend and resume, and egress rules. Choose them for long agent jobs; you still supply specifications and validation.",
+    "url": "https://learn.microsoft.com/azure/container-apps/sandboxes-overview",
+    "title": "Azure Container Apps Sandboxes overview"
    }
   },
   {
@@ -777,17 +722,12 @@
     "engineering-practice",
     "agentic-ai"
    ],
-   "gist": "Coding agents share the team's duty to keep the build green. They need direct access to build status and logs to do so.",
+   "gist": "Coding agents share the team's duty to keep the build green. They need to see pipeline status and logs to do so.",
    "takeaway": "Assess giving agents pipeline status and logs through tools. Enforce key rules with pre-push and server-side gates, and cover agents in build policy.",
    "azure": {
-    "note": "Azure DevOps MCP Server enables natural-language queries on Azure Pipelines runs and failures. Choose it to give agents build status. Keep separate gates to block broken pushes.",
+    "note": "Azure DevOps MCP Server lets agents query Azure Pipelines runs and failures. Choose it when your builds run in Azure DevOps. Keep separate gates to block broken pushes.",
     "url": "https://learn.microsoft.com/azure/devops/pipelines/get-started/what-is-azure-pipelines?view=azure-devops",
     "title": "What is Azure Pipelines?"
-   },
-   "gcp": {
-    "note": "Cloud Build keeps logs in Cloud Storage or Cloud Logging, controlled by IAM roles. If you build there, grant your agent's identity read access so it can diagnose failures.",
-    "url": "https://docs.cloud.google.com/build/docs/securing-builds/store-manage-build-logs",
-    "title": "Store and view build logs"
    }
   },
   {
@@ -805,8 +745,8 @@
     "agentic-ai",
     "engineering-practice"
    ],
-   "gist": "Running agents get a place to report broken tools or missing dependencies. Without one, they may silently work around problems that later sessions hit again.",
-   "takeaway": "Assess a simple reporting channel for one agent. Deduplicate reports and assign someone to review them, because proposed fixes can be wrong."
+   "gist": "Gives running agents a place to report broken tools or missing dependencies. Without it, agents may silently work around problems that later sessions hit again.",
+   "takeaway": "Assess a simple channel or issue tracker for agent reports. Deduplicate them and review proposed fixes, since many can be false positives."
   },
   {
    "number": 26,
@@ -826,8 +766,8 @@
     "agentic-ai",
     "engineering-practice"
    ],
-   "gist": "Context profiling shows where an agent's tokens go, such as file reads or tool calls. Intuition is a poor guide to useful savings.",
-   "takeaway": "Measure token use before optimizing. Try simple fixes first, such as clearing sessions, tuning caches and reducing noisy build output."
+   "gist": "Analyses where an agent's tokens go, such as file reads or tool calls. Intuition is a poor guide to which savings matter.",
+   "takeaway": "Measure token use before optimising. Try simple fixes first, such as clearing sessions, tuning caches and quietening build scripts, before adding compression proxies."
   },
   {
    "number": 27,
@@ -843,21 +783,11 @@
    ],
    "topics": [
     "agentic-ai",
-    "ai-architecture",
-    "engineering-practice"
+    "engineering-practice",
+    "software-architecture"
    ],
-   "gist": "This is a shared, organization-wide layer of skills, tools, context and policies for coding agents. It complements what each team maintains for itself.",
-   "takeaway": "Assess a thin, federated layer built on open standards. Let teams experiment, then share what works through a plugin marketplace.",
-   "azure": {
-    "note": "Azure API Center's MCP server exposes your API catalog to agents such as Copilot and Claude Code. Use it as one harness layer, not for hooks or security policies.",
-    "url": "https://learn.microsoft.com/azure/api-center/discover-catalog-mcp-server",
-    "title": "Discover APIs with the Azure API Center MCP server"
-   },
-   "aws": {
-    "note": "AWS Agent Registry, labelled preview in the release notes, can hold the shared catalogue of skills and tools. Choose it for discovery and governance, not as the whole harness.",
-    "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html",
-    "title": "Get started with AWS Agent Registry"
-   }
+   "gist": "A shared, organisation-wide layer of skills, tools, connectors, decisions and policies for coding agents. It gives many teams common context.",
+   "takeaway": "Assess a thin, federated layer built on open standards. Share it through a plugin marketplace, and harvest what teams prove useful."
   },
   {
    "number": 28,
@@ -872,12 +802,17 @@
     "ai-models",
     "data"
    ],
-   "gist": "These models apply transformers to tables and event data. They can support several prediction tasks with light tuning and less feature engineering.",
-   "takeaway": "Assess one on a real prediction task, such as churn or risk. Compare its accuracy and effort with your current gradient-boosted model.",
-   "gcp": {
-    "note": "BigQuery has TabFM built in for tabular regression and classification. Choose it when your data is already in BigQuery and you want to skip model training. It is in Preview.",
-    "url": "https://docs.cloud.google.com/bigquery/docs/tabfm-model",
-    "title": "The TabFM model"
+   "gist": "Transformers pretrained on structured business data learn reusable patterns. They can serve several prediction tasks with less feature engineering and retraining.",
+   "takeaway": "Assess tools such as TabPFN or TabFM on one tabular prediction problem. Compare results and effort with your existing gradient-boosted model.",
+   "azure": {
+    "note": "Azure Machine Learning AutoML trains models on tabular data. Choose it over a foundation model when you want an established, managed route to one specific prediction task.",
+    "url": "https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2",
+    "title": "Set up AutoML training for tabular data with the Azure Machine Learning CLI and Python SDK"
+   },
+   "aws": {
+    "note": "Amazon SageMaker AI has built-in tabular algorithms, including AutoGluon-Tabular and CatBoost. Choose them over foundation models when you want established classification or regression methods trained on your own data.",
+    "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-tabular.html",
+    "title": "Built-in SageMaker AI Algorithms for Tabular Data"
    }
   },
   {
@@ -893,8 +828,8 @@
     "engineering-practice",
     "agentic-ai"
    ],
-   "gist": "This technique tests whether agent skills, plugins and guardrails actually work. A custom harness only improves quality if its parts are effective.",
-   "takeaway": "Assess evaluations for skills and plugins, and automated tests for deterministic guardrails. Run both on a schedule, such as nightly or alongside CI."
+   "gist": "Tests whether the skills, plugins and guardrails around a coding agent actually work. An unproven harness may not improve quality.",
+   "takeaway": "Assess test suites for deterministic guardrails and evaluations for skills and plugins. Run both on a schedule, such as nightly or with CI."
   },
   {
    "number": 30,
@@ -913,10 +848,10 @@
     "ai-models",
     "engineering-practice"
    ],
-   "gist": "Open-weight models running locally now handle many coding tasks well. They can avoid extra cloud token costs and provide an offline fallback.",
-   "takeaway": "Assess local models for indexing, log summaries and diff reviews. Keep frontier models for work that needs their capability.",
+   "gist": "Open-weight models running locally now handle many routine coding tasks. They can avoid extra cloud token costs and provide an offline fallback.",
+   "takeaway": "Assess local models for indexing, log summaries and first-pass diff reviews. Keep frontier models for work that needs their capability.",
    "azure": {
-    "note": "Foundry Local runs optimized models on-device, offline and without per-token costs. Choose it when building local AI into applications. Check its catalog for a suitable coding model first.",
+    "note": "Foundry Local runs a curated set of optimised models on your device, offline and without token costs. Choose it when building local AI into your own applications or tools.",
     "url": "https://learn.microsoft.com/azure/foundry-local/what-is-foundry-local",
     "title": "What is Foundry Local?"
    }
@@ -936,17 +871,17 @@
     "security",
     "ai-architecture"
    ],
-   "gist": "MITRE ATLAS catalogues attack tactics and techniques against AI systems. It gives teams a shared vocabulary for threats that are often overlooked.",
-   "takeaway": "Assess ATLAS as a reference in threat modeling for LLM and agent systems. Pair it with a control framework such as SAIF.",
+   "gist": "A knowledge base of attack tactics and techniques against AI and ML systems. It gives teams a shared vocabulary for threats.",
+   "takeaway": "Assess ATLAS as an input to threat modelling for LLM and agent systems. Pair it with a control framework such as SAIF.",
    "azure": {
-    "note": "Defender for Cloud's AI threat protection raises alerts for jailbreaks, data poisoning and credential theft. Choose it for runtime detection. Use ATLAS for shared vocabulary and design-time threat modeling.",
-    "url": "https://learn.microsoft.com/azure/defender-for-cloud/ai-threat-protection",
-    "title": "AI threat protection in Microsoft Defender for Cloud"
+    "note": "Microsoft's AI/ML threat modeling guide covers threats and mitigations for security design reviews. Use it alongside existing SDL practice. It dates from 2019, so prefer ATLAS for agentic threats.",
+    "url": "https://learn.microsoft.com/security/engineering/threat-modeling-aiml",
+    "title": "Threat Modeling AI/ML Systems and Dependencies"
    },
    "gcp": {
-    "note": "AI Protection in Security Command Center manages AI workload security posture. Use it alongside ATLAS, not instead of it. The Enterprise tier shuts down on May 21, 2027.",
-    "url": "https://docs.cloud.google.com/security-command-center/docs/ai-protection-overview",
-    "title": "AI Protection overview"
+    "note": "Google's Secure AI Framework (SAIF) gives guidance on securing AI systems and includes a risk self-assessment. Choose it for controls, and pair it with ATLAS for threat vocabulary.",
+    "url": "https://cloud.google.com/use-cases/secure-ai-framework",
+    "title": "Secure AI Framework (SAIF)"
    }
   },
   {
@@ -964,22 +899,22 @@
     "agentic-ai",
     "engineering-practice"
    ],
-   "gist": "Coding agents get suitable access to production observability data. This helps them plan changes, check deployed results and investigate issues.",
-   "takeaway": "Assess giving agents appropriately limited access to production telemetry. Decide which data and tools they need for planning, review and incident work.",
+   "gist": "Gives coding agents suitable access to production observability data. This helps them plan changes, check their impact and investigate issues.",
+   "takeaway": "Assess connecting agents to observability tools, with access limited to what they need. Treat production as another feedback layer beyond pre-commit checks.",
    "azure": {
-    "note": "Azure MCP Server lets agents query Log Analytics, metrics and resource health in Azure Monitor. Choose it when your telemetry is there. It also manages resources, so limit access.",
+    "note": "Azure MCP Server lets agents query Azure Monitor logs, metrics and resource health. Choose it when your production telemetry already lives in Azure Monitor or Log Analytics.",
     "url": "https://learn.microsoft.com/azure/developer/azure-mcp-server/tools/azure-monitor",
     "title": "Azure MCP Server tools for Azure Monitor and Workbooks"
    },
    "aws": {
-    "note": "Amazon CloudWatch and Application Signals MCP servers give agents metrics, logs, alarms and traces. Choose them when your production telemetry already sits in CloudWatch.",
+    "note": "The Amazon CloudWatch and Application Signals MCP servers give agents access to metrics, logs, alarms and traces. Choose them when your production telemetry already sits in CloudWatch.",
     "url": "https://aws.amazon.com/blogs/mt/enhance-your-aiops-introducing-amazon-cloudwatch-and-application-signals-mcp-servers/",
-    "title": "Enhance your AIOps: Introducing Amazon CloudWatch and Application Signals MCP servers | AWS Cloud Operations Blog"
+    "title": "Enhance your AIOps: Introducing Amazon CloudWatch and Application Signals MCP servers"
    },
    "gcp": {
-    "note": "The Cloud Monitoring remote MCP server lets agents read time series, alerting policies and dashboards. Choose it when your production telemetry is in Cloud Monitoring.",
+    "note": "The Cloud Monitoring remote MCP server lets agents read time series, alerting policies and dashboards. Choose it when your production metrics are already in Cloud Monitoring.",
     "url": "https://docs.cloud.google.com/monitoring/docs/use-monitoring-mcp",
-    "title": "Use the Cloud Monitoring remote MCP server"
+    "title": "Use the Cloud Monitoring remote MCP server  |  Google Cloud Documentation"
    }
   },
   {
@@ -994,26 +929,21 @@
     "deepseek-harness-dsh"
    ],
    "topics": [
-    "agentic-ai",
     "ai-architecture",
+    "agentic-ai",
     "security"
    ],
-   "gist": "The model writes a program that combines several tool calls. This avoids repeated round trips and returns only selected results to its context.",
-   "takeaway": "Assess this for tool-heavy agents, and decide where the code runs. Enforce authorization and approval for each operation on the server.",
+   "gist": "The model writes a program that combines tool calls and filters results. This cuts model round trips and keeps intermediate data out of context.",
+   "takeaway": "Assess it for tool-heavy agents. Decide where the code runs, and enforce authorisation and approval for each operation on the server.",
    "azure": {
-    "note": "Azure Container Apps dynamic sessions can run model-written code behind Hyper-V isolation. Choose them when you need a managed sandbox; you still build the tool-calling pattern. The JavaScript tutorial is marked preview.",
+    "note": "Azure Container Apps code interpreter sessions run model-written code behind a Hyper-V boundary. Choose them to host the execution environment on Azure. JavaScript support is in preview.",
     "url": "https://learn.microsoft.com/azure/container-apps/sessions-code-interpreter",
     "title": "Serverless code interpreter sessions in Azure Container Apps"
    },
    "aws": {
-    "note": "Amazon Bedrock AgentCore code interpreter runs model-written code in a managed sandbox. Choose it over self-hosted containers when you do not want to run the execution environment.",
-    "url": "https://aws.amazon.com/blogs/machine-learning/implementing-programmatic-tool-calling-on-amazon-bedrock/",
-    "title": "Implementing programmatic tool calling on Amazon Bedrock | Artificial Intelligence"
-   },
-   "gcp": {
-    "note": "Code Execution on the Gemini platform runs untrusted code in an isolated, stateful sandbox. Choose it when you need a hosted execution environment that works with different agent frameworks.",
-    "url": "https://docs.cloud.google.com/gemini/platform/scale/sandbox/code-execution-quickstart",
-    "title": "Code Execution quickstart"
+    "note": "Amazon Bedrock AgentCore Code Interpreter runs agent-written Python, JavaScript and TypeScript in managed sandboxes. Choose it as the execution environment when you do not want to run your own.",
+    "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html",
+    "title": "Execute code and analyze data using Amazon Bedrock AgentCore Code Interpreter"
    }
   },
   {
@@ -1029,8 +959,8 @@
     "engineering-practice",
     "agentic-ai"
    ],
-   "gist": "An LLM reviews edited documents for changes in meaning, such as scope or acceptance criteria. Text diffs often hide these under rewording.",
-   "takeaway": "Assess an agent skill that summarizes meaning changes in specifications, plans and ADRs. Use it alongside the text diff before implementation starts."
+   "gist": "An LLM flags changes in meaning when agents edit specs, ADRs or plans. Plain text diffs can hide these under rewording.",
+   "takeaway": "Assess an agent skill that reports changed facts, scope and acceptance criteria after each edit. Use it alongside the text diff."
   },
   {
    "number": 35,
@@ -1046,7 +976,7 @@
     "software-architecture"
    ],
    "gist": "Test cases are written as structured data and run by a project harness. A schema constrains AI output and makes tests easier to review.",
-   "takeaway": "Assess this for legacy modernization. Run the same cases against old and new systems through adapters, and remember that only covered behaviour is checked."
+   "takeaway": "Assess it for legacy modernisation. Run the same cases against old and new systems through swappable adapters, and remember that coverage limits confidence."
   },
   {
    "number": 36,
@@ -1065,8 +995,8 @@
     "agentic-ai",
     "engineering-practice"
    ],
-   "gist": "Agent instructions tend to grow until they are long, stale and contradictory. Rules that help individually can become a problem together.",
-   "takeaway": "Avoid adding rules without pruning. Turn what you can into deterministic checks, and delete instructions that newer models no longer need."
+   "gist": "Agent instructions grow until they become long, stale and contradictory. Each rule may look useful alone, but the accumulation causes problems.",
+   "takeaway": "Avoid endless rule growth. Turn rules into deterministic checks where possible, prune the rest for each new model, and load details only when needed."
   },
   {
    "number": 37,
@@ -1082,8 +1012,8 @@
     "security",
     "engineering-practice"
    ],
-   "gist": "Teams adopt large skill libraries or agent frameworks without understanding them. This weakens system knowledge and can bring in unsafe or conflicting instructions.",
-   "takeaway": "Do not import skill libraries wholesale. Review each skill before adapting it, and favour a small set specific to your project's domain."
+   "gist": "Teams adopt large skill libraries or agent frameworks without understanding them. This weakens system knowledge and lets unreviewed instructions into execution pipelines.",
+   "takeaway": "Do not import skill libraries wholesale. Review each skill for security and conflicts, and favour a small, curated set specific to your domain."
   },
   {
    "number": 38,
@@ -1102,12 +1032,7 @@
     "engineering-practice"
    ],
    "gist": "Coding agents let more people build software outside normal development. These tools often lack security, testing, pipelines and observability, yet may spread across teams.",
-   "takeaway": "Do not leave this ungoverned or simply ban it. Set firm security limits, offer safe environments, and give useful tools a path to support.",
-   "azure": {
-    "note": "Power Platform environment management adds security, governance and operations controls. Choose it when staff build on Power Platform. The results do not show it governing apps built with coding agents.",
-    "url": "https://learn.microsoft.com/power-platform/admin/environment-management-overview",
-    "title": "Environment management capabilities"
-   }
+   "takeaway": "Set firm security limits rather than banning experiments. Offer safe environments and shared harnesses, and define how useful tools move into proper support."
   },
   {
    "number": 39,
@@ -1122,8 +1047,8 @@
     "engineering-practice",
     "agentic-ai"
    ],
-   "gist": "AI tools can fill repositories with polished but unmaintained documents. Outdated or conflicting files waste agent context and can lead to poor code.",
-   "takeaway": "Avoid keeping generated documents by default. Treat Markdown as a maintained artifact, and set aside human time to prune and consolidate it."
+   "gist": "AI tools generate more specs and documents than teams can maintain. Stale, conflicting files waste agent context and can lead to poor code.",
+   "takeaway": "Avoid keeping every generated document. Treat Markdown as a maintained artifact, and assign people to prune and consolidate specs and decision records."
   },
   {
    "number": 40,
@@ -1142,15 +1067,15 @@
     "ai-models",
     "ai-architecture"
    ],
-   "gist": "This means using the most capable model for every task. It can add cost and delay when a smaller model would do.",
-   "takeaway": "Avoid one default model for everything. Match model tiers to tasks, switch at natural boundaries, and profile usage to confirm real savings.",
+   "gist": "Using the most capable model for every task ignores cost, speed and actual need. Smaller models often suit routine work better.",
+   "takeaway": "Avoid one default model for everything. Match model tiers to tasks, switch at natural boundaries to respect caches, and measure the real savings.",
    "azure": {
-    "note": "Model router in Microsoft Foundry picks a model for each request by difficulty. Choose it over a single frontier default when workloads mix simple and complex prompts.",
+    "note": "Model router in Microsoft Foundry picks a model for each request based on difficulty. Choose it when you want automatic routing instead of switching model tiers yourself.",
     "url": "https://learn.microsoft.com/azure/foundry/openai/concepts/model-router",
     "title": "What is model router?"
    },
    "aws": {
-    "note": "Amazon Bedrock intelligent prompt routing picks a model per request within one model family. Choose it over manual tier switching for chat assistants. Test other uses first.",
+    "note": "Amazon Bedrock Intelligent Prompt Routing picks a model per request within one model family. Choose it over manual tiering for English chat assistants; test other uses first.",
     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html",
     "title": "Understanding intelligent prompt routing in Amazon Bedrock"
    }
@@ -1165,15 +1090,11 @@
    "status": "unchanged",
    "mentions": [],
    "topics": [
-    "engineering-practice"
+    "engineering-practice",
+    "agentic-ai"
    ],
-   "gist": "Counting AI-generated code or tokens shows adoption, not productivity. Once these counts become targets, developers create busywork to meet them.",
-   "takeaway": "Do not set targets for AI activity. Track DORA metrics and collaboration quality, and link improvements to business outcomes.",
-   "gcp": {
-    "note": "Cloud Deploy metrics track production deployment volume and success rates per pipeline. Choose them over code-volume counts if you deliver through Cloud Deploy. Pair them with business outcomes.",
-    "url": "https://docs.cloud.google.com/deploy/docs/metrics",
-    "title": "Viewing metrics in Cloud Deploy"
-   }
+   "gist": "Counting AI-generated code or tokens used shows activity, not productivity. Once these numbers become targets, developers produce busywork to meet them.",
+   "takeaway": "Do not set targets for AI code share or token use. Track DORA metrics, collaboration quality and business outcomes instead."
   },
   {
    "number": 42,
@@ -1195,8 +1116,8 @@
     "engineering-practice",
     "security"
    ],
-   "gist": "People approve agent actions they cannot realistically judge. The approval looks like control, but nobody truly owns the decision.",
-   "takeaway": "Avoid blanket approval steps. Keep human review for risks people can judge, and cover the rest with stronger automated testing and semantic review."
+   "gist": "People are asked to approve agent actions they cannot properly judge. The approval looks like control, but nobody really owns the decision.",
+   "takeaway": "Avoid blanket approval steps. Sort changes by risk, keep human review where judgement is possible, and use automated verification for the rest."
   },
   {
    "number": 43,
@@ -1210,10 +1131,11 @@
     "human-in-the-loop-theater"
    ],
    "topics": [
-    "engineering-practice"
+    "engineering-practice",
+    "ai-models"
    ],
-   "gist": "A meat proxy forwards LLM output to colleagues without reading or checking it. The work of verification then falls on the recipient.",
-   "takeaway": "Set a clear team norm: whoever sends AI output must read it, validate it and add their own judgment first."
+   "gist": "A meat proxy forwards LLM output to colleagues without reading or checking it. The recipient is left to do the verification.",
+   "takeaway": "Set a team rule that whoever sends AI output must read it, check it and take responsibility for it first."
   },
   {
    "number": 44,
@@ -1225,25 +1147,15 @@
    "status": "new",
    "mentions": [],
    "topics": [
-    "agentic-ai",
-    "ai-architecture"
+    "ai-architecture",
+    "agentic-ai"
    ],
-   "gist": "Shrinking prompts to save tokens can break prompt caching, lose information and add latency. The final bill may even rise.",
-   "takeaway": "Do not compress by default. Profile context first, measure net cost and task accuracy, and protect cache prefixes by pruning only at task boundaries.",
-   "azure": {
-    "note": "Prompt caching in Microsoft Foundry cuts cost and latency when prompts start with identical content. Choose it before compression when your prompts are long and share a stable prefix.",
-    "url": "https://learn.microsoft.com/azure/foundry/openai/how-to/prompt-caching",
-    "title": "Prompt caching"
-   },
+   "gist": "Shrinking prompts to save tokens can break prompt caching, lose information and add latency. The final bill may even go up.",
+   "takeaway": "Do not compress by default. Profile context first, measure net cost and task accuracy, and protect cache prefixes and links to raw data.",
    "aws": {
-    "note": "Amazon Bedrock prompt caching lowers the cost of repeated prompt prefixes. Choose it before compression when prefixes stay stable. Caching modes and prices vary by model.",
+    "note": "Amazon Bedrock prompt caching cuts the cost of repeated prompt prefixes without dropping content. Choose it before compression when your prompts share a stable opening. Support varies by model.",
     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
     "title": "Prompt caching for faster model inference"
-   },
-   "gcp": {
-    "note": "Context caching on the Gemini platform stores content for reuse across calls. Consider it before compression when prompts repeat large content. It supports customer-managed encryption keys.",
-    "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/context-caching/create",
-    "title": "Create a context cache"
    }
   },
   {
@@ -1258,8 +1170,8 @@
    "topics": [
     "engineering-practice"
    ],
-   "gist": "A large change is split into a chain of small, dependent pull requests. This eases review but can hide poor upfront decomposition.",
-   "takeaway": "Do not make stacking a habit. Plan and split work into small, independent units that can be delivered separately."
+   "gist": "A large change is split into a chain of small, dependent pull requests. Reviews get easier, but the chain can hide poor upfront planning.",
+   "takeaway": "Do not make stacking a habit. Specify and split work into small, independent units before coding starts."
   },
   {
    "number": 46,
@@ -1276,19 +1188,19 @@
     "data"
    ],
    "gist": "An open-source time-series database for high-volume, high-cardinality metrics that can strain Prometheus. It works with Prometheus APIs and OpenTelemetry.",
-   "takeaway": "Choose it for self-managed observability when retention, cardinality or cost is a problem. Start with a single node if the workload is small.",
+   "takeaway": "Choose it for large self-managed observability platforms where retention, cardinality or cost is a problem. Existing instrumentation and dashboards can stay.",
    "azure": {
-    "note": "Azure Monitor managed service for Prometheus stores and analyses metrics without your own server. Choose it over VictoriaMetrics when you prefer managed to self-hosted. Check its ingestion limits first.",
+    "note": "Azure Monitor managed service for Prometheus stores and analyses Prometheus metrics. Choose it if you don't want to run your own metrics platform. Check its ingestion limits first.",
     "url": "https://learn.microsoft.com/azure/azure-monitor/metrics/prometheus-metrics-overview",
     "title": "Azure Monitor and Prometheus"
    },
    "aws": {
-    "note": "Amazon Managed Service for Prometheus is serverless and Prometheus-compatible. Choose it when you want to keep the Prometheus data model and query language without running the metrics infrastructure yourself.",
+    "note": "Amazon Managed Service for Prometheus is a serverless, Prometheus-compatible metrics service. Choose it over VictoriaMetrics when you run containers on AWS and do not want to operate the metrics platform yourself.",
     "url": "https://docs.aws.amazon.com/prometheus/latest/userguide/what-is-Amazon-Managed-Service-Prometheus.html",
     "title": "What is Amazon Managed Service for Prometheus?"
    },
    "gcp": {
-    "note": "Managed Service for Prometheus is Google's fully managed option. Choose it over VictoriaMetrics when you want Prometheus monitoring at scale without running the storage yourself.",
+    "note": "Google Cloud Managed Service for Prometheus stores metrics and evaluates rules globally. Choose it over VictoriaMetrics when you prefer a managed service to running your own metrics platform.",
     "url": "https://cloud.google.com/managed-prometheus",
     "title": "Google Cloud Managed Service For Prometheus"
    }
@@ -1306,22 +1218,22 @@
     "software-architecture",
     "data"
    ],
-   "gist": "Share groups give Kafka queue-like consumption, with locks and acknowledgements per record. Active consumers can now outnumber partitions.",
-   "takeaway": "Trial it to replace a separate queue where ordering is not needed. Make consumers idempotent and plan for missing dead-letter queue support.",
+   "gist": "Share groups give Kafka queue-like consumption, so active consumers can outnumber partitions. Records are acknowledged individually, and per-partition ordering is not guaranteed.",
+   "takeaway": "Try them where a separate queue runs beside Kafka and order does not matter. Make consumers idempotent and plan for missing dead-letter support.",
    "azure": {
-    "note": "Azure Service Bus queues serve competing consumers with first-in, first-out delivery. Choose them over share groups when you want a managed queue and do not already run Kafka.",
+    "note": "Azure Service Bus queues support competing consumers. Choose them when you need a managed queue with dead-lettering and have no existing Kafka estate to consolidate on.",
     "url": "https://learn.microsoft.com/azure/service-bus-messaging/service-bus-queues-topics-subscriptions",
     "title": "Service Bus queues, topics, and subscriptions"
    },
    "aws": {
-    "note": "Amazon MSK documents share groups on its managed clusters. Choose MSK over self-managed Kafka to reduce operations work. Plan for higher broker CPU use than with consumer groups.",
+    "note": "Amazon MSK supports share groups. Choose it over self-managed Kafka when you want AWS to run the cluster. Plan for about 1.5 times the broker CPU of consumer groups.",
     "url": "https://docs.aws.amazon.com/msk/latest/developerguide/msk-share-groups.html",
     "title": "Share groups (queues) on Amazon MSK"
    },
    "gcp": {
-    "note": "Managed Service for Apache Kafka runs Kafka clusters for you, with API and Terraform support. Choose it over self-managed Kafka. Confirm share group support first; the results do not mention it.",
+    "note": "Google Cloud Managed Service for Apache Kafka runs Kafka clusters for you. Choose it to avoid self-managing Kafka, but confirm it supports version 4.2 before planning on share groups.",
     "url": "https://docs.cloud.google.com/managed-service-for-apache-kafka/docs/overview",
-    "title": "Managed Service for Apache Kafka overview"
+    "title": "Managed Service for Apache Kafka overview  |  Google Cloud Documentation"
    }
   },
   {
@@ -1339,22 +1251,12 @@
     "ai-architecture",
     "cloud-platform"
    ],
-   "gist": "A Kubernetes operator that manages model inference across engines such as vLLM and Triton. It separates the model service lifecycle from the engine.",
-   "takeaway": "Trial it for in-house inference platforms on Kubernetes. Treat LLMInferenceService as newer, and check that its features are mature enough for you.",
+   "gist": "A Kubernetes operator that manages model inference across engines such as vLLM and Triton. It treats GPU serving as a fleet-management problem.",
+   "takeaway": "Trial it when building an in-house inference platform on Kubernetes. Test LLMInferenceService carefully, because it is newer and its ecosystem is still changing.",
    "azure": {
-    "note": "The AI toolchain operator (KAITO) on AKS deploys preset or HuggingFace models for inference. Choose it over KServe for simpler model hosting on AKS. The Azure portal route is preview.",
+    "note": "The KAITO add-on for AKS deploys models from presets or HuggingFace. Choose it for simpler model hosting on AKS; choose KServe for advanced routing and multi-node serving.",
     "url": "https://learn.microsoft.com/azure/aks/kaito-custom-inference-model",
     "title": "Onboard custom models for inferencing with the AI toolchain operator (KAITO) on Azure Kubernetes Service (AKS)"
-   },
-   "aws": {
-    "note": "Amazon EKS documents its own path for GPU inference. Choose it for simpler model serving on AWS, where you do not need KServe's custom resources and advanced routing.",
-    "url": "https://docs.aws.amazon.com/eks/latest/userguide/ml-inference.html",
-    "title": "Run AI/ML inference workloads on Amazon EKS"
-   },
-   "gcp": {
-    "note": "GKE Inference Gateway serves models through InferencePool and InferenceObjective resources with serving priorities. Choose it over KServe when you run on GKE and mainly need priority-aware model serving.",
-    "url": "https://docs.cloud.google.com/kubernetes-engine/docs/tutorials/serve-with-gke-inference-gateway",
-    "title": "Serve an LLM with GKE Inference Gateway"
    }
   },
   {
@@ -1370,24 +1272,25 @@
    ],
    "topics": [
     "agentic-ai",
-    "ai-architecture"
+    "ai-architecture",
+    "security"
    ],
-   "gist": "A self-hosted AI chat platform covering many model providers. Permitted staff can build and share agents, without code, on approved MCP servers.",
-   "takeaway": "Trial it as a controlled alternative to shadow AI. Decide which MCP servers to expose and which roles may build agents.",
+   "gist": "A self-hosted chat platform giving staff one interface to many models. Permitted users can build and share agents on approved MCP servers without code.",
+   "takeaway": "Trial it to give non-engineers controlled AI access and reduce shadow IT. Decide which MCP servers and roles to allow first.",
    "azure": {
-    "note": "Microsoft Copilot Studio lets makers add MCP server tools to agents. Choose it over LibreChat when you do not need self-hosting. Adding MCP servers to Microsoft Copilot-powered agents is preview.",
-    "url": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-components-to-agent",
-    "title": "Add tools and resources from a Model Context Protocol (MCP) server to your agent"
+    "note": "Microsoft Copilot Studio lets staff build agents and connect them to MCP servers. Choose it over LibreChat if you prefer a Microsoft service to self-hosting an open-source platform.",
+    "url": "https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp",
+    "title": "Extend your agent with Model Context Protocol"
    },
    "aws": {
-    "note": "AWS Quick lets staff build and share agents with their own instructions, knowledge and tools. Choose it over LibreChat when you prefer an AWS service to self-hosting.",
+    "note": "AWS Quick lets staff chat with company data and build or share agents. Choose it over LibreChat when you prefer a managed AWS service to self-hosting.",
     "url": "https://docs.aws.amazon.com/quick/latest/userguide/working-with-agents.html",
     "title": "Agents in AWS Quick"
    },
    "gcp": {
-    "note": "Gemini Enterprise gives central oversight of Google, third-party and employee-made agents. Choose it over LibreChat when you want a Google product rather than a self-hosted platform.",
+    "note": "Gemini Enterprise lets staff build agents and gives admins central oversight. Choose it over LibreChat if you want a Google-managed product rather than a self-hosted, open-source one.",
     "url": "https://docs.cloud.google.com/gemini/enterprise/docs/agents-overview",
-    "title": "Agents overview"
+    "title": "Agents overview  |  Gemini Enterprise  |  Google Cloud Documentation"
    }
   },
   {
@@ -1403,24 +1306,20 @@
    ],
    "topics": [
     "ai-architecture",
-    "security"
+    "security",
+    "cloud-platform"
    ],
-   "gist": "An open-source AI gateway to more than 100 LLM providers. It handles routing, authentication, budgets and guardrails, but has had many recent CVEs.",
-   "takeaway": "Trial it as shared infrastructure only if you can patch promptly. Consider adding agentgateway to govern MCP and agent-to-agent traffic.",
+   "gist": "An open-source AI gateway to more than 100 LLM providers, with routing, budgets and guardrails. Frequent CVEs are a serious concern.",
+   "takeaway": "Trial it as shared infrastructure only if you can patch quickly. Consider adding agentgateway to govern MCP and agent-to-agent traffic.",
    "azure": {
-    "note": "The AI gateway in Azure API Management secures, scales, monitors and governs models, agents and tools. Choose it over LiteLLM when you already use API Management or want a managed gateway.",
+    "note": "The AI gateway in Azure API Management secures, monitors and governs models, agents and tools. Choose it if you already use API Management or don't want to patch LiteLLM yourself.",
     "url": "https://learn.microsoft.com/azure/api-management/genai-gateway-capabilities",
     "title": "AI gateway in Azure API Management"
    },
-   "aws": {
-    "note": "Amazon Bedrock Intelligent Prompt Routing is a partial match. Choose it to balance cost and quality within one model family. LiteLLM suits routing across many providers.",
-    "url": "https://aws.amazon.com/bedrock/intelligent-prompt-routing/",
-    "title": "Route Prompts Between Models"
-   },
    "gcp": {
-    "note": "Apigee adds AI gateway controls to API management and turns existing services into agent tools. Choose it over LiteLLM when you need both in one platform.",
-    "url": "https://docs.cloud.google.com/apigee/docs/api-platform/get-started/ai-capabilities",
-    "title": "AI gateway capabilities"
+    "note": "Apigee can front LLM APIs with security, semantic caching and circuit breaking. Choose it over LiteLLM if you already manage APIs in Apigee.",
+    "url": "https://cloud.google.com/solutions/apigee-ai",
+    "title": "Apigee AI solutions: gateway to enterprise-ready AI"
    }
   },
   {
@@ -1437,22 +1336,22 @@
     "data",
     "security"
    ],
-   "gist": "This API returns text extracts from SharePoint, OneDrive and Copilot connectors for RAG. Results respect the calling user's existing access rights.",
-   "takeaway": "Trial it before building a custom RAG pipeline when the knowledge already sits in Microsoft tools. Check that tenant access controls are correct.",
+   "gist": "An API that returns relevant text from SharePoint, OneDrive and Copilot connectors for RAG. It respects the calling user's existing access rights.",
+   "takeaway": "Trial it when agents need knowledge already held in Microsoft 365. It can replace a custom index, sync process and permission layer.",
    "azure": {
-    "note": "This is the Microsoft service itself. Choose it to ground agents in Microsoft 365 content without building an index. Pay-as-you-go access for users without Copilot licences is preview and excludes OneDrive.",
+    "note": "This is a Microsoft 365 service. Choose it to ground agents in Microsoft 365 content. Pay-as-you-go access without a Copilot licence is in preview and excludes OneDrive.",
     "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/overview",
     "title": "Overview of the Microsoft 365 Copilot Retrieval API"
    },
    "aws": {
-    "note": "Amazon Bedrock Managed Knowledge Base suits SharePoint RAG built on AWS. Customer-managed knowledge bases stop accepting new SharePoint connectors from September 30, 2026; existing ones keep working.",
-    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/sharepoint-data-source-connector.html",
-    "title": "Connect to Microsoft SharePoint for your knowledge base"
+    "note": "Amazon Bedrock Managed Knowledge Base connects to SharePoint. Choose it when your RAG application runs on Bedrock. Customer-managed knowledge bases stop accepting new SharePoint connectors on September 30, 2026.",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-ds-sharepoint-connect.html",
+    "title": "Connect a SharePoint data source"
    },
    "gcp": {
-    "note": "Gemini Enterprise has a SharePoint connector with federated search and site filters. Choose it over the Retrieval API when your agents live in Gemini Enterprise but content stays in SharePoint.",
+    "note": "Gemini Enterprise has a SharePoint connector with federated search and site filters. Choose it when your assistant runs on Gemini Enterprise but the content stays in SharePoint.",
     "url": "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-sharepoint/set-up-data-store",
-    "title": "Set up a Microsoft SharePoint data store"
+    "title": "Set up a Microsoft SharePoint data store  |  Gemini Enterprise  |  Google Cloud Documentation"
    }
   },
   {
@@ -1468,24 +1367,25 @@
     "temporal"
    ],
    "topics": [
-    "software-architecture"
+    "software-architecture",
+    "agentic-ai"
    ],
-   "gist": "A durable execution platform that journals each step, so failed services resume where they stopped. This removes the need for custom recovery code.",
-   "takeaway": "Trial it for long-running processes with human waits or unreliable legacy systems. Compare it with Temporal and check the server licence terms.",
+   "gist": "A durable execution platform that journals each step, so failed services resume where they stopped. Teams avoid writing their own recovery code.",
+   "takeaway": "Trial it for long-running processes with human waits or unreliable legacy systems. Compare it with Temporal and check the server licence.",
    "azure": {
-    "note": "Durable Task Scheduler is a managed Azure backend for Durable Functions and the Durable Task SDKs. Choose it over Restate when you build on Azure and want no server to run.",
+    "note": "Durable Task Scheduler provides durable execution in Azure. Choose it over Restate when you build with Durable Functions or the Durable Task SDKs and want an Azure-managed backend.",
     "url": "https://learn.microsoft.com/azure/durable-task/scheduler/durable-task-scheduler",
     "title": "Durable Task Scheduler"
    },
    "aws": {
-    "note": "AWS Lambda durable functions checkpoint progress and replay after failures, for up to one year. Choose them when your code already runs on Lambda and you want no extra server.",
+    "note": "AWS Lambda durable functions checkpoint and replay multi-step work for up to one year. Choose them over Restate when your code already runs on Lambda and you want no extra server.",
     "url": "https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html",
     "title": "Lambda durable functions"
    },
    "gcp": {
-    "note": "Google Cloud Workflows checkpoints state after each step and handles retries and timeouts. Choose it over Restate when YAML or JSON steps are enough and you want zone replication built in.",
-    "url": "https://cloud.google.com/workflows",
-    "title": "Workflows"
+    "note": "Google Cloud Workflows is a fully managed orchestrator for Google services and HTTP APIs. Choose it over Restate for defined service sequences without a server to run.",
+    "url": "https://docs.cloud.google.com/workflows/docs/overview",
+    "title": "Workflows overview  |  Google Cloud Documentation"
    }
   },
   {
@@ -1501,22 +1401,22 @@
     "cloud-platform",
     "security"
    ],
-   "gist": "A minimal, immutable Linux for Kubernetes nodes, managed through an API without SSH or a shell. It reduces attack surface and configuration drift.",
-   "takeaway": "Trial it only if you operate your own nodes. Managed Kubernetes users rarely need it. Watch the project's direction under Yardi.",
+   "gist": "A minimal, immutable Linux for Kubernetes nodes, managed through an API with no SSH or shell. This reduces attack surface and configuration drift.",
+   "takeaway": "Trial it if you run your own Kubernetes nodes. Managed-service users rarely need it. Watch the project's direction under Yardi.",
    "azure": {
-    "note": "Azure Container Linux is an immutable, Flatcar-based node OS for AKS. Choose it over Talos on AKS. Avoid Azure Linux with OS Guard (preview): support ends 10 December 2026.",
-    "url": "https://learn.microsoft.com/azure/aks/azure-container-linux-overview",
-    "title": "What is Azure Container Linux (ACL) for Azure Kubernetes Service (AKS)?"
+    "note": "Azure Linux with OS Guard (preview) gives AKS nodes a read-only /usr and code integrity checks. Choose it for hardened AKS nodes; choose Talos for clusters you run yourself.",
+    "url": "https://learn.microsoft.com/azure/azure-linux/os-guard-overview",
+    "title": "What is Azure Linux with OS Guard for Azure Kubernetes Service (AKS) (preview)?"
    },
    "aws": {
-    "note": "Bottlerocket is the AWS-backed, open-source Linux for containers. Choose it over Talos when your nodes join an Amazon EKS cluster, on virtual machines or bare metal.",
-    "url": "https://docs.aws.amazon.com/eks/latest/userguide/launch-node-bottlerocket.html",
-    "title": "Create self-managed Bottlerocket nodes"
+    "note": "Bottlerocket is a minimal, security-focused Linux for Amazon EKS nodes. Choose it over Talos when you run EKS, including managed node groups, rather than your own bare-metal clusters.",
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami-bottlerocket.html",
+    "title": "Create nodes with optimized Bottlerocket AMIs"
    },
    "gcp": {
-    "note": "Container-Optimized OS is Google's maintained image for running containers on Compute Engine VMs. Choose it over Talos when your container hosts run on Google Cloud, not bare metal.",
+    "note": "Container-Optimized OS is Google's maintained image for running containers on Compute Engine VMs. Choose it on Google Cloud; Talos suits self-managed Kubernetes nodes, including bare metal.",
     "url": "https://docs.cloud.google.com/container-optimized-os/docs/concepts/features-and-benefits",
-    "title": "Container-Optimized OS Overview"
+    "title": "Container-Optimized OS Overview  |  Google Cloud Documentation"
    }
   },
   {
@@ -1533,22 +1433,22 @@
     "software-architecture",
     "cloud-platform"
    ],
-   "gist": "A durable execution platform for complex, long-running processes. It provides retries, saved state, human checkpoints and visibility, self-hosted or as a managed cloud.",
-   "takeaway": "Trial it for developer platforms and control planes with long provisioning tasks. Decide early between self-hosting and the managed service.",
+   "gist": "A durable execution platform for long-running processes, with retries, saved state and human checkpoints. It can be self-hosted or used as a managed service.",
+   "takeaway": "Trial it for developer platforms and control planes that run long provisioning tasks. Decide early between self-hosting and the managed cloud service.",
    "azure": {
-    "note": "Durable Task Scheduler provides managed durable execution, with retries, saved state and a monitoring dashboard. Choose it over Temporal for Azure-based workflows. Temporal fits if you need to self-host.",
+    "note": "Durable Task Scheduler handles retries and saved state for long-running work, including multi-agent orchestration. Choose it over Temporal when your workflows run on Durable Functions or Durable Task SDKs.",
     "url": "https://learn.microsoft.com/azure/durable-task/scheduler/durable-task-scheduler",
     "title": "Durable Task Scheduler"
    },
    "aws": {
-    "note": "AWS Step Functions offers managed workflows. Choose it for orchestration across AWS services. Standard workflows run up to one year with exactly-once execution; Express workflows are short and at-least-once.",
-    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
-    "title": "What is Step Functions?"
+    "note": "AWS Step Functions runs stateful workflows as visual state machines. Choose it over Temporal when you mostly coordinate AWS services and want serverless orchestration.",
+    "url": "https://aws.amazon.com/step-functions/details/",
+    "title": "details"
    },
    "gcp": {
-    "note": "Google Cloud Workflows is a fully managed orchestrator for Cloud Run, Google services and HTTP APIs. Choose it over Temporal for service orchestration that stays mostly within Google Cloud.",
+    "note": "Google Cloud Workflows runs multi-step processes as a fully managed service. Choose it over Temporal when the steps mostly call Google Cloud services or HTTP APIs.",
     "url": "https://docs.cloud.google.com/workflows/docs/overview",
-    "title": "Workflows overview"
+    "title": "Workflows overview  |  Google Cloud Documentation"
    }
   },
   {
@@ -1562,24 +1462,24 @@
    "mentions": [],
    "topics": [
     "cloud-platform",
-    "ai-architecture"
+    "security"
    ],
-   "gist": "Each tenant gets a virtual Kubernetes control plane on shared infrastructure. This sits between shared namespaces and the overhead of fully separate clusters.",
-   "takeaway": "Trial it when tenants need their own CRDs or operators. Share compute for trusted workloads, and consider dedicated nodes for customer-facing GPUs.",
+   "gist": "Gives each tenant a virtual Kubernetes control plane with its own API server and CRDs. It sits between shared namespaces and separate clusters.",
+   "takeaway": "Trial it when tenants need their own CRDs or operators. Share nodes for trusted workloads and consider dedicated nodes for customer-facing GPU environments.",
    "azure": {
-    "note": "AKS multi-tenancy guidance covers isolation models for shared clusters. Choose namespace isolation when tenants can share cluster-wide APIs. Consider vCluster when each tenant needs its own CRDs or API server.",
+    "note": "The AKS multi-tenancy guide explains isolation models. Choose AKS namespace isolation when teams can share cluster-wide APIs; consider vCluster when tenants need their own CRDs and control plane.",
     "url": "https://learn.microsoft.com/azure/aks/concepts-multi-tenancy",
     "title": "Concepts: Multi-tenancy in Azure Kubernetes Service (AKS)"
    },
    "aws": {
-    "note": "Amazon EKS supports pooled or siloed tenancy without virtual control planes. Choose pooled resources for trusted tenants, or a dedicated cluster per tenant when tenants do not trust each other.",
-    "url": "https://docs.aws.amazon.com/whitepapers/latest/security-practices-multi-tenant-saas-applications-eks/security-practices-multi-tenant-saas-applications-eks.html",
-    "title": "Security Practices for Multi-Tenant SaaS Applications using Amazon EKS"
+    "note": "Amazon EKS can host vCluster for teams sharing one cluster. Choose a separate EKS cluster per tenant instead when tenants do not trust each other and need full isolation.",
+    "url": "https://aws.amazon.com/blogs/containers/managing-team-workloads-in-shared-amazon-eks-cluster-using-loft-vcluster-and-argo-cd-for-better-cost-optimization-and-operational-efficiency/",
+    "title": "Managing Team Workloads in shared Amazon EKS cluster using Loft vCluster and Argo CD for better cost optimization and operational efficiency"
    },
    "gcp": {
-    "note": "GKE multi-tenancy shares a cluster using IAM, RBAC and policy controls. Choose it over vCluster when tenants do not need their own control plane or CRDs.",
+    "note": "GKE supports shared clusters using IAM, RBAC and policy controls. Choose this over vCluster when tenants do not need their own API server or CRDs.",
     "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/multitenancy-overview",
-    "title": "Cluster multi-tenancy"
+    "title": "Cluster multi-tenancy  |  Google Kubernetes Engine (GKE)  |  Google Cloud Documentation"
    }
   },
   {
@@ -1597,22 +1497,22 @@
     "cloud-platform",
     "data"
    ],
-   "gist": "An open-source log platform for fast ingestion and search at scale. It needs fewer resources than Elasticsearch and less label design than Loki.",
-   "takeaway": "Trial it for large volumes of high-cardinality structured logs. Use its OpenTelemetry, Elasticsearch or Loki ingestion support to avoid lock-in.",
+   "gist": "An open-source log platform that stores and searches large volumes without predefined indexes. It needs fewer resources than Elasticsearch and less label design than Loki.",
+   "takeaway": "Trial it for self-managed logging with high-cardinality structured logs. Use its OpenTelemetry, Elasticsearch or Loki ingestion support to avoid lock-in.",
    "azure": {
-    "note": "Azure Monitor Logs stores log data in Log Analytics workspaces and creates tables for Azure resource data automatically. Choose it over VictoriaLogs when most logs come from Azure.",
+    "note": "Azure Monitor Logs stores log data in Log Analytics workspaces. Choose it for Azure-centred logging without running a backend; choose VictoriaLogs when you want a self-managed, open-source store.",
     "url": "https://learn.microsoft.com/azure/azure-monitor/logs/log-analytics-workspace-overview",
     "title": "Log Analytics workspace overview"
    },
    "aws": {
-    "note": "Amazon CloudWatch Logs Insights queries logs held in CloudWatch. Choose it when your logs already land there and you do not want to run a log backend.",
+    "note": "Amazon CloudWatch Logs Insights queries logs held in CloudWatch. Choose it over VictoriaLogs when your logs already land there and you want pay-as-you-go analysis without running a backend.",
     "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html",
     "title": "Analyzing log data with CloudWatch Logs Insights"
    },
    "gcp": {
-    "note": "Cloud Logging offers Logs Explorer for troubleshooting and Observability Analytics for joining logs with traces. Choose it over VictoriaLogs when your logs already sit in Google Cloud.",
+    "note": "Observability Analytics in Cloud Logging queries, groups and charts log data. Choose it over VictoriaLogs when your logs already sit in Google Cloud.",
     "url": "https://docs.cloud.google.com/logging/docs/log-analytics",
-    "title": "Analyze logs using Logs Explorer and Observability Analytics"
+    "title": "Analyze logs using Logs Explorer and Observability Analytics  |  Cloud Logging  |  Google Cloud Documentation"
    }
   },
   {
@@ -1626,10 +1526,11 @@
    "mentions": [],
    "topics": [
     "agentic-ai",
-    "software-architecture"
+    "software-architecture",
+    "engineering-practice"
    ],
-   "gist": "An open protocol between coding agents and their hosts, such as IDEs, terminals or pipelines. It reduces the need for editor-specific plugins.",
-   "takeaway": "Assess it if you want to swap coding agents without changing editors. Use it alongside MCP, which covers tool integration instead."
+   "gist": "An open protocol connecting coding agents to editors, terminals and pipelines. It covers client-to-agent control, while MCP covers agent-to-tool links.",
+   "takeaway": "Assess it if teams use several editors or agents. Check client and agent support before relying on it to make agents swappable."
   },
   {
    "number": 58,
@@ -1644,8 +1545,8 @@
     "agentic-ai",
     "engineering-practice"
    ],
-   "gist": "An open standard for packaging agent skills and MCP servers as portable plugins. Vendors including Amazon, Microsoft and OpenAI back it.",
-   "takeaway": "Assess it by extending an existing skills repository into a plugin. Expect a deliberately minimal first version."
+   "gist": "An open standard for packaging agent skills and MCP servers as portable plugins. Amazon, Microsoft and OpenAI are among the vendors behind it.",
+   "takeaway": "Assess it by packaging an existing skills repository as a plugin. Expect a small first version with limited scope."
   },
   {
    "number": 59,
@@ -1661,22 +1562,22 @@
     "agentic-ai",
     "cloud-platform"
    ],
-   "gist": "A Linux Foundation gateway for LLM, MCP and agent-to-agent traffic. On Kubernetes, it can route requests by GPU usage and cached context.",
-   "takeaway": "Assess it if you run self-hosted inference on Kubernetes. Test its routing, spending limits and MCP tool controls against your current gateway.",
+   "gist": "A gateway for LLM, MCP and agent-to-agent traffic, with routing, spending limits and guardrails. On Kubernetes, it can route by GPU use and cached context.",
+   "takeaway": "Assess it if you host your own models on Kubernetes. Test whether cache-aware and load-aware routing improves GPU use for your workloads.",
    "azure": {
-    "note": "Azure AI Gateway is a managed control point for model and MCP traffic. Choose it over agentgateway unless you need GPU-aware routing to self-hosted models on Kubernetes.",
+    "note": "Azure AI Gateway is a managed control point for model and MCP traffic. Choose it for central governance; choose agentgateway for GPU-aware routing to self-hosted models on Kubernetes.",
     "url": "https://learn.microsoft.com/azure/ai-gateway/overview",
     "title": "What is AI Gateway?"
    },
    "aws": {
-    "note": "Amazon Bedrock AgentCore Gateway is a fully managed entry point for tools, agents and models. Choose it over agentgateway when you do not self-host inference on Kubernetes.",
+    "note": "Amazon Bedrock AgentCore Gateway is a managed entry point for tools, agents and models. Choose it over agentgateway when you want no gateway to run and do not need GPU-aware routing.",
     "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html",
     "title": "Amazon Bedrock AgentCore Gateway: A secure AI gateway for agents, tools, and models"
    },
    "gcp": {
-    "note": "GKE Inference Gateway covers model serving with priorities on GKE. Choose it over agentgateway when you only need inference traffic there; the result does not mention MCP or A2A.",
+    "note": "GKE Inference Gateway routes requests to self-hosted models and supports serving priorities. Choose it for inference on GKE; consider agentgateway when you also need MCP and A2A control.",
     "url": "https://docs.cloud.google.com/kubernetes-engine/docs/tutorials/serve-with-gke-inference-gateway",
-    "title": "Serve an LLM with GKE Inference Gateway"
+    "title": "Serve an LLM with GKE Inference Gateway  |  GKE AI/ML  |  Google Cloud Documentation"
    }
   },
   {
@@ -1690,24 +1591,25 @@
    "mentions": [],
    "topics": [
     "agentic-ai",
-    "cloud-platform"
+    "cloud-platform",
+    "engineering-practice"
    ],
-   "gist": "A managed AWS agent that investigates incidents using telemetry, deployments and code changes. It suggests likely causes and fixes for engineers to act on.",
-   "takeaway": "Assess it with a human checking every finding. Limit which events trigger investigations and track spending, because per-second charges are hard to predict.",
+   "gist": "A managed AWS agent that investigates incidents by linking telemetry, deployments and code changes. It suggests likely causes and fixes for engineers to act on.",
+   "takeaway": "Assess it with limited triggers, human checks on every finding and active cost tracking. Per-second charges make spending hard to predict.",
    "azure": {
-    "note": "Azure SRE Agent investigates incidents using Azure resources, observability tools and source code. Choose it over AWS DevOps Agent when your workloads run mainly on Azure. It has always-on charges.",
+    "note": "Azure SRE Agent investigates incidents using Azure resources, telemetry and source code. Choose it when your workloads run mainly on Azure. Budget for its always-on charges.",
     "url": "https://learn.microsoft.com/azure/sre-agent/overview",
     "title": "Overview of Azure SRE Agent"
    },
    "aws": {
-    "note": "This blip is itself an AWS service. Consider it for incident investigation on AWS or across clouds. AWS says it can also connect to Azure subscriptions.",
+    "note": "AWS DevOps Agent is itself an AWS service. Choose it for incident investigation across AWS, other clouds and on-premises. It can also connect to Azure subscriptions.",
     "url": "https://docs.aws.amazon.com/ai/responsible-ai/aws-aidevops-agent/overview.html",
     "title": "AWS DevOps Agent"
    },
    "gcp": {
-    "note": "Gemini Cloud Assist Investigations starts from the Google Cloud console, including Logs Explorer entries. Choose it over AWS DevOps Agent when the affected resources run on Google Cloud.",
+    "note": "Cloud Assist Investigations helps diagnose issues from the Google Cloud console, including from Logs Explorer entries. Choose it over AWS DevOps Agent when the affected workloads run on Google Cloud.",
     "url": "https://docs.cloud.google.com/cloud-assist/investigations",
-    "title": "Troubleshoot issues with Gemini Cloud Assist investigations"
+    "title": "Troubleshoot issues with Gemini Cloud Assist investigations  |  Google Cloud Documentation"
    }
   },
   {
@@ -1726,22 +1628,22 @@
     "cloud-platform",
     "security"
    ],
-   "gist": "Anthropic's hosted runtime for agents, covering the loop, sandbox, scheduling and observability. It cuts the platform work needed to run background agents.",
-   "takeaway": "Pilot it on low-risk scheduled work. First check beta status, Claude-only lock-in, runtime charges and the lack of Zero Data Retention.",
+   "gist": "Anthropic's hosted runtime for general-purpose agents. It supplies the agent loop, sandbox, scheduling and observability, so teams only define the agent.",
+   "takeaway": "Pilot it on low-risk background work. First check beta status, Claude-only lock-in, runtime charges and the lack of Zero Data Retention.",
    "azure": {
-    "note": "Hosted agents in Foundry Agent Service run your own agent code on managed infrastructure. Choose them over Claude Managed Agents for framework and model choice. They are generally available.",
+    "note": "Hosted agents in Foundry Agent Service are generally available and run your own agent code. Choose them when you want a choice of frameworks and models on Microsoft-managed infrastructure.",
     "url": "https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents",
     "title": "What are hosted agents?"
    },
    "aws": {
-    "note": "Amazon Bedrock AgentCore Runtime hosts agents serverlessly. Choose it over Claude Managed Agents when you need your own framework, such as LangGraph, or a choice of models.",
+    "note": "Amazon Bedrock AgentCore Runtime hosts agents serverlessly. Choose it over Claude Managed Agents when you need your own framework, such as LangGraph or Strands, or a choice of models.",
     "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html",
     "title": "Host agent or tools with Amazon Bedrock AgentCore Runtime"
    },
    "gcp": {
-    "note": "Agent Runtime on the Gemini platform hosts ADK agents, which can be registered in Gemini Enterprise. Choose it over Claude Managed Agents when you build with ADK.",
-    "url": "https://docs.cloud.google.com/gemini/enterprise/docs/register-and-manage-an-adk-agent",
-    "title": "Register and manage ADK agents hosted on Agent Runtime"
+    "note": "The Gemini platform offers a managed runtime for agents, including those built with ADK. Choose it over Claude Managed Agents when you want your own agent code on Google Cloud.",
+    "url": "https://docs.cloud.google.com/gemini/platform/scale/runtime/optimize-and-scale",
+    "title": "Optimize and scale Agent Runtime performance  |  Gemini platform  |  Google Cloud Documentation"
    }
   },
   {
@@ -1757,8 +1659,8 @@
     "ai-models",
     "ai-architecture"
    ],
-   "gist": "Models that return structured choices, scores or yes/no probabilities instead of text. They can make classification and routing faster and cheaper than LLMs.",
-   "takeaway": "List where you use LLMs for classification, routing or judging. Set evaluation criteria, then test whether a decision model can replace them."
+   "gist": "Models that return structured choices, scores or yes/no probabilities instead of text. They can be faster and cheaper than LLMs for classification.",
+   "takeaway": "List where you use LLMs for routing, judging or labelling. Set evaluation criteria, then test whether a decision model can replace them."
   },
   {
    "number": 63,
@@ -1777,22 +1679,22 @@
     "cloud-platform",
     "ai-architecture"
    ],
-   "gist": "A Kubernetes operator that provisions GPU nodes and serves open-weight models from a declarative resource. It removes much manual driver, scaling and node work.",
-   "takeaway": "Assess it on AKS for self-hosting small models. Compare KServe if you need advanced inference routing, and check NVIDIA GPU generation support.",
+   "gist": "A Kubernetes operator that provisions GPU nodes and serves open-weight models through vLLM. It cuts the manual work of self-hosting.",
+   "takeaway": "Assess it on AKS, where node provisioning is most mature. Compare KServe if you need advanced inference features such as cache-aware routing.",
    "azure": {
-    "note": "The AKS AI toolchain operator add-on is built on KAITO. Choose it over installing KAITO yourself when you run AKS. Deployment through the Azure portal is preview.",
+    "note": "AKS offers KAITO as the AI toolchain operator add-on. Choose the add-on over installing KAITO yourself when you run on AKS. Deployment through the Azure portal is in preview.",
     "url": "https://learn.microsoft.com/azure/aks/ai-toolchain-operator",
     "title": "Deploy an AI model on Azure Kubernetes Service (AKS) with the AI toolchain operator add-on"
    },
    "aws": {
-    "note": "Amazon EKS can provision GPU nodes through Auto Mode or Karpenter, with vLLM serving the model. Choose this on AWS, since KAITO's node provisioning is most mature on AKS.",
-    "url": "https://docs.aws.amazon.com/eks/latest/userguide/ml-gpu-nodes.html",
-    "title": "Create GPU nodes for AI/ML workloads on Amazon EKS"
+    "note": "Amazon EKS has a guide to serving LLMs with vLLM on GPU nodes. Choose it over KAITO when you are on EKS and accept more manual setup.",
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/ml-inference-load-serve-model.html",
+    "title": "Load & Serve Models on Amazon EKS"
    },
    "gcp": {
-    "note": "GKE can serve open models such as Gemma 4 with vLLM on GPUs. Choose it over KAITO when you use GKE and accept provisioning the accelerator cluster yourself.",
+    "note": "Google's GKE guide shows how to serve Gemma 4 on GPUs with vLLM. Choose it for GKE if you accept provisioning the cluster yourself; KAITO is most mature on AKS.",
     "url": "https://docs.cloud.google.com/kubernetes-engine/docs/tutorials/serve-gemma-gpu-vllm",
-    "title": "Serve Gemma open models using GPUs on GKE with vLLM"
+    "title": "Serve Gemma open models using GPUs on GKE with vLLM  |  GKE AI/ML  |  Google Cloud Documentation"
    }
   },
   {
@@ -1808,22 +1710,22 @@
     "ai-architecture",
     "cloud-platform"
    ],
-   "gist": "An open-source stack for distributed LLM inference on Kubernetes. It routes by cache and load, and can split prefill and decode across GPUs.",
-   "takeaway": "Assess it if you run large-scale GPU inference with strict latency targets. Measure the gains from cache-aware routing on your own traffic.",
+   "gist": "An open-source stack that spreads LLM inference across Kubernetes nodes. Its routing accounts for cached state, queues and latency, which can lower GPU costs.",
+   "takeaway": "Assess it if you run large-scale GPU inference with strict latency targets. Test cache-aware routing and prefill/decode separation on your own traffic.",
    "azure": {
-    "note": "Application Gateway for Containers offers an inference gateway using the same Gateway API extension. Choose it for managed ingress on Azure. You still supply the InferencePool and endpoint picker.",
+    "note": "Application Gateway for Containers has an inference gateway for model-aware routing. Choose it for managed ingress, but supply your own endpoint picker. Choose llm-d for prefill/decode disaggregation.",
     "url": "https://learn.microsoft.com/azure/application-gateway/for-containers/inference-gateway",
     "title": "Application Gateway for Containers - Inference gateway"
    },
    "aws": {
-    "note": "Amazon SageMaker HyperPod inference can split prefill and decode across GPU pools. Choose it over running llm-d yourself when you already use HyperPod and need steady per-token latency.",
-    "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-model-deployment-dpd.html",
-    "title": "Disaggregated Prefill and Decode for HyperPod inference"
+    "note": "AWS offers disaggregated inference built on llm-d. Choose this route over assembling llm-d yourself when your large, multi-node LLM serving will run on AWS GPUs.",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-disaggregated-inference-on-aws-powered-by-llm-d/",
+    "title": "Introducing Disaggregated Inference on AWS powered by llm-d"
    },
    "gcp": {
-    "note": "GKE Inference Gateway picks endpoints by server load and can use llm-d's predicted latency routing. Choose it over running llm-d yourself when your inference is on GKE.",
-    "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/about-gke-inference-gateway",
-    "title": "About GKE Inference Gateway powered by llm-d"
+    "note": "GKE Inference Gateway directs LLM traffic to pools of model servers, with priorities per model. Choose it over llm-d when you run on GKE and want Google's integrated option.",
+    "url": "https://docs.cloud.google.com/kubernetes-engine/docs/tutorials/serve-with-gke-inference-gateway",
+    "title": "Serve an LLM with GKE Inference Gateway  |  GKE AI/ML  |  Google Cloud Documentation"
    }
   },
   {
@@ -1839,8 +1741,8 @@
     "cloud-platform",
     "security"
    ],
-   "gist": "A network automation platform that brings cloud-style VPCs and tenant isolation to physical data centres. It targets high-bandwidth AI fabrics.",
-   "takeaway": "Assess it only if you build private clouds or AI data centres. Check switch operating system compatibility and bare-metal orchestration limits early."
+   "gist": "A network automation platform that brings cloud-style VPCs and tenant isolation to physical data centres, including Ethernet, InfiniBand and NVLink AI fabrics.",
+   "takeaway": "Assess it only if you are building a private cloud or AI data centre. Check switch compatibility and bare-metal orchestration limits early."
   },
   {
    "number": 66,
@@ -1861,8 +1763,8 @@
     "security",
     "engineering-practice"
    ],
-   "gist": "An open-source layer above several coding agents, released by Databricks. It applies shared spending, approval and sandbox policies whichever agent developers use.",
-   "takeaway": "Evaluate it if you need common controls across several coding agents. It is alpha and the right abstraction is unsettled, so limit dependence."
+   "gist": "An open-source layer from Databricks that sits above several coding agents. It applies shared policies, sandboxing, credential handling and persistent sessions.",
+   "takeaway": "Evaluate it if developers use several coding agents and you need common controls. Keep it experimental, because it is alpha and the abstraction is unproven."
   },
   {
    "number": 67,
@@ -1878,22 +1780,22 @@
     "cloud-platform",
     "ai-architecture"
    ],
-   "gist": "A proprietary NVMe storage platform offering file, object and block access in one namespace. It aims to stop costly GPUs waiting on storage.",
-   "takeaway": "Assess it for large GPU training, inference or HPC clusters where storage is the bottleneck. Weigh cost and lock-in against alternatives such as Ceph.",
+   "gist": "A proprietary NVMe storage platform offering file, object and block access. It aims to stop slow storage from leaving expensive GPUs idle.",
+   "takeaway": "Assess it for large GPU or HPC clusters where storage is a proven bottleneck. Weigh the cost and lock-in against Ceph.",
    "azure": {
-    "note": "Azure Managed Lustre is a managed parallel file system for HPC and AI. Choose it over VAST when your GPU workloads run on Azure and Lustre access suits them.",
+    "note": "Azure Managed Lustre is a managed parallel file system for AI and HPC. Choose it for GPU clusters on Azure; consider VAST if you need file, object and block access together.",
     "url": "https://learn.microsoft.com/azure/azure-managed-lustre/amlfs-overview",
     "title": "What is Azure Managed Lustre?"
    },
    "aws": {
-    "note": "Amazon FSx for Lustre is a managed parallel file system. Choose it over VAST DataStore for GPU training on AWS, especially with SageMaker AI or data in S3.",
+    "note": "Amazon FSx for Lustre is managed, high-performance file storage for ML and HPC. Choose it over VAST DataStore when your GPUs run on AWS and your data sits in S3.",
     "url": "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html",
     "title": "What is Amazon FSx for Lustre?"
    },
    "gcp": {
-    "note": "Managed Lustre is a Google-managed parallel file system for AI training and serving. Choose it over VAST DataStore for Google Cloud workloads, especially when migrating from Lustre.",
+    "note": "Managed Lustre is Google's fully managed parallel file system for AI training and inference. Choose it over VAST DataStore for Google Cloud workloads, especially when migrating from Lustre.",
     "url": "https://docs.cloud.google.com/architecture/optimize-ai-ml-workloads-managed-lustre",
-    "title": "Optimize AI and ML workloads with Google Cloud Managed Lustre"
+    "title": "Optimize AI and ML workloads with Google Cloud Managed Lustre  |  Cloud Architecture Center  |  Google Cloud Documentation"
    }
   },
   {
@@ -1909,8 +1811,8 @@
     "engineering-practice",
     "security"
    ],
-   "gist": "One tool for managing language versions, environment variables and tasks from a declarative file. It also verifies tool provenance through Cosign and GitHub attestations.",
-   "takeaway": "Make it the default for developer environment setup, especially across polyglot services. Adopt it gradually, since it works with existing language tooling."
+   "gist": "One tool for managing language versions, environment variables and tasks from a single config file. It also verifies tool provenance.",
+   "takeaway": "Make it the default for developer environment setup, especially in polyglot estates. Adopt it gradually, since it works with existing language tooling."
   },
   {
    "number": 69,
@@ -1930,22 +1832,22 @@
     "agentic-ai",
     "engineering-practice"
    ],
-   "gist": "OpenAI's CLI-first coding agent, with sandboxing, tiered approvals and central configuration. Its open-source agent loop also works with non-OpenAI models.",
-   "takeaway": "Include it in your standard coding agent options. Set sandbox and approval policies centrally, and note that OpenAI controls the project's direction.",
+   "gist": "A CLI-first coding agent with an open-source agent loop, sandboxing, tiered approvals and central configuration. It can also run non-OpenAI models.",
+   "takeaway": "Include it in your approved coding agents, particularly if you want open-weight models. Note that OpenAI, not a community, controls its direction.",
    "azure": {
-    "note": "Codex CLI can use Azure OpenAI models in Microsoft Foundry. Choose this setup when code must stay inside your compliance boundary, with private networking and role-based access.",
+    "note": "Microsoft Foundry can host the models behind Codex CLI. Choose this route when you need your data inside your Azure compliance boundary, with private networking and role-based access control.",
     "url": "https://learn.microsoft.com/azure/foundry/openai/how-to/codex",
     "title": "Codex with Azure OpenAI in Microsoft Foundry Models"
    },
    "aws": {
-    "note": "Kiro CLI is the AWS coding agent for the terminal. Choose it over Codex when you work in SageMaker Unified Studio, where it comes pre-installed and uses your AWS credentials.",
-    "url": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/q-actions.html",
-    "title": "Kiro in Amazon SageMaker Unified Studio"
+    "note": "Kiro is Amazon's coding agent, with an IDE and a CLI. Choose it over Codex when you want spec-driven development or work closely with AWS tooling.",
+    "url": "https://aws.amazon.com/blogs/modernizing-with-aws/augment-your-windows-management-tools-with-agentic-ai-using-kiro-cli/",
+    "title": "Augment your Windows management tools with agentic AI using Kiro CLI"
    },
    "gcp": {
-    "note": "Gemini CLI is Google's open-source terminal agent, included in Cloud Workstations images. Choose it over Codex when your developers already work in Cloud Workstations.",
+    "note": "Gemini CLI is Google's open-source terminal agent, included in Cloud Workstations images. Choose it over Codex if your team uses Gemini models or Cloud Workstations.",
     "url": "https://docs.cloud.google.com/workstations/docs/ai-agent-assisted-coding-gemini-cli",
-    "title": "AI agent-assisted coding with Gemini CLI"
+    "title": "AI agent-assisted coding with Gemini CLI  |  Cloud Workstations  |  Google Cloud Documentation"
    }
   },
   {
@@ -1966,8 +1868,8 @@
     "agentic-ai",
     "engineering-practice"
    ],
-   "gist": "A widely used open-source coding agent harness that is customisable and can run headless. It pairs well with self-hosted open-weight models.",
-   "takeaway": "Use it as a base for an enterprise harness or self-hosted models. Check its collaboration gaps and compare alternatives such as Pi."
+   "gist": "A widely used open-source coding agent harness. Its customisation and headless mode make it a good base for enterprise setups with open-weight models.",
+   "takeaway": "Choose it when you need a customisable harness for self-hosted models. Check its weaker collaboration features and compare alternatives such as Pi."
   },
   {
    "number": 71,
@@ -1985,8 +1887,8 @@
     "engineering-practice",
     "agentic-ai"
    ],
-   "gist": "A tool that runs GitHub Actions workflows locally. Developers and coding agents get pipeline feedback before pushing, which eases build contention.",
-   "takeaway": "Trial it in coding agent loops alongside static checks such as zizmor. Keep the real pipeline as the final gate, since parity is incomplete."
+   "gist": "Runs GitHub Actions workflows on a local machine. Developers and coding agents get CI feedback before they push, which eases build contention.",
+   "takeaway": "Trial it inside coding agent loops, paired with static workflow checks. Keep real CI as the final gate, because Act is not an exact replica."
   },
   {
    "number": 72,
@@ -2006,8 +1908,8 @@
     "security",
     "engineering-practice"
    ],
-   "gist": "A dependency manager for agent skills, plugins, instructions and MCP servers. Lock files, scanning and policies treat agent context as a supply chain.",
-   "takeaway": "Trial it to publish versioned skills from a central repository. Enforce source policies and drift audits, and plan for pre-1.0 changes."
+   "gist": "A dependency manager for agent skills, plugins, instructions and MCP servers. Lock files, scanning and policies make agent setups repeatable and auditable.",
+   "takeaway": "Trial it to share versioned skills from a central repository. Use policy files to restrict sources, and expect change before version 1.0."
   },
   {
    "number": 73,
@@ -2023,7 +1925,7 @@
     "agentic-ai"
    ],
    "gist": "A command-line tool that searches, lints and rewrites code by syntax structure rather than text. It needs no index or language server.",
-   "takeaway": "Trial it to encode custom code rules and feed violations back to coding agents. Try it before heavier code intelligence tools."
+   "takeaway": "Trial it to turn your coding standards into custom rules, and feed the results back to coding agents. Try it before heavier code-intelligence tools."
   },
   {
    "number": 74,
@@ -2041,8 +1943,8 @@
     "agentic-ai",
     "engineering-practice"
    ],
-   "gist": "A Git-backed issue tracker that gives coding agents a shared, lasting task graph. Plans survive across sessions, and agents avoid claiming the same work.",
-   "takeaway": "Trial it for fine-grained agent tasks alongside your team tracker. Pin one version per shared store and review its AGENTS.md instructions."
+   "gist": "A Git-backed task tracker for coding agents. It keeps plans and dependencies across sessions and lets several agents share work without collisions.",
+   "takeaway": "Trial it alongside your team tracker, not as a replacement. Pin one version per shared store and review what it adds to AGENTS.md."
   },
   {
    "number": 75,
@@ -2057,17 +1959,17 @@
     "cloud-platform",
     "engineering-practice"
    ],
-   "gist": "An open-source toolkit that injects controlled failures through Kubernetes custom resources. Experiments can be versioned, repeated and limited in blast radius.",
-   "takeaway": "Trial it for automated resilience tests on Kubernetes, including GPU-heavy clusters. Keep experiments in version control and set clear blast radius limits.",
+   "gist": "An open-source toolkit that injects controlled failures through Kubernetes custom resources. Teams can version and repeat resilience tests, including on GPU-heavy platforms.",
+   "takeaway": "Trial it for automated resilience tests on Kubernetes. Keep experiments in version control and limit the blast radius from the start.",
    "azure": {
-    "note": "Azure Chaos Studio can run Chaos Mesh faults on AKS. Choose it to manage experiments through Azure rather than Chaos Mesh alone. These docs are labelled classic.",
+    "note": "Azure Chaos Studio runs Chaos Mesh faults on AKS. Choose it for Azure-managed experiments. This route uses Experiments (classic), which Workspaces is replacing, so use Workspaces for new tests.",
     "url": "https://learn.microsoft.com/azure/chaos-studio/chaos-studio-tutorial-aks-portal",
     "title": "Create AKS Chaos Mesh faults in the portal (classic)"
    },
    "aws": {
-    "note": "AWS Fault Injection Service can stress, delete or disrupt the network of EKS pods. Choose it over Chaos Mesh when you run on EKS and want a managed AWS service.",
-    "url": "https://docs.aws.amazon.com/fis/latest/userguide/eks-pod-actions.html",
-    "title": "Use the AWS FIS aws:eks:pod actions"
+    "note": "AWS Fault Injection Service runs managed chaos experiments. Choose it over Chaos Mesh when you need faults across AWS resources such as EC2 and EBS, not only Kubernetes.",
+    "url": "https://docs.aws.amazon.com/fis/latest/userguide/what-is.html",
+    "title": "What is AWS Fault Injection Service?"
    }
   },
   {
@@ -2083,20 +1985,20 @@
     "data",
     "ai-architecture"
    ],
-   "gist": "An open-source semantic layer that defines metrics, joins and access rules as code. BI tools, applications and AI agents then share the same definitions.",
-   "takeaway": "Trial it if metric definitions differ between dashboards, applications and agents. Define shared metrics once and expose them through its standard APIs.",
+   "gist": "An open-source semantic layer for defining metrics, joins and access rules as code. BI tools, applications and AI agents then share the same definitions.",
+   "takeaway": "Trial it if metric definitions differ between dashboards, applications and agents. Start by moving a few disputed metrics into one governed model.",
    "azure": {
-    "note": "Power BI semantic models in Microsoft Fabric hold shared metrics and business terms. Choose them when data and reporting sit in Fabric; Cube Core suits mixed BI tools.",
+    "note": "Power BI semantic models in Microsoft Fabric also define shared metrics and business terms. Choose them over Cube Core when your data and reporting already sit in Fabric and Power BI.",
     "url": "https://learn.microsoft.com/fabric/data-warehouse/semantic-models",
     "title": "Power BI semantic models in Microsoft Fabric"
    },
    "aws": {
-    "note": "Quick Sight Topics provide a semantic layer across up to 12 datasets. Choose them when analytics stay inside AWS Quick; choose Cube Core to serve many BI tools and apps.",
-    "url": "https://docs.aws.amazon.com/quick/latest/userguide/topics.html",
-    "title": "Working with AWS Quick Sight Topics"
+    "note": "AWS Quick offers a semantic layer through multi-dataset Topics. Choose it over Cube Core when your analytics stay inside Quick. Legacy Topics have a migration path to semantic datasets.",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-a-unified-semantic-layer-across-datasets-with-multi-dataset-topics-in-amazon-quick/",
+    "title": "Build a unified semantic layer across datasets with multi-dataset Topics in AWS Quick"
    },
    "gcp": {
-    "note": "Looker provides a governed semantic layer, modelled in LookML, for BI and AI. Choose it over Cube Core when you want the BI platform and semantic layer together.",
+    "note": "Looker defines governed metrics in LookML for BI and AI use. Choose it over Cube Core when you want a semantic layer bundled with a BI platform, especially with BigQuery.",
     "url": "https://cloud.google.com/looker-modeling",
     "title": "Looker modeling"
    }
@@ -2114,8 +2016,8 @@
     "engineering-practice",
     "agentic-ai"
    ],
-   "gist": "It maps Figma components to real UI components in code. Coding agents can then reuse the design system instead of generating raw markup.",
-   "takeaway": "Trial it where the design system is mature. Budget for mapping upkeep, add lint and snapshot checks, and keep humans reviewing complete screens."
+   "gist": "Maps Figma components to real UI components in code. AI tools can then generate code that uses your design system instead of raw markup.",
+   "takeaway": "Trial it if your design system is mature. Budget for mapping upkeep, add lint and snapshot checks, and keep people reviewing layout and state."
   },
   {
    "number": 78,
@@ -2129,8 +2031,8 @@
    "topics": [
     "engineering-practice"
    ],
-   "gist": "A macOS QuickLook plugin that renders Markdown, equations and diagrams in Finder. It saves opening an IDE just to read documentation.",
-   "takeaway": "Suggest it to Mac users who often review Markdown documents or diagrams. This is a personal productivity choice, not an architecture decision."
+   "gist": "A macOS plugin that shows rendered Markdown, equations and diagrams in Finder previews. It saves opening an editor just to read documentation.",
+   "takeaway": "Suggest it to Mac users who review many Markdown files or diagrams. It is a personal productivity choice, not an architecture decision."
   },
   {
    "number": 79,
@@ -2147,7 +2049,7 @@
     "agentic-ai"
    ],
    "gist": "A Git extension that links AI-written lines to the agent, model and prompt behind them. This supports accountability and preserves design intent.",
-   "takeaway": "Trial it in repositories with heavy agent use. Decide who can query archived sessions and how attribution will support reviews and maintenance."
+   "takeaway": "Trial it where you need to trace AI-generated code. Decide early who may query archived sessions and how teams will use the attribution."
   },
   {
    "number": 80,
@@ -2166,9 +2068,9 @@
     "agentic-ai"
    ],
    "gist": "An issue tracker where coding agents join as workspace members. Teams can assign them issues and see the reasoning behind their changes.",
-   "takeaway": "Trial it if you want agents to take work directly from the backlog. Use a tool like Beads for smaller agent-created tasks.",
+   "takeaway": "Trial it if you want agents to take work straight from the backlog. Compare it with your current tracker's agent support first.",
    "azure": {
-    "note": "Azure Boards can send work items to GitHub Copilot, which opens draft pull requests. Choose it over Linear if your team already plans in Azure DevOps.",
+    "note": "Azure Boards can send work items to GitHub Copilot, which opens draft pull requests. Choose it over Linear when your team already plans in Azure DevOps and uses Copilot.",
     "url": "https://learn.microsoft.com/azure/devops/boards/github/work-item-integration-github-copilot?view=azure-devops",
     "title": "Use GitHub Copilot with Azure Boards"
    }
@@ -2189,18 +2091,8 @@
     "agentic-ai",
     "engineering-practice"
    ],
-   "gist": "A set of small, composable agent skills that bring sound engineering practice to agentic coding, including structured questioning of requirements and assumptions.",
-   "takeaway": "Trial individual skills where teams need more structure. Evaluate and adapt each one rather than adopting the whole library unread.",
-   "azure": {
-    "note": "GitHub Copilot in Visual Studio supports agent skills. Write your own there when you need team-specific standards or build steps rather than a ready-made collection.",
-    "url": "https://learn.microsoft.com/visualstudio/ide/copilot-agent-skills?view=visualstudio",
-    "title": "Use Agent Skills with GitHub Copilot"
-   },
-   "gcp": {
-    "note": "Gemini CLI supports Agent Skills, both built-in and your own. Choose custom skills over this collection when you need team-specific workflows; the results show no equivalent engineering set.",
-    "url": "https://geminicli.com/docs/cli/using-agent-skills/",
-    "title": "Managing Agent Skills"
-   }
+   "gist": "A set of small, composable agent skills that bring sound engineering practices to agentic coding and help teams question requirements and assumptions.",
+   "takeaway": "Try individual skills where agent workflows need more structure. Evaluate and adapt each one rather than adopting the whole library unchecked."
   },
   {
    "number": 82,
@@ -2218,15 +2110,15 @@
     "engineering-practice",
     "agentic-ai"
    ],
-   "gist": "A lightweight spec-driven framework for any coding agent. Changes are deltas against one lasting spec, which makes agent output more predictable, even on existing code.",
-   "takeaway": "Trial it on a brownfield codebase. Assign ownership of the persistent spec, because it only helps while someone keeps it accurate.",
+   "gist": "A lightweight spec-driven framework for any coding agent. It records changes as deltas against a lasting spec, and it suits existing codebases.",
+   "takeaway": "Trial it on a brownfield codebase to make agent output more predictable. Assign someone to keep the main spec accurate.",
    "azure": {
-    "note": "Azure Verified Modules documents GitHub Spec Kit for spec-driven infrastructure work. Choose it over OpenSpec when building Azure solutions with those modules and you want worked guidance.",
-    "url": "https://azure.github.io/Azure-Verified-Modules/usage/ai-assisted-sol-dev/spec-kit/",
-    "title": "Spec Kit"
+    "note": "Microsoft Learn teaches spec-driven development with GitHub Spec Kit, a direct competitor, including a brownfield scenario. Choose it over OpenSpec if your team wants guided training with GitHub Copilot.",
+    "url": "https://learn.microsoft.com/training/modules/spec-driven-development-github-spec-kit-enterprise-developers/",
+    "title": "Implement Spec-Driven Development using the GitHub Spec Kit - Training"
    },
    "aws": {
-    "note": "Kiro builds spec-driven development into its own agentic tool. Choose it for an integrated experience; choose OpenSpec to keep your current coding agent or maintain one persistent spec.",
+    "note": "Kiro turns prompts into specs, then code, docs and tests. Choose it if you want a complete agentic development tool from AWS. Choose OpenSpec to keep your current coding agent.",
     "url": "https://aws.amazon.com/q/developer/faqs/",
     "title": "AI for Software Development – Amazon Q Developer FAQs – AWS"
    }
@@ -2245,13 +2137,8 @@
     "agentic-ai",
     "data"
    ],
-   "gist": "A command-line tool that writes and updates a linked Markdown wiki from code or notes. It gives agents and people current context.",
-   "takeaway": "Trial it on a codebase with stale documentation. Run updates in a pipeline, and consider local models where source material is private.",
-   "aws": {
-    "note": "Amazon Q Developer's /doc agent generates README files. Choose it for basic project docs if you already use Q Developer; choose OpenWiki for a linked, continuously updated wiki.",
-    "url": "https://aws.amazon.com/blogs/devops/streamline-development-with-new-amazon-q-developer-agents/",
-    "title": "Streamline Development with New Amazon Q Developer Agents | AWS DevOps & Developer Productivity Blog"
-   }
+   "gist": "A command-line tool that builds and updates a linked Markdown wiki from code or notes, giving agents context and people a visual map.",
+   "takeaway": "Trial it where documentation goes stale quickly. Run it in a pipeline, and consider local models for private source material."
   },
   {
    "number": 84,
@@ -2269,22 +2156,22 @@
     "agentic-ai",
     "ai-architecture"
    ],
-   "gist": "A minimal open-source agent harness in TypeScript. It is increasingly used as a foundation for other tools, with features added through extensions.",
-   "takeaway": "Trial Pi as an embedded base for custom agent tools. Add your own permission controls, and prefer OpenCode as an enterprise coding harness.",
+   "gist": "A minimal open-source TypeScript agent harness with a multi-provider LLM API, runtime and coding agent. Other tools increasingly use it as a foundation.",
+   "takeaway": "Consider Pi as an embeddable base for custom agent tools. For direct enterprise coding use, look at OpenCode. Add your own permission controls.",
    "azure": {
-    "note": "Microsoft Agent Framework is the successor to Semantic Kernel and AutoGen. Choose it over Pi for agents needing session state, telemetry and explicit multi-agent workflows.",
+    "note": "Microsoft Agent Framework is an alternative base for building agents. Choose it over Pi when you work in C# or need multi-agent workflows, rather than a minimal TypeScript harness.",
     "url": "https://learn.microsoft.com/agent-framework/overview/",
-    "title": "Microsoft Agent Framework (programming-language-csharp)"
+    "title": "Microsoft Agent Framework"
    },
    "aws": {
-    "note": "Strands Agents SDK builds agents that run on Amazon Bedrock AgentCore. Choose this pair for managed AWS hosting; choose Pi for a minimal TypeScript harness to embed and extend.",
-    "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/using-any-agent-framework.html",
-    "title": "Use any agent framework"
+    "note": "Strands Agents is AWS's open-source SDK for building agents from a model, prompt and tools. Choose it over Pi for general agents rather than embedding a coding harness.",
+    "url": "https://docs.aws.amazon.com/sap/latest/general/rise-agenticai-strands-agent.html",
+    "title": "Strands Agent"
    },
    "gcp": {
-    "note": "Agent Development Kit (ADK) is Google's open-source framework to build, evaluate and deploy agents. Choose it over Pi for multi-agent systems, built-in evaluation or MCP tools.",
+    "note": "Agent Development Kit (ADK) is Google's open-source framework for building and deploying agents. Choose it over Pi for multi-agent business systems; Pi suits a minimal, embeddable harness.",
     "url": "https://docs.cloud.google.com/gemini/platform/build/adk",
-    "title": "ADK"
+    "title": "ADK  |  Gemini platform  |  Google Cloud Documentation"
    }
   },
   {
@@ -2300,17 +2187,12 @@
     "engineering-practice",
     "agentic-ai"
    ],
-   "gist": "A self-hosted code search platform that indexes thousands of repositories. Developers and agents get shared context, with agents connecting through an MCP server.",
-   "takeaway": "Trial it when agents or teams must work across many repositories. Check whether the paid chat feature justifies its cost for non-developers.",
+   "gist": "A self-hosted code search platform that indexes thousands of repositories. It gives developers, and agents through MCP, context across the whole codebase.",
+   "takeaway": "Trial it for large refactoring or legacy work across many repositories. Check whether the paid chat feature would help non-developer roles.",
    "azure": {
-    "note": "Azure DevOps Code Search, a Marketplace extension, searches across repositories by code type. Choose it over Sourcebot when your code is all in Azure DevOps and search is enough.",
+    "note": "Azure DevOps Code Search finds code across repositories through a Marketplace extension. Choose it over Sourcebot when your code lives in Azure DevOps and developers mainly need search.",
     "url": "https://learn.microsoft.com/azure/devops/project/search/functional-code-search?view=azure-devops",
     "title": "Functional code search"
-   },
-   "gcp": {
-    "note": "Gemini Code Assist code customization indexes your repositories to improve code suggestions. Choose it for in-editor generation based on private code. Choose Sourcebot for self-hosted search across many repositories.",
-    "url": "https://docs.cloud.google.com/gemini/docs/codeassist/code-customization",
-    "title": "Configure Gemini Code Assist code customization"
    }
   },
   {
@@ -2326,12 +2208,12 @@
     "software-architecture",
     "engineering-practice"
    ],
-   "gist": "An open-source Java and Kotlin engine for planning problems such as routing and rostering. It searches within defined constraints and needs no training data.",
-   "takeaway": "Trial it for scheduling or routing problems. Agree with the business which rules are hard constraints and which are soft targets.",
+   "gist": "An open-source Java and Kotlin engine for planning problems such as routing and rostering. It uses heuristic search over constraints, not a trained model.",
+   "takeaway": "Consider it for scheduling and routing problems before reaching for machine learning. Separate hard business rules from soft targets early.",
    "gcp": {
-    "note": "Route Optimization API (GA) plans vehicle fleet routes as a web service. Choose it for routing without running a solver. Keep Timefold for rostering, maintenance scheduling and other custom planning.",
+    "note": "Google's Route Optimization API is a generally available web service for fleet routing. Choose it for vehicle routes and delivery constraints; keep Timefold for rostering and other planning problems.",
     "url": "https://developers.google.com/maps/documentation/route-optimization/overview",
-    "title": "What is the Route Optimization API"
+    "title": "What is the Route Optimization API  |  Google for Developers"
    }
   },
   {
@@ -2352,18 +2234,8 @@
     "agentic-ai",
     "engineering-practice"
    ],
-   "gist": "A local-first tool for browsing and analysing past AI coding sessions. It shows cost, cache efficiency and ways to improve harness use.",
-   "takeaway": "Assess it with a few developers to find waste in agent usage. Start locally, then decide whether team sharing is worthwhile.",
-   "aws": {
-    "note": "The Amazon Q Developer dashboard shows administrators usage by Pro tier subscribers. Choose it for Q Developer adoption data; choose AgentsView to study individual sessions across several harnesses.",
-    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/dashboard.html",
-    "title": "Viewing Amazon Q Developer user activity on the dashboard"
-   },
-   "gcp": {
-    "note": "Gemini Code Assist can send prompts, responses and telemetry to Cloud Logging. Choose it for organisation-wide auditing of that assistant. AgentsView suits local analysis across several coding tools.",
-    "url": "https://docs.cloud.google.com/gemini/docs/log-gemini",
-    "title": "View Gemini Code Assist logs"
-   }
+   "gist": "A local-first tool for browsing, searching and analysing past AI coding sessions, including cache use and cost, so developers can improve their harness use.",
+   "takeaway": "Assess it with a few developers to find waste in coding sessions. Start locally and decide on team sharing later."
   },
   {
    "number": 88,
@@ -2378,13 +2250,8 @@
     "engineering-practice",
     "software-architecture"
    ],
-   "gist": "An open-source tool that runs each Linux container in its own lightweight VM on Apple silicon, giving stronger isolation and releasing memory on teardown.",
-   "takeaway": "Assess it for Mac developers as a Docker Desktop alternative. Test Docker API compatibility through Socktainer, especially for Testcontainers.",
-   "aws": {
-    "note": "Finch is AWS's open-source container tool for macOS, Windows and Linux. Choose it for mixed developer machines; choose Apple container for per-container VM isolation on Apple silicon.",
-    "url": "https://aws.amazon.com/blogs/opensource/announcing-finch-on-linux-for-container-development/",
-    "title": "Announcing Finch on Linux for Container Development | AWS Open Source Blog"
-   }
+   "gist": "An open-source tool that runs each Linux container in its own lightweight VM on Apple silicon, giving stronger isolation without Docker Desktop licensing.",
+   "takeaway": "Assess it for Mac developers running local container tests. Check that a community bridge covers the Docker API features your tools need."
   },
   {
    "number": 89,
@@ -2399,17 +2266,17 @@
     "security",
     "agentic-ai"
    ],
-   "gist": "A vulnerability scanner that uses deterministic matching to find risky files, then sends subagents to review them. This focus can lower token cost.",
-   "takeaway": "Assess it on a known codebase alongside your current scanners. Compare finding quality and token cost before adding it to a pipeline.",
+   "gist": "An agent-powered vulnerability scanner that uses deterministic matching to find high-risk files, then sends subagents to inspect them, which can cut token cost.",
+   "takeaway": "Assess it on a known codebase and compare findings and cost with your current scanners. Note the pattern of filtering before using models.",
    "azure": {
-    "note": "Microsoft Defender for Cloud offers agentless code scanning, labelled preview. Choose it over Deepsec to cover connected Azure DevOps and GitHub organizations from one service.",
+    "note": "Microsoft Defender for Cloud offers agentless code scanning, in preview. Choose it over Deepsec for broad coverage of Azure DevOps and GitHub repositories, including dependencies and infrastructure as code.",
     "url": "https://learn.microsoft.com/azure/defender-for-cloud/agentless-code-scanning",
     "title": "Configure agentless code scanning (Preview)"
    },
    "aws": {
-    "note": "AWS Security Agent, now part of AWS Continuum, scans full repositories and pull requests. Choose it for a managed service that also checks your organisation's security requirements.",
-    "url": "https://docs.aws.amazon.com/securityagent/latest/userguide/what-is.html",
-    "title": "What is AWS Security Agent (now part of AWS Continuum)?"
+    "note": "Amazon Inspector Code Security scans source code, dependencies and infrastructure as code. Choose it over Deepsec for a managed service with broader coverage and automatic fix pull requests.",
+    "url": "https://docs.aws.amazon.com/inspector/latest/user/code-security-assessments.html",
+    "title": "Amazon Inspector Code Security"
    }
   },
   {
@@ -2428,20 +2295,15 @@
     "ai-architecture",
     "software-architecture"
    ],
-   "gist": "An open-source agent runtime where every part is a replaceable plugin. An append-only log lets teams inspect, replay and fork runs.",
-   "takeaway": "Assess it if you need a domain-specific harness. Study its plugin and session log design even if you build elsewhere.",
+   "gist": "An open-source agent runtime where every part, including the agent loop, is a plugin. An append-only log lets runs be inspected, resumed and replayed.",
+   "takeaway": "Assess it if you need a domain-specific agent harness. Study its plugin design and replayable session log even if you build elsewhere.",
    "azure": {
-    "note": "Microsoft Agent Framework offers middleware, session state and telemetry. Choose it over DSH for .NET or Python agents with graph workflows, unless you need DSH's fully replaceable plugins.",
+    "note": "Microsoft Agent Framework also supports building custom agents. Choose it over DSH when you want a Microsoft framework with C# support and workflows that can act as agents.",
     "url": "https://learn.microsoft.com/agent-framework/overview/",
-    "title": "Microsoft Agent Framework (programming-language-csharp)"
-   },
-   "aws": {
-    "note": "Amazon Bedrock AgentCore overlaps on observability, with tracing, metrics and audit logging. Choose it for managed production monitoring; choose DSH to customise the harness itself through plugins.",
-    "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html",
-    "title": "Observability, audit logging, and tracing for your agents"
+    "title": "Microsoft Agent Framework"
    },
    "gcp": {
-    "note": "Agent Development Kit (ADK) also supports plugins. Choose it to build agents in code around Gemini. DSH goes further by making the agent loop itself a plugin.",
+    "note": "Agent Development Kit (ADK) also builds custom agents. Choose it when plugins for logging and policy checks across a workflow are enough, and you need not replace the agent loop.",
     "url": "https://adk.dev/plugins/",
     "title": "Plugins - Agent Development Kit (ADK)"
    }
@@ -2461,11 +2323,11 @@
     "agentsview"
    ],
    "topics": [
-    "engineering-practice",
-    "agentic-ai"
+    "agentic-ai",
+    "engineering-practice"
    ],
-   "gist": "A Git-integrated tool that stores coding agent sessions beside the commits they produced. Teams can learn from each other's prompts, but privacy suffers.",
-   "takeaway": "Assess it only in high-trust teams that agree to share. Offer AgentsView where developers prefer to keep their sessions private."
+   "gist": "A Git-linked tool that stores coding agent sessions beside the commits they produced. Teams can learn from each other's prompts, but privacy suffers.",
+   "takeaway": "Try it only in collaborative, high-trust teams, and agree on it first. Anyone with repository access can read the prompts."
   },
   {
    "number": 92,
@@ -2480,13 +2342,8 @@
     "ai-models",
     "ai-architecture"
    ],
-   "gist": "An open-source inference engine that runs large mixture-of-experts models on consumer hardware by swapping active experts between GPU and host memory.",
-   "takeaway": "Assess it for running oversized open-weight models locally. Benchmark it against llama.cpp, which is starting to include similar offloading techniques.",
-   "azure": {
-    "note": "Foundry Local runs optimized models on user devices through ONNX Runtime. Choose it to embed local AI in apps; FreeToken targets MoE models too large for GPU memory.",
-    "url": "https://learn.microsoft.com/azure/foundry-local/what-is-foundry-local",
-    "title": "What is Foundry Local?"
-   }
+   "gist": "An open-source inference engine that runs oversized mixture-of-experts models on consumer hardware by swapping active experts between GPU and host memory.",
+   "takeaway": "Assess it for running large open-weight models on existing hardware. Compare it with llama.cpp, which is starting to gain similar offloading."
   },
   {
    "number": 93,
@@ -2503,22 +2360,12 @@
     "ai-models",
     "agentic-ai"
    ],
-   "gist": "An open-weight model family from Z.ai with strong coding, reasoning and agentic results. It offers an alternative to proprietary frontier models.",
-   "takeaway": "Assess GLM-5.3 on your own coding tasks. Set reasoning effort by workload, because it can overthink simple prompts.",
-   "azure": {
-    "note": "Microsoft Foundry managed compute deploys open models from its Hugging Face collection. Choose it for Azure-hosted open models, but check the catalog: these results do not confirm GLM.",
-    "url": "https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed",
-    "title": "Deploy open-source models with managed compute (python-sdk)"
-   },
+   "gist": "An open-weight model family from Z.ai with strong coding, reasoning and agentic benchmark results. It can overthink simple prompts.",
+   "takeaway": "Assess it as an open-weight option for coding work. Test it on your own tasks and match reasoning effort to complexity.",
    "aws": {
-    "note": "Amazon Bedrock offers GLM 5.3 with selectable reasoning effort. Choose it over self-hosting the open weights when you want API access. GLM 4.7 becomes legacy on 30 September 2026.",
+    "note": "Amazon Bedrock offers GLM 5.3 with selectable reasoning effort. Choose it over self-hosting the open weights when you want API access without running the model yourself.",
     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-3.html",
     "title": "GLM 5.3"
-   },
-   "gcp": {
-    "note": "Model Garden lists models you can deploy, including supported Hugging Face models. Choose it to host models on Google Cloud. The results do not confirm GLM support, so check first.",
-    "url": "https://docs.cloud.google.com/gemini/platform/models/model-garden/use-models",
-    "title": "Use models in the model garden"
    }
   },
   {
@@ -2534,18 +2381,8 @@
     "engineering-practice",
     "agentic-ai"
    ],
-   "gist": "A tool that turns linter findings into design guidance for coding agents. It helps them fix the underlying problem, not just satisfy the rule.",
-   "takeaway": "Assess it where agents make superficial lint fixes. Feed deterministic checks into the agent loop so problems are corrected before human review.",
-   "aws": {
-    "note": "Kiro agent hooks run predefined agent actions on events such as file saves. Choose them for general automation in Kiro; choose Habit Hooks to turn linter findings into guidance.",
-    "url": "https://aws.amazon.com/documentation-overview/kiro/",
-    "title": "Kiro Documentation"
-   },
-   "gcp": {
-    "note": "Gemini CLI hooks run at set lifecycle events and can add context, block turns or force retries. Choose them for custom checks in Gemini CLI. Habit Hooks supplies ready-made code-smell guidance.",
-    "url": "https://geminicli.com/docs/hooks/",
-    "title": "Gemini CLI hooks"
-   }
+   "gist": "An open-source tool that turns linter findings into code smell guidance for agents, so they fix the design problem rather than just satisfy the rule.",
+   "takeaway": "Assess it where agents make superficial lint fixes. It adds deterministic feedback before human review and reuses existing analysis tools."
   },
   {
    "number": 95,
@@ -2560,8 +2397,8 @@
     "agentic-ai",
     "engineering-practice"
    ],
-   "gist": "A terminal multiplexer for coding agents. It keeps sessions running and shows which agents are working, blocked, done or idle.",
-   "takeaway": "Assess it if developers run several agents in parallel from the terminal. Consider T3 Code, Orca or Paseo for those who prefer a GUI."
+   "gist": "An open-source terminal multiplexer for coding agents. It keeps sessions running and shows which agents are working, blocked, done or idle.",
+   "takeaway": "Assess it if developers run several agents in parallel and prefer the terminal. Consider T3 Code, Orca or Paseo for a GUI."
   },
   {
    "number": 96,
@@ -2576,8 +2413,8 @@
     "engineering-practice",
     "agentic-ai"
    ],
-   "gist": "A terminal diff viewer where coding agents can add notes beside changed lines, so reviewers see the reasoning next to the code.",
-   "takeaway": "Assess it with teams that review agent changes in the terminal. Measure whether notes speed up review, and remember it is pre-1.0."
+   "gist": "An open-source terminal diff viewer for agent-written changes. Agents can add notes beside the lines they changed to explain their reasoning.",
+   "takeaway": "Assess it with teams that review in the terminal. Check whether agent notes speed up review or just add reading; it is pre-1.0."
   },
   {
    "number": 97,
@@ -2594,22 +2431,12 @@
     "security",
     "agentic-ai"
    ],
-   "gist": "A lightweight sandbox that isolates AI agents with native kernel features, not VMs or containers. It blocks access to sensitive files by default.",
-   "takeaway": "Assess it as a low-effort defence layer for developers running autonomous coding agents. Share reviewed security profiles across teams.",
-   "azure": {
-    "note": "Azure Container Apps Sandboxes give agents hardware-level isolation, saved state and egress policies. Choose them over nono.sh for cloud-hosted agents or untrusted code, not local developer machines.",
-    "url": "https://learn.microsoft.com/azure/container-apps/sandboxes-overview",
-    "title": "Azure Container Apps Sandboxes overview"
-   },
-   "aws": {
-    "note": "Amazon Bedrock AgentCore Code Interpreter runs agent-written code in isolated cloud sandboxes. Choose it for agents hosted on AWS; choose nono.sh to confine coding agents on developer machines.",
-    "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html",
-    "title": "Execute code and analyze data using Amazon Bedrock AgentCore Code Interpreter"
-   },
+   "gist": "A lightweight open-source sandbox that isolates AI agents using operating system kernel features. It blocks access to sensitive assets such as SSH keys by default.",
+   "takeaway": "Assess it for developers running autonomous coding agents without a sandbox. Share reviewed security profiles across teams, and treat it as one defence layer.",
    "gcp": {
-    "note": "GKE Agent Sandbox isolates agents in dedicated Pods. Choose it for untrusted code on a cluster, not a laptop. Google recommends Agent Substrate on GKE for most agent workloads.",
+    "note": "Agent Sandbox on GKE isolates agents in dedicated Kubernetes Pods. Choose it for cluster workloads, not developer machines. Google recommends Agent Substrate on GKE for most agent workloads.",
     "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/machine-learning/agent-sandbox",
-    "title": "About Agent Sandbox on GKE"
+    "title": "About Agent Sandbox on GKE  |  GKE AI/ML  |  Google Cloud Documentation"
    }
   },
   {
@@ -2625,23 +2452,8 @@
     "agentic-ai",
     "engineering-practice"
    ],
-   "gist": "An open-source harness that turns coding agents into research agents. They run isolated, comparable and reproducible experiments in parallel on compute you choose.",
-   "takeaway": "Assess it when you need to test whether a paper's results hold in your context. Choose suitable compute, such as an existing Kubernetes cluster.",
-   "azure": {
-    "note": "Azure Machine Learning with MLflow tracks, compares and reproduces experiments. Choose it for shared team tracking; it does not replace orx's agent-run experiments.",
-    "url": "https://learn.microsoft.com/azure/machine-learning/concept-mlflow?view=azureml-api-2",
-    "title": "MLflow and Azure Machine Learning"
-   },
-   "aws": {
-    "note": "Amazon SageMaker Unified Studio tracks experiments with MLflow; MLflow Apps are the newer option. Choose it for managed tracking; choose orx when coding agents should run the experiments.",
-    "url": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/sagemaker-experiments.xml.html",
-    "title": "Track experiments using MLflow"
-   },
-   "gcp": {
-    "note": "Vertex AI Experiments tracks runs, parameters and metrics. Choose it to compare model-training runs on Google Cloud. Choose orx when coding agents should run the experiments themselves.",
-    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/intro-vertex-ai-experiments",
-    "title": "Introduction to Gemini platform Experiments"
-   }
+   "gist": "An open-source harness that lets coding agents run isolated, reproducible experiments in parallel, helping teams test whether research results hold in their own context.",
+   "takeaway": "Assess it when you need to check a paper's claims before investing. Choose the compute first: local, Slurm, Kubernetes or Modal."
   },
   {
    "number": 99,
@@ -2656,18 +2468,8 @@
     "security",
     "engineering-practice"
    ],
-   "gist": "A free wrapper for Node.js and Python package managers. It blocks known malicious packages and versions published within the last 48 hours.",
-   "takeaway": "Set minimum release ages in package managers first. Then assess Safe Chain for the gaps, checking its licence and single-vendor feed.",
-   "azure": {
-    "note": "Azure Artifacts upstream sources can limit which public package versions enter private feeds. Choose it for central control in Azure DevOps; Safe Chain adds malware and age checks.",
-    "url": "https://learn.microsoft.com/azure/devops/artifacts/concepts/upstream-behavior?view=azure-devops",
-    "title": "Safeguard against malicious public packages"
-   },
-   "aws": {
-    "note": "AWS CodeArtifact origin controls limit how package versions enter a repository. Choose them for central control against dependency substitution; choose Safe Chain for release-age and malware blocking.",
-    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/package-origin-controls.html",
-    "title": "Editing package origin controls"
-   }
+   "gist": "A free wrapper for Node.js and Python package managers that blocks known malicious packages and versions published in the last 48 hours.",
+   "takeaway": "Set minimum release age in projects first, then assess Safe Chain for the gaps. Check its licence and its reliance on one feed."
   },
   {
    "number": 100,
@@ -2683,22 +2485,17 @@
     "engineering-practice",
     "cloud-platform"
    ],
-   "gist": "An automation tool where agents write repeatable, versioned workflows instead of acting directly. Run history is kept and credentials stay out of prompts.",
-   "takeaway": "Assess it on low-risk internal automation only. Review the subscription terms for work use, and expect frequent change in a young project.",
-   "azure": {
-    "note": "Azure Automation runs PowerShell and graphical runbooks as tracked jobs. Choose it over Swamp for managed operational automation that people write, rather than workflows authored by agents.",
-    "url": "https://learn.microsoft.com/azure/automation/automation-runbook-types",
-    "title": "Azure Automation runbook types"
-   },
+   "gist": "An automation tool where agents write repeatable, typed workflows instead of acting directly. Definitions live in Git, runs are recorded and credentials stay out of prompts.",
+   "takeaway": "Try it on low-risk internal automation only, as it is new and changes quickly. Check the subscription terms for work use.",
    "aws": {
-    "note": "AWS Systems Manager Automation runs maintenance, deployment and remediation runbooks. Choose it for AWS-focused operations with predefined runbooks; choose Swamp when agents write workflows across varied systems.",
+    "note": "AWS Systems Manager Automation runs repeatable operational steps from runbooks. Choose it over Swamp for maintenance, deployment and remediation of AWS resources, especially where predefined runbooks fit.",
     "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html",
     "title": "AWS Systems Manager Automation"
    },
    "gcp": {
-    "note": "Workflows is a fully managed service that runs steps in a defined order across Google Cloud services and HTTP APIs. Choose it for managed orchestration rather than agent-written automation kept in Git.",
+    "note": "Google Cloud Workflows runs defined steps across Google services and HTTP APIs. Choose it when you want fully managed orchestration rather than a new tool built around coding agents.",
     "url": "https://docs.cloud.google.com/workflows/docs/overview",
-    "title": "Workflows overview"
+    "title": "Workflows overview  |  Google Cloud Documentation"
    }
   },
   {
@@ -2711,10 +2508,11 @@
    "status": "new",
    "mentions": [],
    "topics": [
-    "engineering-practice"
+    "engineering-practice",
+    "agentic-ai"
    ],
-   "gist": "A prose linter that checks documentation against style rules kept in the repository. It gives coding agents fixed feedback on their drafts.",
-   "takeaway": "Try it in CI for docs and ADRs. Keep human review for reasoning and facts, and note its reliance on one main maintainer."
+   "gist": "Vale lints prose against style rules kept in the repository. It gives writers and coding agents repeatable feedback on drafts in editors and CI.",
+   "takeaway": "Try it on ADRs and docs in one repository. Keep human review, because it cannot spot weak reasoning or invented detail."
   },
   {
    "number": 102,
@@ -2730,22 +2528,12 @@
     "agentic-ai",
     "engineering-practice"
    ],
-   "gist": "A configuration and secrets layer that keeps plaintext secrets away from coding agents. A committed schema describes variables, while vaults supply values at runtime.",
-   "takeaway": "Assess it where coding agents work in repositories that need secrets. Test it with Azure Key Vault, and try the credential proxy for authenticated calls.",
+   "gist": "Varlock describes environment variables in a committed schema and injects secrets at runtime. This keeps plaintext credentials away from coding agents.",
+   "takeaway": "Assess it where coding agents work near secrets. Test it with your existing vault, and try the credential proxy for authenticated calls.",
    "azure": {
-    "note": "Azure Key Vault stores secrets and works as a Varlock source. Use Key Vault alone when apps can fetch secrets directly; add Varlock when coding agents are involved.",
+    "note": "Azure Key Vault can store the secrets Varlock injects. Use Key Vault alone when apps can call it directly. Add Varlock when coding agents must not see secret values.",
     "url": "https://learn.microsoft.com/azure/key-vault/secrets/about-secrets",
     "title": "About Azure Key Vault secrets"
-   },
-   "aws": {
-    "note": "AWS Secrets Manager is one of the vaults Varlock can read from. Use it alone when apps fetch secrets by API; add Varlock to shield secrets from coding agents.",
-    "url": "https://aws.amazon.com/secrets-manager/features/",
-    "title": "Features | AWS Secrets Manager | Amazon Web Services (AWS)"
-   },
-   "gcp": {
-    "note": "Secret Manager stores and manages confidential data. Choose it as the central secret store on Google Cloud. Varlock does a different job: config schemas and keeping secret values from agents.",
-    "url": "https://docs.cloud.google.com/secret-manager/docs/overview",
-    "title": "Secret Manager overview"
    }
   },
   {
@@ -2761,13 +2549,8 @@
     "security",
     "engineering-practice"
    ],
-   "gist": "A free static analysis tool that finds exploitable misconfigurations in GitHub Actions workflows, such as template injection, broad permissions and mutable tags.",
-   "takeaway": "If you use GitHub Actions, evaluate it as a pre-commit hook alongside zero trust CI/CD security. Other CI platforms need a different tool.",
-   "azure": {
-    "note": "Microsoft Defender for Cloud gives security recommendations for GitHub organisations, including access to Actions secrets. Choose it for oversight across repositories. Keep zizmor for checking workflow files.",
-    "url": "https://learn.microsoft.com/azure/defender-for-cloud/recommendations-reference-devops",
-    "title": "Security recommendations for DevOps resources"
-   }
+   "gist": "zizmor scans GitHub Actions workflows for exploitable mistakes, such as template injection, broad permissions and mutable tags. Some findings can be fixed automatically.",
+   "takeaway": "If you use GitHub Actions, evaluate it as a pre-commit hook alongside zero trust CI/CD. Other CI platforms need a different tool."
   },
   {
    "number": 104,
@@ -2780,20 +2563,10 @@
    "mentions": [],
    "topics": [
     "data",
-    "engineering-practice"
+    "software-architecture"
    ],
-   "gist": "A YAML standard for data contracts covering schema, quality and service levels. Its declarative format is easier for people and AI agents to validate.",
-   "takeaway": "Make it the default contract format for new data products. Plan a move away from homegrown formats, and consider ODPS alongside it.",
-   "azure": {
-    "note": "Microsoft Purview Unified Catalog manages data products, but it is being retired as governance moves to Microsoft Fabric. Avoid it for new work. Use ODCS to define contracts.",
-    "url": "https://learn.microsoft.com/purview/unified-catalog-data-products",
-    "title": "Data products in Unified Catalog"
-   },
-   "gcp": {
-    "note": "Knowledge Catalog (formerly Dataplex Universal Catalog) packages assets into data products with contracts. Choose it for discovery and access requests on Google Cloud. Use ODCS for vendor-neutral contracts.",
-    "url": "https://docs.cloud.google.com/knowledge-catalog/docs/data-products-overview",
-    "title": "About data products"
-   }
+   "gist": "ODCS is a YAML standard for data contracts covering schema, quality and service levels. People and AI agents can both read and validate it.",
+   "takeaway": "Make ODCS your default contract format for new data products. Plan a move away from homegrown formats, and consider ODPS alongside it."
   },
   {
    "number": 105,
@@ -2808,22 +2581,12 @@
     "ai-models",
     "data"
    ],
-   "gist": "A PyTorch framework for Bayesian optimization. It helps teams search complex options when each physical or experimental test is costly.",
-   "takeaway": "Trial it with Ax for R&D or formulation problems with small evaluation budgets. Use it when standard optimization tools fall short.",
-   "azure": {
-    "note": "Azure Machine Learning sweep jobs offer Bayesian sampling. Choose them for routine hyperparameter tuning on Azure compute. Choose BoTorch for custom probabilistic models or costly physical experiments.",
-    "url": "https://learn.microsoft.com/azure/machine-learning/how-to-tune-hyperparameters?view=azureml-api-2",
-    "title": "Hyperparameter tuning a model (v2)"
-   },
-   "aws": {
-    "note": "Amazon SageMaker AI automatic model tuning handles hyperparameter searches as a managed service. Choose it for standard model tuning; choose BoTorch for custom models or physical experiments.",
-    "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning.html",
-    "title": "Automatic model tuning with SageMaker AI"
-   },
+   "gist": "BoTorch is a PyTorch-based framework for Bayesian optimization. It helps teams search complex options when each experiment is costly.",
+   "takeaway": "Trial it with Ax for R&D or formulation problems with costly evaluations. Use it when standard optimization tools are not flexible enough.",
    "gcp": {
-    "note": "Vertex AI Vizier, now also called Gemini platform Vizier, optimises models or functions as a service. Choose it for standard tuning. Choose BoTorch for custom probabilistic models and acquisition functions.",
+    "note": "Vertex AI Vizier, now documented as Gemini platform Vizier, tunes models or functions as a service. Choose it when you do not need BoTorch's custom probabilistic models or acquisition functions.",
     "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/vizier/overview",
-    "title": "Gemini platform Vizier overview"
+    "title": "Gemini platform Vizier overview  |  Google Cloud Documentation"
    }
   },
   {
@@ -2839,22 +2602,17 @@
     "agentic-ai",
     "ai-architecture"
    ],
-   "gist": "LangChain's open-source harness for long-running agents. It supplies planning, subagents, memory, skills, file access and human checkpoints.",
-   "takeaway": "Trial it for steps in an agent graph that need long, delegated work. It fits best if you already use LangChain or LangGraph.",
+   "gist": "Deep Agents is LangChain's open-source harness for long-running agents. It includes planning, subagents, memory, human checkpoints and file access.",
+   "takeaway": "Trial it for graph steps that need a capable, long-running agent, especially if you already use LangGraph. Its structure is opinionated, so check fit.",
    "azure": {
-    "note": "Microsoft Agent Framework supports agents and multi-agent workflows in C# and Python. Choose it for .NET teams. Deep Agents suits teams already using LangChain or LangGraph.",
-    "url": "https://learn.microsoft.com/agent-framework/overview/",
-    "title": "Microsoft Agent Framework (programming-language-csharp)"
+    "note": "Microsoft Agent Framework includes a Harness with planning, file memory and tool approval. Choose it over Deep Agents if you build in C# or are not tied to LangChain.",
+    "url": "https://learn.microsoft.com/agent-framework/concepts/harness",
+    "title": "Agent Harness"
    },
    "aws": {
-    "note": "Amazon Bedrock AgentCore hosts and monitors agents built with any framework, including LangGraph. It complements Deep Agents: choose it for managed runtime, and Deep Agents for planning and delegation.",
-    "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
-    "title": "Overview"
-   },
-   "gcp": {
-    "note": "The Vertex AI SDK has a LanggraphAgent template for LangGraph agents. Choose it for simpler tool-calling agents on Google's platform. Deep Agents adds planning, subagents and memory for long tasks.",
-    "url": "https://docs.cloud.google.com/gemini/platform/build/runtime/create-a-langgraph-agent",
-    "title": "Create a LangGraph agent"
+    "note": "Amazon Bedrock AgentCore Runtime is serverless hosting for agents, including LangGraph ones. Use it to run Deep Agents rather than replace it, when you want managed, secure hosting.",
+    "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html",
+    "title": "Host agent or tools with Amazon Bedrock AgentCore Runtime"
    }
   },
   {
@@ -2872,22 +2630,12 @@
     "cloud-platform",
     "ai-architecture"
    ],
-   "gist": "A Kubernetes-native platform that defines AI agents as custom resources. Teams can deploy, scale and secure them through existing GitOps pipelines.",
-   "takeaway": "Trial it if your team already runs Kubernetes well. Check its sandboxing, telemetry, MCP and agent-to-agent support against your needs.",
-   "azure": {
-    "note": "The Agent Sandbox cluster extension for AKS (preview) isolates agent workloads. Choose it when isolation is the main need. Kagent also covers building, running and managing agents.",
-    "url": "https://learn.microsoft.com/azure/aks/agent-sandbox-cluster-extension",
-    "title": "Run isolated AI agent workloads with the Agent Sandbox cluster extension (preview) (sandbox-kata)"
-   },
+   "gist": "Kagent runs AI agents as Kubernetes custom resources. Teams can deploy, scale and secure them through the GitOps pipelines they already have.",
+   "takeaway": "Trial it if your team already runs Kubernetes well. Start with a contained multi-agent case, such as an internal support bot.",
    "aws": {
-    "note": "Amazon EKS can run AI agents on managed Kubernetes. Choose EKS alone if you want to assemble your own agent stack; add Kagent to define agents as Kubernetes resources.",
+    "note": "Amazon EKS runs AI agents as Kubernetes workloads. Choose its own agent setup over Kagent if you are committed to AWS and prefer another framework, such as Strands Agents.",
     "url": "https://docs.aws.amazon.com/eks/latest/userguide/agents.html",
     "title": "Overview of AI agents on Amazon EKS"
-   },
-   "gcp": {
-    "note": "GKE can host agents built with Agent Development Kit, using Vertex AI for inference without GPUs. Choose this for code-first agents. Choose Kagent to manage agents as Kubernetes resources.",
-    "url": "https://docs.cloud.google.com/kubernetes-engine/docs/tutorials/agentic-adk-vertex",
-    "title": "Deploy an agentic AI application on GKE with the Agent Development Kit (ADK) and Vertex AI"
    }
   },
   {
@@ -2903,17 +2651,12 @@
     "security",
     "software-architecture"
    ],
-   "gist": "An open-source authorization system based on relationships between users and resources. It centralizes fine-grained permissions that simple roles cannot express well.",
-   "takeaway": "Trial it when RBAC no longer fits your resource hierarchy or sharing rules. Consider a sidecar deployment for low-latency permission checks.",
-   "azure": {
-    "note": "Azure ABAC adds conditions to Azure role assignments. Choose it for fine-grained access to Azure resources such as blobs. Choose OpenFGA for relationship-based permissions inside your own applications.",
-    "url": "https://learn.microsoft.com/azure/role-based-access-control/conditions-overview",
-    "title": "What is Azure attribute-based access control (Azure ABAC)?"
-   },
+   "gist": "OpenFGA is an open-source authorization system based on relationships between users and resources. It centralizes fine-grained permissions across distributed services.",
+   "takeaway": "Trial it when RBAC cannot express resource-level or hierarchical permissions. Consider a sidecar deployment to keep permission checks fast.",
    "aws": {
-    "note": "Amazon Verified Permissions is a managed authorization service using Cedar policies. Choose it over OpenFGA when you want policy-based control on AWS without running your own authorization engine.",
-    "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
-    "title": "Security, identity, and compliance"
+    "note": "Amazon Verified Permissions is a managed fine-grained authorization service using Cedar policies. Choose it over OpenFGA when you prefer policy-based rules and do not want to run the engine.",
+    "url": "https://aws.amazon.com/verified-permissions/faqs/",
+    "title": "Fine-Grained Authorization – Amazon Verified Permissions FAQs – AWS"
    }
   },
   {
@@ -2930,22 +2673,22 @@
     "data",
     "ai-architecture"
    ],
-   "gist": "An SDK that detects and anonymizes personal data in text. It helps when strict data-sharing controls apply to LLM integrations.",
-   "takeaway": "Trial it to filter sensitive data before LLM calls. Add custom recognizers, measure missed entities and do not make it your only control.",
+   "gist": "Presidio is an SDK that finds and anonymizes personal data in text. It helps control what sensitive data reaches an LLM.",
+   "takeaway": "Trial it as one privacy control in front of LLM calls. Test it on your own data, because it can miss or misidentify entities.",
    "azure": {
-    "note": "Azure Language PII detection finds and redacts sensitive data in text, conversations and documents. Choose it for a managed service. Choose Presidio for custom recognisers and de-identification pipelines.",
+    "note": "Azure Language PII detection finds and redacts sensitive data in text, conversations and documents. Choose it for a managed API; choose Presidio for custom recognizers and pipelines in your own code.",
     "url": "https://learn.microsoft.com/azure/ai-services/language-service/personally-identifiable-information/overview",
     "title": "What is PII detection in Azure Language?"
    },
    "aws": {
-    "note": "Amazon Comprehend detects PII in text through an API and returns confidence scores. Choose it over Presidio when a pre-trained AWS model is enough and you need little customisation.",
+    "note": "Amazon Comprehend detects PII in text through an API, using a pre-trained model with confidence scores. Choose it over Presidio when you want a managed service, not a customisable SDK.",
     "url": "https://docs.aws.amazon.com/comprehend/latest/dg/example_comprehend_DetectPiiEntities_section.html",
     "title": "UseDetectPiiEntitieswith an AWS SDK or CLI"
    },
    "gcp": {
-    "note": "Sensitive Data Protection detects PII in text and can mask, delete or obscure it through an API. Choose it for a managed service. Choose Presidio for an SDK with custom recognisers.",
+    "note": "Sensitive Data Protection detects and masks personal data in text and tables through an API. Choose it if you prefer a Google Cloud service to running and tailoring an SDK.",
     "url": "https://docs.cloud.google.com/sensitive-data-protection/docs/deidentify-sensitive-data",
-    "title": "De-identifying sensitive data"
+    "title": "De-identifying sensitive data  |  Sensitive Data Protection  |  Google Cloud Documentation"
    }
   },
   {
@@ -2961,26 +2704,26 @@
     "stateful-guardrails"
    ],
    "topics": [
-    "ai-architecture",
     "security",
+    "agentic-ai",
     "engineering-practice"
    ],
-   "gist": "A model-agnostic tool for LLM evals and red teaming. It turns manual probing into repeatable tests that can run after each fix.",
-   "takeaway": "Trial it for evals in CI and for testing guardrails. Check what data its hosted attack service receives, and note that OpenAI owns it.",
+   "gist": "Promptfoo runs evals and red-team attacks against LLM applications. It turns manual probing into repeatable tests, including checks that guardrails hold.",
+   "takeaway": "Trial it for CI evals and red teaming. First check what data its hosted service receives, and note that OpenAI now owns it.",
    "azure": {
-    "note": "The AI Red Teaming Agent in Microsoft Foundry probes generative AI for safety risks. Choose it for Foundry projects. Local runs are in preview. Promptfoo also covers general evals.",
+    "note": "The AI Red Teaming Agent in Microsoft Foundry simulates attacks on generative AI systems. Choose it over Promptfoo when your models and projects live in Foundry. Local runs are in preview.",
     "url": "https://learn.microsoft.com/azure/foundry/concepts/ai-red-teaming-agent",
     "title": "AI Red Teaming Agent"
    },
    "aws": {
-    "note": "Amazon Bedrock Evaluations scores models and RAG sources, with automatic or human review. Choose it for managed quality evaluation on AWS. The results do not show red teaming, so keep Promptfoo there.",
+    "note": "Amazon Bedrock Evaluations covers the evals side, not red teaming. Choose it for managed scoring of models and RAG sources, with automatic metrics or human reviewers.",
     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
     "title": "Evaluate the performance of Amazon Bedrock resources"
    },
    "gcp": {
-    "note": "Gen AI evaluation service scores models, final agent responses and tool-call paths. Choose it for evals on Google Cloud. The results show no red teaming, so keep Promptfoo for that.",
+    "note": "Google's Gen AI evaluation service scores agents' final answers and tool-call paths. Choose it for evals of agents built on Google Cloud; keep Promptfoo for red teaming.",
     "url": "https://docs.cloud.google.com/gemini/platform/models/evaluation/agents",
-    "title": "Evaluate Gen AI agents"
+    "title": "Evaluate Gen AI agents  |  Gemini platform  |  Google Cloud Documentation"
    }
   },
   {
@@ -2997,10 +2740,10 @@
     "ai-architecture",
     "engineering-practice"
    ],
-   "gist": "Apple's successor to Core ML for running models on Apple Silicon devices. Xcode's Evaluations framework also lets teams test generative features in Swift.",
-   "takeaway": "Assess it for iOS features that suit on-device inference instead of external services. Include the native evaluation tools in your test plan.",
+   "gist": "Apple Core AI runs models on Apple Silicon devices with native Swift support. Xcode's Evaluations framework also lets teams test generative features.",
+   "takeaway": "Assess it for iOS features that suit on-device inference rather than external services. Include Xcode evaluations in the prototype.",
    "azure": {
-    "note": "Foundry Local runs AI models on-device inside your application. Choose it for apps in C#, C++, JavaScript, Python or Rust. Choose Core AI for native Swift apps on iOS.",
+    "note": "Foundry Local runs models on the device, inside your app. Choose it for C#, C++, Python, JavaScript or Rust apps rather than native Swift. Its SDKs are labelled pre-release.",
     "url": "https://learn.microsoft.com/azure/foundry-local/what-is-foundry-local",
     "title": "What is Foundry Local?"
    }
@@ -3018,8 +2761,8 @@
     "software-architecture",
     "engineering-practice"
    ],
-   "gist": "An open FINOS specification that describes architecture as machine-readable JSON. It supports checks against intended design, where static diagrams can drift.",
-   "takeaway": "Assess it on one system where architecture compliance matters. Compare its governance value with the effort of maintaining the model."
+   "gist": "CALM is a FINOS specification for describing architecture in machine-readable JSON. It supports automated checks against the intended design, unlike static diagrams.",
+   "takeaway": "Assess it on one system where design drift or compliance is a real problem. Check whether validation adds value beyond diagrams as code."
   },
   {
    "number": 113,
@@ -3035,22 +2778,22 @@
     "ai-architecture",
     "data"
    ],
-   "gist": "An open-source agent memory system that extracts facts into Postgres. It consolidates them over time into observations that change with new evidence.",
+   "gist": "Hindsight is an open-source memory system for agents, built on Postgres. It extracts facts and consolidates them into observations that change with new evidence.",
    "takeaway": "Compare it with Mem0 for custom agents needing per-user memory. Measure whether better behavior justifies the extra LLM calls and infrastructure.",
    "azure": {
-    "note": "Memory in Microsoft Foundry Agent Service (preview) is the closest match. Choose it for agents already on that service. Choose Hindsight for self-hosting or custom agents built elsewhere.",
+    "note": "Memory in Foundry Agent Service (preview) gives agents managed memory. Choose it when your agents already run in Foundry and preview terms are acceptable. Choose Hindsight for self-hosting.",
     "url": "https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-memory",
     "title": "Memory in Microsoft Foundry Agent Service (preview)"
    },
    "aws": {
-    "note": "Amazon Bedrock AgentCore Memory is a managed service for short-term and long-term agent memory. Choose it over Hindsight when you build agents on AWS and do not want to run memory infrastructure.",
+    "note": "Amazon Bedrock AgentCore Memory is a managed service for short-term and long-term agent memory. Choose it over Hindsight when your agents run on AWS and you don't want to run memory infrastructure.",
     "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html",
     "title": "Add memory to your Amazon Bedrock AgentCore agent"
    },
    "gcp": {
-    "note": "Memory Bank keeps isolated memories per scope, such as a user and agent, to personalise responses. Choose it for agents on Google's platform. Choose Hindsight if you need self-hosting.",
+    "note": "Memory Bank on Google's Gemini platform keeps separate memories for each scope, such as a user. Choose it for agents on Google Cloud; choose Hindsight if you need self-hosting.",
     "url": "https://docs.cloud.google.com/gemini/platform/scale/memory-bank",
-    "title": "Gemini platform Memory Bank"
+    "title": "Gemini platform Memory Bank  |  Google Cloud Documentation"
    }
   },
   {
@@ -3068,8 +2811,8 @@
     "engineering-practice",
     "software-architecture"
    ],
-   "gist": "A formal specification language based on the same logic as TLA+. Its readable syntax and tooling help find subtle concurrency bugs.",
-   "takeaway": "Assess it on one concurrent design, especially if agents write the specification. Weigh its friendlier tooling against the maturity of TLA+."
+   "gist": "Quint is a formal specification language based on TLA+'s underlying logic. Its familiar syntax and tooling make concurrency models easier to write and review.",
+   "takeaway": "Assess it on one tricky concurrent design. Weigh its friendlier tooling against TLA+'s maturity, especially if agents will write the specifications."
   },
   {
    "number": 115,
@@ -3084,8 +2827,8 @@
     "software-architecture",
     "engineering-practice"
    ],
-   "gist": "A JavaScript UI library with fine-grained reactivity and high performance. Recent updates handle async calls, caching and loading states natively.",
-   "takeaway": "Assess it for web applications where performance matters. Check whether its built-in async features let you drop separate data-fetching libraries."
+   "gist": "SolidJS is a fast JavaScript UI library with fine-grained reactivity. It now handles async data, caching and request deduplication natively.",
+   "takeaway": "Assess it with a small prototype where web performance matters. Check whether its built-in async features let you drop external data libraries."
   },
   {
    "number": 116,
@@ -3100,8 +2843,8 @@
     "engineering-practice",
     "software-architecture"
    ],
-   "gist": "An Angular component approach modelled on shadcn. Upstream libraries maintain accessibility and behavior, while you own the styled components.",
-   "takeaway": "Assess it as an Angular Material alternative for branded component libraries. Test the CLI upgrade path first, because it still has rough edges."
+   "gist": "spartan/ui brings the shadcn approach to Angular. Upstream libraries maintain accessible behavior, while your team owns the styled component code.",
+   "takeaway": "Assess it as an Angular Material alternative for a branded component library. Test the CLI upgrade path early, because it has rough edges."
   },
   {
    "number": 117,
@@ -3116,11 +2859,12 @@
     "mutation-testing"
    ],
    "topics": [
+    "software-architecture",
     "engineering-practice",
-    "software-architecture"
+    "agentic-ai"
    ],
-   "gist": "A formal language for finding design flaws in distributed systems. Coding agents have lowered its cost and increased the need for strong verification.",
-   "takeaway": "Assess it for critical distributed designs, and try checking application traces against a model. Consider Quint if syntax is a barrier."
+   "gist": "TLA+ is a formal language for finding design flaws in distributed systems. Coding agents have made it cheaper to use and more valuable.",
+   "takeaway": "Assess it on a critical distributed design, with agents helping. Try checking application traces against the model, and compare Quint for friendlier syntax."
   }
  ]
 }
