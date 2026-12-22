@@ -171,7 +171,8 @@ def search_azure(query):
 
 def search_aws(query):
     found = call_tool("https://knowledge-mcp.global.api.aws", "aws___search_documentation", {"search_phrase": query, "limit": 8})
-    return [(x["url"], x["title"], x["context"]) for x in found["content"]["result"]
+    # AWS titles are often just an anchor such as "details", so page_title() reads the real one.
+    return [(x["url"], "", x["context"]) for x in found["content"]["result"]
             if x.get("url", "").startswith(("https://docs.aws.amazon.com/", "https://aws.amazon.com/"))]
 
 
@@ -190,8 +191,12 @@ def page_title(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(request, timeout=60) as r:
         page = r.read().decode("utf-8", "replace")
-    title = re.search(r"<title[^>]*>(.*?)</title>", page, re.S)
-    return html.unescape(title[1]) if title else url
+    for tag in ("title", "h1"):  # some titles are a single word such as "details"
+        found = re.search(rf"<{tag}[^>]*>(.*?)</{tag}>", page, re.S)
+        text = " ".join(html.unescape(re.sub(r"<[^>]+>", "", found[1])).split()) if found else ""
+        if " " in text.split("|")[0].strip():
+            return text
+    return url
 
 
 def note_cloud(client, cloud, items):
@@ -212,7 +217,7 @@ The reader never sees the search results, so do not mention them or what they la
 
 def clean_title(title):
     """Drop site names and version labels that search engines and pages add."""
-    title = title.split(" | ")[0]
+    title = re.split(r"\s+[|–]\s+", title)[0]
     return re.sub(r"\s*\((programming-language|rest|azure|azureml)[\w-]*\)\s*$", "", title).strip()
 
 

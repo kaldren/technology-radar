@@ -189,12 +189,12 @@
    "aws": {
     "note": "Amazon Bedrock AgentCore Runtime gives each agent session its own microVM with isolated compute, memory and filesystem. Choose it when you want managed sandboxing on AWS instead of building your own.",
     "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html",
-    "title": "Use isolated sessions for agents"
+    "title": "Use isolated sessions for agents - Amazon Bedrock AgentCore"
    },
    "gcp": {
     "note": "Agent Sandbox on GKE isolates agents in dedicated Pods. Choose it when agents need GPUs, TPUs or a full PodSpec. Google suggests Agent Substrate on GKE for most other agent workloads.",
     "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/machine-learning/agent-sandbox",
-    "title": "About Agent Sandbox on GKE  |  GKE AI/ML  |  Google Cloud Documentation"
+    "title": "About Agent Sandbox on GKE"
    }
   },
   {
@@ -251,12 +251,12 @@
    "aws": {
     "note": "AWS KMS offers post-quantum keys and hybrid post-quantum TLS. Choose it when your keys live on AWS and you want to start migration without running your own cryptography.",
     "url": "https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html",
-    "title": "Post-quantum keys in AWS KMS"
+    "title": "Post-quantum keys in AWS KMS - AWS Key Management Service"
    },
    "gcp": {
     "note": "Cloud KMS has a PQC insights chart that inventories classical asymmetric keys. Use it to plan migration when your keys live in Google Cloud.",
     "url": "https://docs.cloud.google.com/kms/docs/view-pqc-insights",
-    "title": "View asymmetric post-quantum cryptography (PQC) insights  |  Cloud Key Management Service  |  Google Cloud Documentation"
+    "title": "View asymmetric post-quantum cryptography (PQC) insights"
    }
   },
   {
@@ -283,12 +283,12 @@
    "aws": {
     "note": "Amazon Bedrock Knowledge Bases retrieves relevant content per query, which covers the RAG form of this technique. Choose it for managed retrieval on AWS, not for trimming agent instructions or tools.",
     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
-    "title": "Retrieving information from data sources using Amazon Bedrock Knowledge Bases"
+    "title": "Retrieving information from data sources using Amazon Bedrock Knowledge Bases - Amazon Bedrock"
    },
    "gcp": {
     "note": "RAG Engine on Gemini Enterprise Agent Platform retrieves data on demand. Choose it for managed retrieval in business applications. Check regional limits first, as some US regions need allowlisting.",
     "url": "https://docs.cloud.google.com/gemini/platform/build/rag-engine/rag-overview",
-    "title": "RAG Engine overview  |  Gemini platform  |  Google Cloud Documentation"
+    "title": "RAG Engine overview"
    }
   },
   {
@@ -317,7 +317,7 @@
    "aws": {
     "note": "AWS publishes a whitepaper guide to threat modeling generative AI applications, starting with how much agency the model gets. Use it alongside the Radar's frameworks for workloads on AWS.",
     "url": "https://docs.aws.amazon.com/whitepapers/latest/navigating-security-landscape-genai/threat-modeling-for-generative-ai-applications.html",
-    "title": "Threat modeling for generative AI applications"
+    "title": "Threat modeling for generative AI applications - Navigating the security landscape of generative AI"
    }
   },
   {
@@ -406,12 +406,12 @@
    "aws": {
     "note": "Strands Agents, the open-source SDK from AWS, is a competing route. Choose it over a coding harness when you want a lightweight, customizable agent loop and your own prompt and tools.",
     "url": "https://docs.aws.amazon.com/sap/latest/general/rise-agenticai-strands-agent.html",
-    "title": "Strands Agent"
+    "title": "Strands Agent - General SAP Guides"
    },
    "gcp": {
     "note": "Agent Development Kit (ADK) is Google's open-source agent framework. Choose it over a coding harness when you want more control over orchestration, such as predictable workflows or multi-agent routing.",
     "url": "https://docs.cloud.google.com/gemini/platform/build/adk",
-    "title": "ADK  |  Gemini platform  |  Google Cloud Documentation"
+    "title": "ADK Stay organized with collections Save and categorize content based on your preferences."
    }
   },
   {
@@ -515,12 +515,12 @@
    "aws": {
     "note": "Amazon Bedrock AgentCore Runtime is a serverless host for agents and tools, open to any framework. Choose it over self-hosting when you want AWS to run the infrastructure.",
     "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html",
-    "title": "Host agent or tools with Amazon Bedrock AgentCore Runtime"
+    "title": "Host agent or tools with Amazon Bedrock AgentCore Runtime - Amazon Bedrock AgentCore"
    },
    "gcp": {
     "note": "Vertex AI Agent Builder, which includes Agent Engine, helps teams build, scale and govern production agents. Choose it when your agents should run on Google Cloud rather than a self-hosted platform.",
     "url": "https://docs.cloud.google.com/agent-builder",
-    "title": "Vertex AI Agent Builder documentation  |  Google Cloud Documentation"
+    "title": "Vertex AI Agent Builder documentation"
    }
   },
   {
@@ -546,12 +546,12 @@
    "aws": {
     "note": "Amazon Bedrock serves open-weight models as a managed service. Choose it over self-hosting when you want to avoid running GPUs. Available features vary by model.",
     "url": "https://aws.amazon.com/what-is/open-weight-model/",
-    "title": "What is an Open Weight Model?"
+    "title": "What is an Open Weight Model? - Open Weight Models Explained - AWS"
    },
    "gcp": {
     "note": "Model Garden deploys open models to a managed endpoint with one click. Choose it over self-hosting to cut operational work. Deploying your own custom weights is in Preview.",
     "url": "https://docs.cloud.google.com/gemini/platform/models/open-models/deploy-model-garden",
-    "title": "Deploy open models from the model garden  |  Gemini platform  |  Google Cloud Documentation"
+    "title": "Deploy open models from the model garden"
    }
   },
   {
@@ -618,12 +618,12 @@
    "aws": {
     "note": "Amazon Nova Micro is a fast, low-cost text-only model for summarization, translation and classification. Choose it for managed inference on AWS, not for running models on edge devices.",
     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-micro.html",
-    "title": "Nova Micro"
+    "title": "Nova Micro - Amazon Bedrock"
    },
    "gcp": {
     "note": "Gemma is Google's family of lightweight open models. Choose it when you want a small model you can tune and run on your own hardware, mobile devices or hosted services.",
     "url": "https://docs.cloud.google.com/gemini/platform/models/open-models/use-gemma",
-    "title": "Use Gemma open models  |  Gemini platform  |  Google Cloud Documentation"
+    "title": "Use Gemma open models"
    }
   },
   {
@@ -812,7 +812,7 @@
    "aws": {
     "note": "Amazon SageMaker AI has built-in tabular algorithms, including AutoGluon-Tabular and CatBoost. Choose them over foundation models when you want established classification or regression methods trained on your own data.",
     "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-tabular.html",
-    "title": "Built-in SageMaker AI Algorithms for Tabular Data"
+    "title": "Built-in SageMaker AI Algorithms for Tabular Data - Amazon SageMaker AI"
    }
   },
   {
@@ -914,7 +914,7 @@
    "gcp": {
     "note": "The Cloud Monitoring remote MCP server lets agents read time series, alerting policies and dashboards. Choose it when your production metrics are already in Cloud Monitoring.",
     "url": "https://docs.cloud.google.com/monitoring/docs/use-monitoring-mcp",
-    "title": "Use the Cloud Monitoring remote MCP server  |  Google Cloud Documentation"
+    "title": "Use the Cloud Monitoring remote MCP server"
    }
   },
   {
@@ -943,7 +943,7 @@
    "aws": {
     "note": "Amazon Bedrock AgentCore Code Interpreter runs agent-written Python, JavaScript and TypeScript in managed sandboxes. Choose it as the execution environment when you do not want to run your own.",
     "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html",
-    "title": "Execute code and analyze data using Amazon Bedrock AgentCore Code Interpreter"
+    "title": "Execute code and analyze data using Amazon Bedrock AgentCore Code Interpreter - Amazon Bedrock AgentCore"
    }
   },
   {
@@ -1077,7 +1077,7 @@
    "aws": {
     "note": "Amazon Bedrock Intelligent Prompt Routing picks a model per request within one model family. Choose it over manual tiering for English chat assistants; test other uses first.",
     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html",
-    "title": "Understanding intelligent prompt routing in Amazon Bedrock"
+    "title": "Understanding intelligent prompt routing in Amazon Bedrock - Amazon Bedrock"
    }
   },
   {
@@ -1155,7 +1155,7 @@
    "aws": {
     "note": "Amazon Bedrock prompt caching cuts the cost of repeated prompt prefixes without dropping content. Choose it before compression when your prompts share a stable opening. Support varies by model.",
     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
-    "title": "Prompt caching for faster model inference"
+    "title": "Prompt caching for faster model inference - Amazon Bedrock"
    }
   },
   {
@@ -1197,7 +1197,7 @@
    "aws": {
     "note": "Amazon Managed Service for Prometheus is a serverless, Prometheus-compatible metrics service. Choose it over VictoriaMetrics when you run containers on AWS and do not want to operate the metrics platform yourself.",
     "url": "https://docs.aws.amazon.com/prometheus/latest/userguide/what-is-Amazon-Managed-Service-Prometheus.html",
-    "title": "What is Amazon Managed Service for Prometheus?"
+    "title": "What is Amazon Managed Service for Prometheus? - Amazon Managed Service for Prometheus"
    },
    "gcp": {
     "note": "Google Cloud Managed Service for Prometheus stores metrics and evaluates rules globally. Choose it over VictoriaMetrics when you prefer a managed service to running your own metrics platform.",
@@ -1228,12 +1228,12 @@
    "aws": {
     "note": "Amazon MSK supports share groups. Choose it over self-managed Kafka when you want AWS to run the cluster. Plan for about 1.5 times the broker CPU of consumer groups.",
     "url": "https://docs.aws.amazon.com/msk/latest/developerguide/msk-share-groups.html",
-    "title": "Share groups (queues) on Amazon MSK"
+    "title": "Share groups (queues) on Amazon MSK - Amazon Managed Streaming for Apache Kafka"
    },
    "gcp": {
     "note": "Google Cloud Managed Service for Apache Kafka runs Kafka clusters for you. Choose it to avoid self-managing Kafka, but confirm it supports version 4.2 before planning on share groups.",
     "url": "https://docs.cloud.google.com/managed-service-for-apache-kafka/docs/overview",
-    "title": "Managed Service for Apache Kafka overview  |  Google Cloud Documentation"
+    "title": "Managed Service for Apache Kafka overview"
    }
   },
   {
@@ -1285,12 +1285,12 @@
    "aws": {
     "note": "AWS Quick lets staff chat with company data and build or share agents. Choose it over LibreChat when you prefer a managed AWS service to self-hosting.",
     "url": "https://docs.aws.amazon.com/quick/latest/userguide/working-with-agents.html",
-    "title": "Agents in AWS Quick"
+    "title": "Agents in AWS Quick - AWS Quick"
    },
    "gcp": {
     "note": "Gemini Enterprise lets staff build agents and gives admins central oversight. Choose it over LibreChat if you want a Google-managed product rather than a self-hosted, open-source one.",
     "url": "https://docs.cloud.google.com/gemini/enterprise/docs/agents-overview",
-    "title": "Agents overview  |  Gemini Enterprise  |  Google Cloud Documentation"
+    "title": "Agents overview"
    }
   },
   {
@@ -1346,12 +1346,12 @@
    "aws": {
     "note": "Amazon Bedrock Managed Knowledge Base connects to SharePoint. Choose it when your RAG application runs on Bedrock. Customer-managed knowledge bases stop accepting new SharePoint connectors on September 30, 2026.",
     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-ds-sharepoint-connect.html",
-    "title": "Connect a SharePoint data source"
+    "title": "Connect a SharePoint data source - Amazon Bedrock"
    },
    "gcp": {
     "note": "Gemini Enterprise has a SharePoint connector with federated search and site filters. Choose it when your assistant runs on Gemini Enterprise but the content stays in SharePoint.",
     "url": "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-sharepoint/set-up-data-store",
-    "title": "Set up a Microsoft SharePoint data store  |  Gemini Enterprise  |  Google Cloud Documentation"
+    "title": "Set up a Microsoft SharePoint data store"
    }
   },
   {
@@ -1380,12 +1380,12 @@
    "aws": {
     "note": "AWS Lambda durable functions checkpoint and replay multi-step work for up to one year. Choose them over Restate when your code already runs on Lambda and you want no extra server.",
     "url": "https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html",
-    "title": "Lambda durable functions"
+    "title": "Lambda durable functions - AWS Lambda"
    },
    "gcp": {
     "note": "Google Cloud Workflows is a fully managed orchestrator for Google services and HTTP APIs. Choose it over Restate for defined service sequences without a server to run.",
     "url": "https://docs.cloud.google.com/workflows/docs/overview",
-    "title": "Workflows overview  |  Google Cloud Documentation"
+    "title": "Workflows overview"
    }
   },
   {
@@ -1411,12 +1411,12 @@
    "aws": {
     "note": "Bottlerocket is a minimal, security-focused Linux for Amazon EKS nodes. Choose it over Talos when you run EKS, including managed node groups, rather than your own bare-metal clusters.",
     "url": "https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami-bottlerocket.html",
-    "title": "Create nodes with optimized Bottlerocket AMIs"
+    "title": "Create nodes with optimized Bottlerocket AMIs - Amazon EKS"
    },
    "gcp": {
     "note": "Container-Optimized OS is Google's maintained image for running containers on Compute Engine VMs. Choose it on Google Cloud; Talos suits self-managed Kubernetes nodes, including bare metal.",
     "url": "https://docs.cloud.google.com/container-optimized-os/docs/concepts/features-and-benefits",
-    "title": "Container-Optimized OS Overview  |  Google Cloud Documentation"
+    "title": "Container-Optimized OS Overview"
    }
   },
   {
@@ -1443,12 +1443,12 @@
    "aws": {
     "note": "AWS Step Functions runs stateful workflows as visual state machines. Choose it over Temporal when you mostly coordinate AWS services and want serverless orchestration.",
     "url": "https://aws.amazon.com/step-functions/details/",
-    "title": "details"
+    "title": "AWS Step Functions Product Details"
    },
    "gcp": {
     "note": "Google Cloud Workflows runs multi-step processes as a fully managed service. Choose it over Temporal when the steps mostly call Google Cloud services or HTTP APIs.",
     "url": "https://docs.cloud.google.com/workflows/docs/overview",
-    "title": "Workflows overview  |  Google Cloud Documentation"
+    "title": "Workflows overview"
    }
   },
   {
@@ -1479,7 +1479,7 @@
    "gcp": {
     "note": "GKE supports shared clusters using IAM, RBAC and policy controls. Choose this over vCluster when tenants do not need their own API server or CRDs.",
     "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/multitenancy-overview",
-    "title": "Cluster multi-tenancy  |  Google Kubernetes Engine (GKE)  |  Google Cloud Documentation"
+    "title": "Cluster multi-tenancy"
    }
   },
   {
@@ -1507,12 +1507,12 @@
    "aws": {
     "note": "Amazon CloudWatch Logs Insights queries logs held in CloudWatch. Choose it over VictoriaLogs when your logs already land there and you want pay-as-you-go analysis without running a backend.",
     "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html",
-    "title": "Analyzing log data with CloudWatch Logs Insights"
+    "title": "Analyzing log data with CloudWatch Logs Insights - Amazon CloudWatch Logs"
    },
    "gcp": {
     "note": "Observability Analytics in Cloud Logging queries, groups and charts log data. Choose it over VictoriaLogs when your logs already sit in Google Cloud.",
     "url": "https://docs.cloud.google.com/logging/docs/log-analytics",
-    "title": "Analyze logs using Logs Explorer and Observability Analytics  |  Cloud Logging  |  Google Cloud Documentation"
+    "title": "Analyze logs using Logs Explorer and Observability Analytics"
    }
   },
   {
@@ -1572,12 +1572,12 @@
    "aws": {
     "note": "Amazon Bedrock AgentCore Gateway is a managed entry point for tools, agents and models. Choose it over agentgateway when you want no gateway to run and do not need GPU-aware routing.",
     "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html",
-    "title": "Amazon Bedrock AgentCore Gateway: A secure AI gateway for agents, tools, and models"
+    "title": "Amazon Bedrock AgentCore Gateway: A secure AI gateway for agents, tools, and models - Amazon Bedrock AgentCore"
    },
    "gcp": {
     "note": "GKE Inference Gateway routes requests to self-hosted models and supports serving priorities. Choose it for inference on GKE; consider agentgateway when you also need MCP and A2A control.",
     "url": "https://docs.cloud.google.com/kubernetes-engine/docs/tutorials/serve-with-gke-inference-gateway",
-    "title": "Serve an LLM with GKE Inference Gateway  |  GKE AI/ML  |  Google Cloud Documentation"
+    "title": "Serve an LLM with GKE Inference Gateway"
    }
   },
   {
@@ -1604,12 +1604,12 @@
    "aws": {
     "note": "AWS DevOps Agent is itself an AWS service. Choose it for incident investigation across AWS, other clouds and on-premises. It can also connect to Azure subscriptions.",
     "url": "https://docs.aws.amazon.com/ai/responsible-ai/aws-aidevops-agent/overview.html",
-    "title": "AWS DevOps Agent"
+    "title": "AWS DevOps Agent - AWS AI Service Cards"
    },
    "gcp": {
     "note": "Cloud Assist Investigations helps diagnose issues from the Google Cloud console, including from Logs Explorer entries. Choose it over AWS DevOps Agent when the affected workloads run on Google Cloud.",
     "url": "https://docs.cloud.google.com/cloud-assist/investigations",
-    "title": "Troubleshoot issues with Gemini Cloud Assist investigations  |  Google Cloud Documentation"
+    "title": "Troubleshoot issues with Gemini Cloud Assist investigations"
    }
   },
   {
@@ -1638,12 +1638,12 @@
    "aws": {
     "note": "Amazon Bedrock AgentCore Runtime hosts agents serverlessly. Choose it over Claude Managed Agents when you need your own framework, such as LangGraph or Strands, or a choice of models.",
     "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html",
-    "title": "Host agent or tools with Amazon Bedrock AgentCore Runtime"
+    "title": "Host agent or tools with Amazon Bedrock AgentCore Runtime - Amazon Bedrock AgentCore"
    },
    "gcp": {
     "note": "The Gemini platform offers a managed runtime for agents, including those built with ADK. Choose it over Claude Managed Agents when you want your own agent code on Google Cloud.",
     "url": "https://docs.cloud.google.com/gemini/platform/scale/runtime/optimize-and-scale",
-    "title": "Optimize and scale Agent Runtime performance  |  Gemini platform  |  Google Cloud Documentation"
+    "title": "Optimize and scale Agent Runtime performance"
    }
   },
   {
@@ -1689,12 +1689,12 @@
    "aws": {
     "note": "Amazon EKS has a guide to serving LLMs with vLLM on GPU nodes. Choose it over KAITO when you are on EKS and accept more manual setup.",
     "url": "https://docs.aws.amazon.com/eks/latest/userguide/ml-inference-load-serve-model.html",
-    "title": "Load & Serve Models on Amazon EKS"
+    "title": "Load & Serve Models on Amazon EKS - Amazon EKS"
    },
    "gcp": {
     "note": "Google's GKE guide shows how to serve Gemma 4 on GPUs with vLLM. Choose it for GKE if you accept provisioning the cluster yourself; KAITO is most mature on AKS.",
     "url": "https://docs.cloud.google.com/kubernetes-engine/docs/tutorials/serve-gemma-gpu-vllm",
-    "title": "Serve Gemma open models using GPUs on GKE with vLLM  |  GKE AI/ML  |  Google Cloud Documentation"
+    "title": "Serve Gemma open models using GPUs on GKE with vLLM"
    }
   },
   {
@@ -1720,12 +1720,12 @@
    "aws": {
     "note": "AWS offers disaggregated inference built on llm-d. Choose this route over assembling llm-d yourself when your large, multi-node LLM serving will run on AWS GPUs.",
     "url": "https://aws.amazon.com/blogs/machine-learning/introducing-disaggregated-inference-on-aws-powered-by-llm-d/",
-    "title": "Introducing Disaggregated Inference on AWS powered by llm-d"
+    "title": "Introducing Disaggregated Inference on AWS powered by llm-d"
    },
    "gcp": {
     "note": "GKE Inference Gateway directs LLM traffic to pools of model servers, with priorities per model. Choose it over llm-d when you run on GKE and want Google's integrated option.",
     "url": "https://docs.cloud.google.com/kubernetes-engine/docs/tutorials/serve-with-gke-inference-gateway",
-    "title": "Serve an LLM with GKE Inference Gateway  |  GKE AI/ML  |  Google Cloud Documentation"
+    "title": "Serve an LLM with GKE Inference Gateway"
    }
   },
   {
@@ -1790,12 +1790,12 @@
    "aws": {
     "note": "Amazon FSx for Lustre is managed, high-performance file storage for ML and HPC. Choose it over VAST DataStore when your GPUs run on AWS and your data sits in S3.",
     "url": "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html",
-    "title": "What is Amazon FSx for Lustre?"
+    "title": "What is Amazon FSx for Lustre? - FSx for Lustre"
    },
    "gcp": {
     "note": "Managed Lustre is Google's fully managed parallel file system for AI training and inference. Choose it over VAST DataStore for Google Cloud workloads, especially when migrating from Lustre.",
     "url": "https://docs.cloud.google.com/architecture/optimize-ai-ml-workloads-managed-lustre",
-    "title": "Optimize AI and ML workloads with Google Cloud Managed Lustre  |  Cloud Architecture Center  |  Google Cloud Documentation"
+    "title": "Optimize AI and ML workloads with Google Cloud Managed Lustre"
    }
   },
   {
@@ -1847,7 +1847,7 @@
    "gcp": {
     "note": "Gemini CLI is Google's open-source terminal agent, included in Cloud Workstations images. Choose it over Codex if your team uses Gemini models or Cloud Workstations.",
     "url": "https://docs.cloud.google.com/workstations/docs/ai-agent-assisted-coding-gemini-cli",
-    "title": "AI agent-assisted coding with Gemini CLI  |  Cloud Workstations  |  Google Cloud Documentation"
+    "title": "AI agent-assisted coding with Gemini CLI"
    }
   },
   {
@@ -1969,7 +1969,7 @@
    "aws": {
     "note": "AWS Fault Injection Service runs managed chaos experiments. Choose it over Chaos Mesh when you need faults across AWS resources such as EC2 and EBS, not only Kubernetes.",
     "url": "https://docs.aws.amazon.com/fis/latest/userguide/what-is.html",
-    "title": "What is AWS Fault Injection Service?"
+    "title": "What is AWS Fault Injection Service? - AWS Fault Injection Service"
    }
   },
   {
@@ -2120,7 +2120,7 @@
    "aws": {
     "note": "Kiro turns prompts into specs, then code, docs and tests. Choose it if you want a complete agentic development tool from AWS. Choose OpenSpec to keep your current coding agent.",
     "url": "https://aws.amazon.com/q/developer/faqs/",
-    "title": "AI for Software Development – Amazon Q Developer FAQs – AWS"
+    "title": "AI for Software Development"
    }
   },
   {
@@ -2166,12 +2166,12 @@
    "aws": {
     "note": "Strands Agents is AWS's open-source SDK for building agents from a model, prompt and tools. Choose it over Pi for general agents rather than embedding a coding harness.",
     "url": "https://docs.aws.amazon.com/sap/latest/general/rise-agenticai-strands-agent.html",
-    "title": "Strands Agent"
+    "title": "Strands Agent - General SAP Guides"
    },
    "gcp": {
     "note": "Agent Development Kit (ADK) is Google's open-source framework for building and deploying agents. Choose it over Pi for multi-agent business systems; Pi suits a minimal, embeddable harness.",
     "url": "https://docs.cloud.google.com/gemini/platform/build/adk",
-    "title": "ADK  |  Gemini platform  |  Google Cloud Documentation"
+    "title": "ADK Stay organized with collections Save and categorize content based on your preferences."
    }
   },
   {
@@ -2213,7 +2213,7 @@
    "gcp": {
     "note": "Google's Route Optimization API is a generally available web service for fleet routing. Choose it for vehicle routes and delivery constraints; keep Timefold for rostering and other planning problems.",
     "url": "https://developers.google.com/maps/documentation/route-optimization/overview",
-    "title": "What is the Route Optimization API  |  Google for Developers"
+    "title": "What is the Route Optimization API"
    }
   },
   {
@@ -2276,7 +2276,7 @@
    "aws": {
     "note": "Amazon Inspector Code Security scans source code, dependencies and infrastructure as code. Choose it over Deepsec for a managed service with broader coverage and automatic fix pull requests.",
     "url": "https://docs.aws.amazon.com/inspector/latest/user/code-security-assessments.html",
-    "title": "Amazon Inspector Code Security"
+    "title": "Amazon Inspector Code Security - Amazon Inspector"
    }
   },
   {
@@ -2365,7 +2365,7 @@
    "aws": {
     "note": "Amazon Bedrock offers GLM 5.3 with selectable reasoning effort. Choose it over self-hosting the open weights when you want API access without running the model yourself.",
     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-3.html",
-    "title": "GLM 5.3"
+    "title": "GLM 5.3 - Amazon Bedrock"
    }
   },
   {
@@ -2436,7 +2436,7 @@
    "gcp": {
     "note": "Agent Sandbox on GKE isolates agents in dedicated Kubernetes Pods. Choose it for cluster workloads, not developer machines. Google recommends Agent Substrate on GKE for most agent workloads.",
     "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/machine-learning/agent-sandbox",
-    "title": "About Agent Sandbox on GKE  |  GKE AI/ML  |  Google Cloud Documentation"
+    "title": "About Agent Sandbox on GKE"
    }
   },
   {
@@ -2490,12 +2490,12 @@
    "aws": {
     "note": "AWS Systems Manager Automation runs repeatable operational steps from runbooks. Choose it over Swamp for maintenance, deployment and remediation of AWS resources, especially where predefined runbooks fit.",
     "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html",
-    "title": "AWS Systems Manager Automation"
+    "title": "AWS Systems Manager Automation - AWS Systems Manager"
    },
    "gcp": {
     "note": "Google Cloud Workflows runs defined steps across Google services and HTTP APIs. Choose it when you want fully managed orchestration rather than a new tool built around coding agents.",
     "url": "https://docs.cloud.google.com/workflows/docs/overview",
-    "title": "Workflows overview  |  Google Cloud Documentation"
+    "title": "Workflows overview"
    }
   },
   {
@@ -2586,7 +2586,7 @@
    "gcp": {
     "note": "Vertex AI Vizier, now documented as Gemini platform Vizier, tunes models or functions as a service. Choose it when you do not need BoTorch's custom probabilistic models or acquisition functions.",
     "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/vizier/overview",
-    "title": "Gemini platform Vizier overview  |  Google Cloud Documentation"
+    "title": "Gemini platform Vizier overview"
    }
   },
   {
@@ -2612,7 +2612,7 @@
    "aws": {
     "note": "Amazon Bedrock AgentCore Runtime is serverless hosting for agents, including LangGraph ones. Use it to run Deep Agents rather than replace it, when you want managed, secure hosting.",
     "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html",
-    "title": "Host agent or tools with Amazon Bedrock AgentCore Runtime"
+    "title": "Host agent or tools with Amazon Bedrock AgentCore Runtime - Amazon Bedrock AgentCore"
    }
   },
   {
@@ -2635,7 +2635,7 @@
    "aws": {
     "note": "Amazon EKS runs AI agents as Kubernetes workloads. Choose its own agent setup over Kagent if you are committed to AWS and prefer another framework, such as Strands Agents.",
     "url": "https://docs.aws.amazon.com/eks/latest/userguide/agents.html",
-    "title": "Overview of AI agents on Amazon EKS"
+    "title": "Overview of AI agents on Amazon EKS - Amazon EKS"
    }
   },
   {
@@ -2656,7 +2656,7 @@
    "aws": {
     "note": "Amazon Verified Permissions is a managed fine-grained authorization service using Cedar policies. Choose it over OpenFGA when you prefer policy-based rules and do not want to run the engine.",
     "url": "https://aws.amazon.com/verified-permissions/faqs/",
-    "title": "Fine-Grained Authorization – Amazon Verified Permissions FAQs – AWS"
+    "title": "Fine-Grained Authorization"
    }
   },
   {
@@ -2683,12 +2683,12 @@
    "aws": {
     "note": "Amazon Comprehend detects PII in text through an API, using a pre-trained model with confidence scores. Choose it over Presidio when you want a managed service, not a customisable SDK.",
     "url": "https://docs.aws.amazon.com/comprehend/latest/dg/example_comprehend_DetectPiiEntities_section.html",
-    "title": "UseDetectPiiEntitieswith an AWS SDK or CLI"
+    "title": "Use DetectPiiEntities with an AWS SDK or CLI - Amazon Comprehend"
    },
    "gcp": {
     "note": "Sensitive Data Protection detects and masks personal data in text and tables through an API. Choose it if you prefer a Google Cloud service to running and tailoring an SDK.",
     "url": "https://docs.cloud.google.com/sensitive-data-protection/docs/deidentify-sensitive-data",
-    "title": "De-identifying sensitive data  |  Sensitive Data Protection  |  Google Cloud Documentation"
+    "title": "De-identifying sensitive data"
    }
   },
   {
@@ -2718,12 +2718,12 @@
    "aws": {
     "note": "Amazon Bedrock Evaluations covers the evals side, not red teaming. Choose it for managed scoring of models and RAG sources, with automatic metrics or human reviewers.",
     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
-    "title": "Evaluate the performance of Amazon Bedrock resources"
+    "title": "Evaluate the performance of Amazon Bedrock resources - Amazon Bedrock"
    },
    "gcp": {
     "note": "Google's Gen AI evaluation service scores agents' final answers and tool-call paths. Choose it for evals of agents built on Google Cloud; keep Promptfoo for red teaming.",
     "url": "https://docs.cloud.google.com/gemini/platform/models/evaluation/agents",
-    "title": "Evaluate Gen AI agents  |  Gemini platform  |  Google Cloud Documentation"
+    "title": "Evaluate Gen AI agents"
    }
   },
   {
@@ -2788,12 +2788,12 @@
    "aws": {
     "note": "Amazon Bedrock AgentCore Memory is a managed service for short-term and long-term agent memory. Choose it over Hindsight when your agents run on AWS and you don't want to run memory infrastructure.",
     "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html",
-    "title": "Add memory to your Amazon Bedrock AgentCore agent"
+    "title": "Add memory to your Amazon Bedrock AgentCore agent - Amazon Bedrock AgentCore"
    },
    "gcp": {
     "note": "Memory Bank on Google's Gemini platform keeps separate memories for each scope, such as a user. Choose it for agents on Google Cloud; choose Hindsight if you need self-hosting.",
     "url": "https://docs.cloud.google.com/gemini/platform/scale/memory-bank",
-    "title": "Gemini platform Memory Bank  |  Google Cloud Documentation"
+    "title": "Gemini platform Memory Bank"
    }
   },
   {
