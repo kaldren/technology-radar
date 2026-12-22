@@ -31,6 +31,11 @@ jobs:
           git add src/radar.json last-check.txt
           git diff --cached --quiet || git commit -m "chore: monthly radar check"
           git push
+      # Free call. Reports a bad or expired key now, not when a new edition is out.
+      - name: Check the Anthropic key
+        run: uv run --project pipeline --frozen python -c "import anthropic; print('Key works for', anthropic.Anthropic().models.retrieve('claude-opus-5-6').id)"
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
   deploy:
     needs: update
