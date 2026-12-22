@@ -411,7 +411,7 @@
    "gcp": {
     "note": "Agent Development Kit (ADK) is Google's open-source agent framework. Choose it over a coding harness when you want more control over orchestration, such as predictable workflows or multi-agent routing.",
     "url": "https://docs.cloud.google.com/gemini/platform/build/adk",
-    "title": "ADK Stay organized with collections Save and categorize content based on your preferences."
+    "title": "ADK"
    }
   },
   {
@@ -2171,7 +2171,7 @@
    "gcp": {
     "note": "Agent Development Kit (ADK) is Google's open-source framework for building and deploying agents. Choose it over Pi for multi-agent business systems; Pi suits a minimal, embeddable harness.",
     "url": "https://docs.cloud.google.com/gemini/platform/build/adk",
-    "title": "ADK Stay organized with collections Save and categorize content based on your preferences."
+    "title": "ADK"
    }
   },
   {

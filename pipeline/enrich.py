@@ -191,10 +191,10 @@ def page_title(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(request, timeout=60) as r:
         page = r.read().decode("utf-8", "replace")
-    for tag in ("title", "h1"):  # some titles are a single word such as "details"
+    for tag in ("title", "h1"):  # AWS has a page titled just "details"
         found = re.search(rf"<{tag}[^>]*>(.*?)</{tag}>", page, re.S)
         text = " ".join(html.unescape(re.sub(r"<[^>]+>", "", found[1])).split()) if found else ""
-        if " " in text.split("|")[0].strip():
+        if text and not (" " not in text and text.islower()):
             return text
     return url
 
